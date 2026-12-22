@@ -1,0 +1,20 @@
+PRO_20 - Historial completo del cliente - Cobranza V120HC7
+
+Base: PRO_20_OS_MEMORIA_MULTIPC_POSTGRES_HISTORIAL_CLIENTE_VISIBLE_FIX.zip
+
+Cambios:
+- Agrega pestaña "Pendientes de cobrar" dentro del Historial completo del cliente.
+- La pestaña toma los ítems reales abiertos de Resúmenes de cuenta.
+- Cada pendiente conserva referencia a factura/remito/orden de servicio y su importe total con IVA.
+- Agrega botón "Preparar recibo desde pendientes".
+- El botón lleva al módulo Recibos, selecciona el cliente, marca los ítems correspondientes en "Aplicar este recibo a comprobantes" y deja sugerido el importe total.
+- No guarda automáticamente el recibo: el usuario revisa forma de pago, presiona "Agregar pago" y luego "Guardar recibo".
+- Evita abrir varias ventanas iguales del historial del mismo cliente: si ya está abierta, la trae al frente.
+
+Prueba recomendada:
+1) Abrir Clientes.
+2) Doble click sobre un cliente con deuda.
+3) Ir a "Pendientes de cobrar".
+4) Seleccionar uno o varios pendientes.
+5) Presionar "Preparar recibo desde pendientes".
+6) Verificar que en Recibos quede el cliente seleccionado, los ítems marcados y el monto sugerido.

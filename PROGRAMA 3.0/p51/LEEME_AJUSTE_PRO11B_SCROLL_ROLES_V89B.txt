@@ -1,0 +1,14 @@
+Ajuste extra sobre PRO_11 Paso 11B.
+
+Cambio aplicado:
+- ventana "Rol y permisos" con scroll vertical
+- soporte de rueda del mouse en esa ventana
+
+Objetivo:
+- permitir ver todos los grupos de permisos en pantallas con menor alto
+- evitar que queden opciones fuera del área visible
+
+No se modificó:
+- lógica de roles
+- lógica de permisos
+- lógica de usuarios

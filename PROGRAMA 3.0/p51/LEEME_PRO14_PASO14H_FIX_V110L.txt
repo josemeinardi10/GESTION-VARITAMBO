@@ -1,0 +1,10 @@
+PRO_14 PASO 14H FIX V110L
+
+Ajuste quirúrgico sobre la base PRO_14_PASO14H_V110K_consolidacion_sync_final_multi_pc.zip.
+
+Corrección incluida:
+- En el refresco multi-PC desde PostgreSQL, la pestaña de Proveedores ahora vuelve a ejecutar también _prov_refrescar_lista().
+- Antes solo se refrescaban combos y detalle, por eso una alta remota podía no verse en la grilla hasta apretar "Mostrar todos".
+
+Resultado esperado:
+- Si se agrega, modifica o elimina un proveedor en una PC, en otra PC la lista de proveedores abierta se actualiza automáticamente sin intervención manual.

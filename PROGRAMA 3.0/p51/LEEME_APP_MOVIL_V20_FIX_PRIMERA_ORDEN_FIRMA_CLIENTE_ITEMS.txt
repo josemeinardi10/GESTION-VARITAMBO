@@ -1,0 +1,22 @@
+V20 - Correcciones app móvil / orden de servicio
+
+Base: V19_BUSCADOR_CLIENTES_DATOS_OS.
+
+Correcciones:
+- Nueva orden de servicio inicia sin cliente seleccionado. Ya no toma automáticamente el primer cliente de la lista.
+- Los datos técnicos cargados/modificados en la orden salen en el PDF desde esa misma primera orden, no recién en la siguiente.
+- La orden de servicio se puede guardar sin repuestos/items. Esto permite constancias de mano de obra, diagnóstico, revisión o visita técnica sin repuestos.
+- La firma y la aclaración se exportan antes de generar el PDF y se inyectan directamente al PDF de esa misma orden.
+- Se mantiene guardado local de los datos técnicos del cliente para próximas órdenes.
+- Se mantiene buscador de clientes, PDF local, compartir PDF, sincronización y subida del PDF al servidor.
+
+Prueba sugerida:
+1. Compilar e instalar APK.
+2. Nueva orden de servicio debe abrir sin cliente cargado.
+3. Seleccionar cliente desde buscador.
+4. Cargar datos técnicos nuevos.
+5. No agregar repuestos/items.
+6. Firmar y escribir aclaración.
+7. Guardar.
+8. Abrir PDF generado en el celular y verificar que salgan datos técnicos, firma y aclaración.
+9. Sincronizar y verificar que la orden suba como antes.

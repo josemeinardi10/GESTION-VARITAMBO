@@ -1,0 +1,37 @@
+PRO_14 PASO 14H V110K - CONSOLIDACION FINAL DE SINCRONIZACION MULTI-PC
+
+Base tomada:
+PRO_14_PASO14G_V110J_sync_stock_productos_reportes_multi_pc.zip
+
+Objetivo de este paso:
+revisión transversal de punta a punta para detectar vistas o paneles que todavía no se refrescaban automáticamente entre PCs cuando cambiaban colecciones del backend PostgreSQL.
+
+Ajustes realizados:
+1) Se incorporó al refresco remoto la colección archivos_generados.
+2) Se incorporó al refresco remoto la colección sincronizacion_operativa.
+3) Se agregó refresco automático del panel Escalabilidad si está abierto.
+4) Se agregó refresco automático del panel Acceso y seguridad si está abierto.
+5) Se agregó refresco automático de la Visualización común de archivos si está abierta.
+6) La ventana de Visualización común de archivos ahora queda registrada como instancia única reutilizable y su grilla puede repintarse desde el ciclo de auto-refresco remoto.
+
+Qué se revisó de forma transversal:
+- listas
+- productos
+- stock_movimientos
+- clientes
+- proveedores
+- resumenes
+- recibos
+- facturas
+- caja
+- compras
+- usuarios
+- roles
+- auditoria_usuarios
+- seguridad_operativa
+- escalabilidad_operativa
+- archivos_generados
+- sincronizacion_operativa
+
+Resultado esperado:
+si una PC modifica datos que impactan en esos módulos, otra PC conectada al mismo PostgreSQL y con auto-refresco remoto habilitado debe reflejarlo también en paneles abiertos sin necesidad de cerrar y volver a abrir la aplicación completa.

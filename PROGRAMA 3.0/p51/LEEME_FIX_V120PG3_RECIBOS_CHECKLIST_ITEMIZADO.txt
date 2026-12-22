@@ -1,0 +1,11 @@
+PRO_20 FIX V120PG3 - Recibos / aplicar a comprobantes
+
+Corrección:
+- El campo "Aplicar este recibo a comprobantes" mantiene checklist con un click.
+- Ya no agrupa remitos/facturas por número.
+- Ahora muestra una fila por cada ítem real del Resumen de Cuenta.
+- Si un ítem tiene ORDEN/REMITO y FACTURA, aparece una sola fila mostrando ambas referencias, para no duplicar el mismo renglón.
+- Al guardar el recibo, se marca como pagado exactamente el/los ítems seleccionados.
+- El botón eliminar borra el renglón exacto del resumen seleccionado.
+
+Base anterior: PRO_20_OS_MEMORIA_MULTIPC_POSTGRES_RECIBOS_CHECKLIST_DEDUP_FIX.zip

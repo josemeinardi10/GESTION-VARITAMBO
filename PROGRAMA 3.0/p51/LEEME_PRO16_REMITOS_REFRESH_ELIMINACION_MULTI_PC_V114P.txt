@@ -1,0 +1,18 @@
+PRO_16 REMITOS FIX V114P
+
+Ajuste realizado:
+- sincronización puntual de Remitos entre PCs por sondeo de marcadores remotos
+- si se elimina o modifica un remito en otra PC, la vista de Remitos se recarga sin necesitar reiniciar la app
+- el refresco puntual escucha cambios en:
+  - remitos
+  - stock_movimientos
+  - productos
+  - archivos_generados
+- si el formulario de un remito está en edición local, no pisa la edición: deja el cambio remoto pendiente y lo aplica cuando el formulario queda libre
+
+Archivo principal tocado:
+- gv_core_remitos.py
+
+Verificación:
+- py_compile OK
+- compileall OK

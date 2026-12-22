@@ -1,0 +1,12 @@
+PRO_13 Paso 13A FIX V101C - empaquetado para Windows
+
+1) Instalar Python en Windows.
+2) Abrir CMD en esta carpeta.
+3) Ejecutar: pip install -r requirements_empaquetado_windows.txt
+4) Ejecutar: compilar_exe_windows.bat
+5) El ejecutable queda en: dist\PROGRAMA_GESTION_4_V101C\PROGRAMA_GESTION_4_V101C.exe
+
+IMPORTANTE:
+- Copiar la carpeta completa dist\PROGRAMA_GESTION_4_V101C\ a la otra PC.
+- Esta compilación ya incluye el fix que muestra Exportar perfil / Importar perfil / Diagnóstico multi-PC.
+- Al abrir Backend de datos, la ventana debe decir: Backend de datos - PRO_13A FIX V101C

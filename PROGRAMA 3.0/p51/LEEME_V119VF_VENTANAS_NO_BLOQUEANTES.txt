@@ -1,0 +1,21 @@
+V119VF - Ventanas no bloqueantes globales
+
+Cambio aplicado:
+- Se agregó una normalización central de Tkinter para que las ventanas internas del programa no bloqueen al resto de las ventanas.
+- Se evita que grab_set/grab_set_global dejen al programa en modo modal.
+- Se libera cualquier grab activo luego de crear una Toplevel.
+- Se mantiene wait_window porque, sin grab, no impide usar otras ventanas; solo hace que el método que abrió esa ventana espere su cierre.
+
+Resultado esperado:
+- Abrir Historial del cliente y seguir usando Clientes, Facturación, Remitos, Recibos, etc.
+- Abrir una ventana de consulta/edición y poder cambiar a otra ventana del programa sin cerrar la primera.
+- Evitar que una ventana secundaria deje inutilizable al resto del sistema.
+
+Notas:
+- Las ventanas nativas de mensaje/confirmación de Windows pueden seguir comportándose como diálogos modales porque las maneja el sistema operativo/Tk internamente.
+- La pantalla de login conserva su comportamiento de acceso inicial.
+
+Verificación realizada:
+- Compilación de gestorfacturaa_pro03_paso3d.py
+- Compilación de sistema.py
+- Compilación de debug_arranque.py

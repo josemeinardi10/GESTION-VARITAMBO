@@ -1,0 +1,25 @@
+PRO_11 Paso 11A - usuarios
+
+Base utilizada:
+- PRO_10_PASO10F_cierre_tecnico_v87.zip
+
+Incluye:
+- menú Datos > Usuarios…
+- menú Datos > Cambiar usuario…
+- nueva colección usuarios.json integrada al backend
+- usuario inicial por defecto: admin / admin
+- alta, edición, activación, desactivación, reseteo de clave y eliminación con validaciones
+- selección de usuario operativo actual sin bloquear el resto del sistema
+
+Criterios:
+- no se elimina ni desactiva el único administrador activo
+- no se elimina el usuario actual
+- las claves se guardan con hash PBKDF2-SHA256
+- el usuario actual se guarda en usuario_sesion.json
+
+Prueba sugerida:
+1. Abrir Datos > Usuarios…
+2. Verificar que exista admin
+3. Crear un usuario nuevo
+4. Cambiar al usuario nuevo desde Datos > Cambiar usuario…
+5. Volver a admin

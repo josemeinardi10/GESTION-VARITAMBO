@@ -1,0 +1,42 @@
+PROGRAMA GESTION 4 - APP MOVIL / TABLET - PANEL V03
+
+Base usada:
+PRO_20_OS_MEMORIA_MULTIPC_POSTGRES_RESUMEN_ITEM_ABRE_PDF_FIX.zip
+
+Qué se agregó:
+1) Nueva pestaña "Móvil" dentro del programa principal.
+2) Panel para ver documentos sincronizados desde Android/tablet:
+   - Órdenes de servicio creadas desde la app.
+   - Remitos creados desde la app.
+   - Cliente, fecha, número móvil, total, estado, firma y dispositivo.
+3) Botones:
+   - Refrescar.
+   - Ver detalle.
+   - Marcar revisado.
+   - Volver a pendiente.
+   - Marcar PDF pendiente.
+   - Abrir módulo correspondiente.
+4) Tabla inferior con trazabilidad técnica de mobile_sync_inbox.
+5) Se incluye carpeta varitambo_mobile_base con la API móvil V03.
+
+Importante:
+- La app y la API ya habían sido probadas con http://192.168.0.101:8787.
+- Esta versión NO fuerza todavía generación automática definitiva de PDF con firma ni impacto automático de stock/cuenta corriente desde el panel.
+- Los documentos móviles entran con revisión pendiente para que puedas controlarlos antes de usarlos en trabajo real.
+
+Cómo probar:
+1) En la PC servidor, hacer backup/copia de la carpeta actual.
+2) Ejecutar 01_PROBAR_DESDE_CODIGO.bat.
+3) Abrir el programa y buscar la pestaña "Móvil".
+4) Crear una orden/remito de prueba desde la app con observación:
+   PRUEBA APP MOVIL - NO USAR
+5) Sincronizar desde la app.
+6) En el programa, pestaña "Móvil" > Refrescar.
+7) Ver detalle y marcar revisado.
+
+Si reemplazás la API:
+- No pierdas tu .env actual.
+- Copiá el .env que ya funcionaba a:
+  varitambo_mobile_base\sync_api\.env
+- Ejecutá run_server.bat y probá:
+  http://192.168.0.101:8787/health

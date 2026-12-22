@@ -1,0 +1,29 @@
+PRO_05 Paso 5J - cierre final técnico interno (v36)
+
+Base de trabajo:
+- PRO_05_PASO5J_cierre_tecnico_fix_bind_v35.zip
+
+Objetivo de este paso:
+- seguir limpiando dependencias cruzadas
+- reducir duplicaciones internas sin cambiar comportamiento visible
+- dejar más ordenados los puntos de entrada entre backend y servicios
+- preparar la base para modularización posterior
+
+Cambios aplicados:
+1) gv_data_backend.py
+- se centralizó la tabla de colecciones con wrappers shaped
+- se generaron los métodos _repo_load_* y _repo_save_* a partir de fábricas comunes
+- bind_data_backend_methods(...) ahora enlaza métodos usando tablas y loops en vez de repetición manual línea por línea
+- se mantiene la misma API pública usada por la app
+
+2) gv_core_services.py
+- se agregó una tabla común de reglas de persistencia por dominio
+- se agregó helper común para snapshot de atributos de app
+- se agregó helper común para persistencia + refresco por regla de dominio
+- se refactorizaron los servicios de listas, compras y facturación para usar ese camino común
+
+Resultado esperado:
+- menos lógica repetida
+- menos acoplamiento manual entre módulos
+- mismo comportamiento visible para el usuario
+- base más limpia para continuar con PRO_06

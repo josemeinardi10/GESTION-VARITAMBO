@@ -1,0 +1,18 @@
+VARITAMBO V60 - PC + APP MOVIL
+
+PC:
+- En Ordenes de servicio > Recibidas desde app, los clientes aparecen contraidos/minimizados por defecto.
+- Si se abre/cierra un cliente manualmente, el auto-refresco respeta ese estado.
+- Se agrego filtro de fecha Desde/Hasta con calendario integrado sin dependencias externas.
+
+APP MOVIL:
+- Pantalla principal mas limpia: nueva orden, nuevo remito, listas de precios, sincronizar y numeracion.
+- Menu lateral tipo tres rayitas: estado para salir al campo, historial de archivos, modificar tecnico, configuracion/sync, respaldo y acerca de.
+- Diseño responsive para celular y tablet.
+- Pantalla de carga con logo VARITAMBO.
+- Icono de app restaurado desde los recursos VARITAMBO.
+- Se conserva creacion de clientes nuevos desde la app y sincronizacion con PC.
+
+APK:
+- Para generar APK release firmado usar: varitambo_mobile_base\mobile_app\02_GENERAR_APK_RELEASE_FIRMADO_VARITAMBO.bat
+- Conservar la carpeta release_keys para actualizar Android sin desinstalar.

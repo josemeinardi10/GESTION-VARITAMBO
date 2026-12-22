@@ -1,0 +1,28 @@
+FIX V121 - FACTURAR DESDE RESUMEN SIN REDUCIR EL SALDO
+
+Problema corregido:
+Al emitir una factura desde el menú "Llevar a facturación" de un resumen de cuenta,
+la lógica PRO32C podía marcar los cargos originales como reemplazados, poner sus montos
+en cero y modificar el saldo como si se hubieran cobrado.
+
+Cambio aplicado:
+- Cuando la factura se origina en un resumen de cuenta, no se ejecuta el reemplazo de
+  los movimientos originales de cuenta corriente.
+- Los cargos originales conservan sus montos, IVA, estado de pago y pertenencia a los
+  resúmenes existentes.
+- La factura se guarda como comprobante fiscal, sin registrar un pago ni un recibo.
+- Se mantiene la lógica de reemplazo para las facturas emitidas desde remitos/órdenes
+  fuera del flujo "Llevar a facturación" de un resumen.
+
+Alcance:
+Cambio puntual en gv_core_services.py. No modifica los datos ya guardados ni revierte
+facturas que se hayan emitido antes de instalar esta versión.
+
+Validación realizada:
+- Compilación sintáctica de gv_core_services.py.
+- Compilación sintáctica del conjunto de módulos Python del programa.
+
+Pendiente de validación funcional:
+Probar en una copia de los datos: saldo antes de facturar desde un resumen, emitir factura,
+volver a consultar saldo y verificar que el saldo pendiente no disminuya y que no se cree
+ningún recibo ni movimiento de pago.

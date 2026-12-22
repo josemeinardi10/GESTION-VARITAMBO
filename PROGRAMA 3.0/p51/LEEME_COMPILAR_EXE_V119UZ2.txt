@@ -1,0 +1,31 @@
+PROGRAMA GESTION 4 - V119UZ2 EXE TKINTER COLORCHOOSER FIX
+
+Base usada: PRO_16_FIX_V119UY2_EXE_LAUNCHER_ICONO.zip
+
+Motivo:
+Al probar el EXE generado, Windows mostro:
+  cannot import name colorchooser from tkinter
+
+Causa:
+El programa principal se ejecuta dentro del EXE con runpy. Como PyInstaller no analiza completamente los imports del archivo ejecutado por runpy, no incluyo algunos submodulos de Tkinter, especialmente tkinter.colorchooser.
+
+Cambio unico V119UZ2:
+Se corrigio GestionVaritambo.spec agregando hidden imports explicitos de Tkinter:
+  tkinter.colorchooser, filedialog, messagebox, simpledialog, scrolledtext, font, ttk, etc.
+Tambien se actualizo la version interna de sistema.py a V119UZ2.
+
+No se modifico funcionalidad del programa:
+- No se toco Facturacion.
+- No se toco ARCA/CUIT.
+- No se toco PostgreSQL.
+- No se toco sincronizacion.
+- No se tocaron PDFs compartidos.
+- No se tocaron datos.
+
+Pasos:
+1) Ejecutar 00_CREAR_VENV_E_INSTALAR_DEPENDENCIAS.bat si no se habia hecho.
+2) Ejecutar 02_GENERAR_EXE_CON_ICONO.bat.
+3) Ejecutar 03_PROBAR_EXE_GENERADO.bat.
+
+Importante:
+El BAT 02 borra build y dist antes de compilar para evitar que quede un EXE viejo.

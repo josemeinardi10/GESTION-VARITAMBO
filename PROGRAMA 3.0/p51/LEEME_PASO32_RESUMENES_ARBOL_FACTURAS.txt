@@ -1,0 +1,16 @@
+PASO 32 - RESUMENES DE CUENTA EN ARBOL DE FACTURAS
+
+Base de trabajo: PASO 30 validado por el usuario.
+
+Cambio:
+- En Resúmenes de Cuenta, las facturas asociadas a ítems de un resumen se presentan como filas principales de un árbol desplegable.
+- Debajo de cada factura aparecen los remitos y las Órdenes de Servicio que figuran vinculados en las líneas de la factura.
+- La estructura se muestra también si la factura contiene un solo comprobante.
+- Los comprobantes originales se conservan en los datos; solo cambia la presentación visual.
+- Doble clic en la factura abre su PDF. Doble clic en un comprobante desplegado abre el PDF del remito o de la Orden de Servicio original.
+- Los ítems no asociados a una factura siguen apareciendo como filas independientes.
+- Se aprovechan las referencias históricas existentes en las líneas de facturas y en los ítems de cuenta corriente; no se alteran importes ni saldos.
+
+Precaución:
+- Probar primero con un cliente y facturas conocidas. Las relaciones históricas solo pueden reconstruirse cuando el sistema conserva referencias de origen identificables. No se modifican ni eliminan comprobantes originales.
+- Esta versión no debe sustituir la copia de seguridad del PASO 30 hasta que el usuario valide visualmente el árbol y la apertura de los PDF.

@@ -1,0 +1,16 @@
+PRO_05 Paso 5H - Fix V13
+
+Cambio aplicado:
+- Al registrar un pago a proveedor con forma "Efectivo", ahora impacta correctamente en Caja.
+
+Causa corregida:
+- En gv_core_operaciones.py, dentro de _prov_pago_agregar(), el alta del movimiento de caja usaba la variable "prov" sin definir.
+- Ese NameError quedaba oculto por un try/except, por eso el pago se guardaba pero no generaba movimiento en Caja.
+
+Ajustes realizados:
+- Se obtiene el proveedor seleccionado antes de crear el movimiento de caja.
+- Se guarda tambien la referencia del movimiento (ref) dentro del pago.
+- Se mantiene el refresco automatico de Caja.
+
+Archivo tocado:
+- gv_core_operaciones.py

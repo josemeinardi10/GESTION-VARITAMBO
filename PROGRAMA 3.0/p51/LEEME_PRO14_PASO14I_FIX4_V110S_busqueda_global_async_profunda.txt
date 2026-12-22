@@ -1,0 +1,14 @@
+PRO_14 PASO 14I FIX4 V110S
+
+Ajuste realizado:
+- Reoptimización profunda de la Búsqueda global de Listas de precios.
+- La búsqueda ya no filtra en el hilo principal de Tkinter.
+- Ahora usa worker en segundo plano con cancelación por ticket.
+- Las búsquedas viejas se descartan solas si el usuario sigue escribiendo.
+- El repintado en Treeview quedó limitado y por bloques chicos.
+- Para búsquedas muy amplias se muestran solo los primeros resultados y se pide afinar.
+- Para búsqueda textual global se exige al menos 2 caracteres, evitando barridos inútiles de todas las listas.
+- Se conserva el aislamiento del producto y la apertura de la lista real de origen.
+
+Archivo principal modificado:
+- gestorfacturaa_pro03_paso3d.py

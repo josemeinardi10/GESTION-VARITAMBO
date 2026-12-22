@@ -1,0 +1,9 @@
+V33 - Fix edición de documentos pendientes en app móvil
+
+Corrige que al editar una orden/remito pendiente desde Historial la app permitía modificar pero los cambios podían no quedar reflejados correctamente.
+
+Cambios:
+- Al guardar edición pendiente se actualizan datos del cliente, observaciones, items, datos técnicos, firma, aclaración, adjuntos y PDF.
+- Se actualiza la cola de sincronización con el payload nuevo.
+- Al volver al historial se fuerza refresco y se muestra confirmación.
+- Mantiene numeración real reservada, PDF móvil, adjuntos y estado para salir al campo.

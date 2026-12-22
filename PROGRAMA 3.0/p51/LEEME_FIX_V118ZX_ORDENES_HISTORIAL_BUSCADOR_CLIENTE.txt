@@ -1,0 +1,18 @@
+PRO_16_FIX_V118ZX_ORDENES_HISTORIAL_BUSCADOR_CLIENTE
+
+Base usada:
+- PRO_16_FIX_V118ZW_ORDENES_NO_AFECTAR_CUENTA_CORRIENTE.zip
+
+Cambio aplicado:
+- En Órdenes de servicio > Historial se agregó un filtro específico por Cliente.
+- El filtro es una lista desplegable editable: se puede escribir parte del nombre o CUIT y elegir el cliente de la lista.
+- Al seleccionar o escribir un cliente, el historial muestra solamente las órdenes de servicio de ese cliente.
+- Se agregó botón "Limpiar cliente" para quitar sólo ese filtro.
+- "Mostrar todo" ahora limpia también el cliente, estado, garantía, facturación y búsqueda general.
+- La búsqueda general se conserva aparte para poder combinar cliente + texto general + estado + garantía + facturación.
+- Se acomodó la zona de filtros del historial en dos filas para que el nuevo buscador no corte los controles existentes.
+
+Verificación:
+- ast.parse de gv_core_ordenes_servicio.py sin errores.
+- py_compile de gv_core_ordenes_servicio.py sin errores.
+- Integridad del ZIP verificada con unzip -t.

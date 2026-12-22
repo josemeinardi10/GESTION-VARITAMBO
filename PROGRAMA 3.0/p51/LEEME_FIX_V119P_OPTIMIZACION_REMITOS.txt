@@ -1,0 +1,58 @@
+PRO_16_FIX_V119P_OPTIMIZACION_REMITOS
+
+Base usada:
+PRO_16_FIX_V119O_OPTIMIZACION_LISTAS_PRECIOS.zip
+
+Cambio único:
+Optimización profunda de Remitos sin reactivar tareas automáticas de fondo.
+
+Detalle:
+- El historial general de Remitos ya no carga todos los renglones de golpe cuando no hay cliente seleccionado.
+- Se agrega vista liviana inicial del historial.
+- Se agrega botón "Mostrar todos" para cargar manualmente el historial completo cuando sea necesario.
+- Se agrega botón "Vista liviana" para volver al modo limitado.
+- Si se selecciona un cliente específico, muestra todos los remitos de ese cliente.
+- El render del historial queda diferido y por lotes para evitar trabas de interfaz.
+- Se ajusta la cola de refrescos internos de Remitos para no forzar renders pesados al construir la pestaña.
+- Se registra log en LOGS/CRASH/remitos_opt_v119p.txt.
+
+No modifica:
+- datos
+- backend
+- PDFs existentes
+- Facturación
+- Órdenes de servicio
+- stock
+- cuenta corriente
+- resúmenes
+- productos
+- caja
+
+No reactiva:
+- sincronización automática multi-PC
+- auto-sync automático de Remitos
+- dólar BNA automático
+- tareas automáticas de fondo
+
+Mantiene:
+- V119O optimización de Listas de precios
+- V119N optimización de arranque
+- V119M permisos finos por acción
+- V119L menú Sistema por categorías
+- V119K reporte gerencial
+- V119JA bloqueo estricto en resúmenes
+- V119IN regeneración PDF de resúmenes
+- V119IL supervisor pasivo
+- backup automático pre-arranque
+- sincronización manual disponible
+
+Verificación:
+- py_compile de 48 archivos .py sin errores
+- compile() de 48 archivos .py sin errores
+- ZIP íntegro con testzip
+- 48 .py en raíz
+- sin carpeta work_* interna
+- sin __pycache__
+
+Siguiente paso recomendado:
+Probar Remitos con historial grande: abrir la pestaña, buscar cliente, seleccionar cliente, usar Mostrar todos, volver a Vista liviana, cargar un remito abierto y guardar un remito. Si queda OK y estable, seguir con V119Q optimización profunda de Facturación.

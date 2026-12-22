@@ -1,0 +1,21 @@
+FIX LISTAS -> FACTURACION AUTO PRODUCTO
+
+Base:
+PRO_20_OS_MEMORIA_MULTIPC_POSTGRES_LISTAS_A_FACTURACION_CANTIDAD_FIX.zip
+
+Cambios:
+- En Listas de precios, al hacer click secundario sobre un item y elegir "Enviar a facturación...", se mantiene la pregunta de cantidad con 1 por defecto.
+- Si el código del item no existe en Productos, el programa crea automáticamente un producto nuevo.
+- El producto se crea con:
+  - Código interno: código del item de la lista.
+  - Descripción: descripción del item de la lista.
+  - Unidad: UNIDAD.
+  - Activo: Sí.
+  - Costos en 0.
+  - Stock inicial real en 0, sin crear movimientos de stock.
+- El item enviado a Facturación queda vinculado al producto creado mediante producto_id.
+- Si el producto ya existe, no se duplica: se usa el existente.
+- No se modifican cálculos de precio, IVA, conversión U$D -> AR$, ni datos de listas de precios.
+
+Verificación:
+- Compilación completa de archivos .py: OK.

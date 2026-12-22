@@ -1,0 +1,24 @@
+PRO_15 Paso 15D V111H - Optimización profunda de interfaz y repintado
+
+Base de partida:
+PRO_15_PASO15C_FIX4_V111G_splash_mas_estetica_no_topmost.zip
+
+Cambios incluidos:
+- Optimización del cambio de pestañas: se eliminó el repintado recursivo completo de toda la app en cada cambio de tab.
+- Estilado incremental con cache por widget: los widgets ya estilados no se reconfiguran innecesariamente.
+- Nuevo motor de render por bloques para Treeview, con cancelación de render anterior si entra uno nuevo.
+- Listas de precios (vista normal): render por bloques para evitar congelamientos al repintar listas grandes.
+- Clientes: refresco de tabla ahora programado y por bloques, reduciendo repintados al escribir en la búsqueda.
+- Proveedores: refresco de lista ahora programado y por bloques, manteniendo selección y evitando repintados completos pesados.
+
+Objetivo:
+- Mejorar fluidez visual.
+- Reducir microcuelgues por repintado masivo.
+- Mantener la lógica actual sin romper módulos ya aprobados.
+
+Validación sugerida:
+1) Cambiar varias veces entre pestañas pesadas y livianas.
+2) Buscar rápido en Clientes y Proveedores.
+3) Abrir Listas de precios y cambiar entre listas grandes.
+4) Confirmar que no se pierdan selecciones al refrescar clientes/proveedores.
+5) Revisar Diagnóstico de rendimiento y comparar UI / tab changes / refrescos.

@@ -1,0 +1,26 @@
+PRO_16 PRODUCTOS OPTIMIZACION EXTREMA V117A
+
+Base usada:
+PRO_16_LISTAS_OPTIMIZACION_MAXIMA_V116Z.zip
+
+Ajustes realizados en Productos:
+- debounce de búsqueda para evitar refresco completo en cada tecla
+- warmup de caché al crear la pestaña Productos
+- índice de búsqueda cacheado por producto
+- filtrado incremental reutilizando subconjunto previo cuando seguís escribiendo
+- cache por estado (Activos / Inactivos / Todos)
+- render inteligente de la grilla de Productos:
+  * si la vista no cambió, no repinta
+  * si el orden visible es el mismo, actualiza solo filas cambiadas
+  * si cambió fuerte la vista, usa render completo por bloques
+- actualización más liviana del texto resumen superior
+
+Verificación:
+- compilación OK de gestorfacturaa_pro03_paso3d.py
+- compilación OK de gv_core_services.py
+- compilación OK de gv_core_operaciones.py
+- compilación OK de gv_core_ctacte.py
+
+Límite honesto:
+- esta optimización lleva Productos bastante más arriba dentro de la arquitectura actual
+- el siguiente salto grande real ya sería con cambios más profundos de arquitectura o virtualización de grilla

@@ -1,0 +1,17 @@
+PRO_16_FIX_V119J_CIERRE_MENSUAL_BLOQUEO_PERIODO
+
+Cambio unico:
+- Agrega cierre mensual / bloqueo de periodo desde Sistema > Cierre mensual / bloqueo de periodo.
+- Permite cerrar y abrir periodos con usuario Administrador.
+- Bloquea modificaciones de comprobantes fechados en periodos cerrados: facturas, remitos, ordenes de servicio, recibos, resumenes, caja, compras y movimientos de stock.
+- Si el usuario es Administrador, permite confirmar y guardar igual.
+- Registra auditoria/logs en LOGS/CIERRES_PERIODO y LOGS/CRASH/cierres_periodo_v119j.log.
+
+Mantiene:
+- V119IN como base estable provisional.
+- Supervisor pasivo V119IL.
+- Backup automatico pre-arranque.
+- Tareas automaticas de fondo apagadas por estabilidad.
+- Sincronizacion manual disponible.
+
+No modifica datos por si solo; solo actua si el usuario cierra/abre periodos o intenta guardar cambios en un periodo cerrado.

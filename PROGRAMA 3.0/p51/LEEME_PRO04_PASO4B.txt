@@ -1,0 +1,48 @@
+PRO_04 Paso 4B - Migración real de LISTAS a backend / PostgreSQL
+
+Base:
+- Se mantiene la arquitectura por repositorios.
+- PostgreSQL sigue usando tabla unica: public.app_collections (collection_name, payload JSONB, updated_at).
+
+Cambios realizados:
+1) LISTAS deja de leer/grabar directo en listas_guardadas.json.
+2) GestorApp ahora usa:
+   - self._repo_load_listas()
+   - self._repo_save_listas(self.listas)
+3) gv_data_backend agrega:
+   - _repo_load_listas / _repo_save_listas
+   - DataBackend.migrate_json_to_postgres(...)
+   - _data_backend_migrate_json_to_postgres(...)
+4) gv_data_repositories implementa:
+   - JsonRepository
+   - PostgresRepository
+   - RepositoryRegistry con selector real por mode
+   - fallback a local_json si PostgreSQL falla al iniciar
+
+Qué queda migrado a PostgreSQL cuando mode=postgres y la conexión funciona:
+- clientes
+- proveedores
+- facturas
+- recibos
+- resumenes
+- compras
+- caja
+- listas
+
+Qué NO queda migrado en este paso:
+- cheques (siguen en Excel)
+
+Cómo migrar listas viejas desde JSON a PostgreSQL:
+1) Configurar data_backend_config.json con mode=postgres
+2) Probar conexión
+3) Ejecutar desde la carpeta del programa:
+   py -c "from gv_data_backend import create_data_backend; b=create_data_backend(); print(b.migrate_json_to_postgres(collections=['listas']))"
+
+Para migrar todo lo que esté en JSON a PostgreSQL:
+   py -c "from gv_data_backend import create_data_backend; b=create_data_backend(); print(b.migrate_json_to_postgres())"
+
+Verificación recomendada:
+- py -c "from gv_data_backend import create_data_backend; b=create_data_backend(); print(b.status())"
+- abrir la app con:
+  py gestorfacturaa_pro03_paso3d.py
+- comprobar que LISTAS ya no dependa de listas_guardadas.json cuando mode=postgres

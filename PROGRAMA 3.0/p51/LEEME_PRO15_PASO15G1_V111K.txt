@@ -1,0 +1,30 @@
+PRO_15 Paso 15G.1 — Optimización profunda de Facturación
+
+Base tomada:
+PRO_15_PASO15F_V111J_optimizacion_sync_multi_pc_profunda.zip
+
+Incluye:
+- índice en memoria para búsqueda de productos por código dentro de Facturación
+- cache de clientes para combos y selección del cliente
+- debounce del buscador de clientes en Facturación
+- debounce del autocompletado de descripción por código
+- render por bloques para la grilla de ítems de Facturación
+- render por bloques para el historial de facturas
+- cache de métricas para reportes de Facturación
+- cache plano de registros para reportes de Facturación
+- generación de reportes diferida: ya no se recalcula automáticamente cuando la subpestaña Reportes no está visible
+- invalidación segura de caches al refrescar visual multi-PC y al guardar nueva factura
+
+Objetivo:
+- mejorar fluidez en emisión
+- reducir congelamientos al trabajar con historiales grandes
+- bajar costo del autocompletado y de los filtros de cliente
+- evitar recalcular reportes pesados cuando el usuario no está parado en Reportes
+
+Cómo probar:
+1) Abrir Facturación y probar búsqueda rápida de cliente.
+2) Escribir códigos de producto rápidamente y verificar que autocompleta sin microcuelgues.
+3) Cargar varios ítems y verificar que la grilla siga fluida.
+4) Abrir Historial con clientes que tengan muchas facturas y verificar mejor respuesta.
+5) Ir a Reportes y cambiar filtros/vistas; debe seguir funcionando, pero con menos recalculo innecesario fuera de esa subpestaña.
+6) Emitir una factura y verificar que historial, PDF, guardado y sincronización sigan funcionando.

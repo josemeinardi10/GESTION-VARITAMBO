@@ -1,0 +1,4 @@
+PRO_05 Paso 5H - Fix V11
+
+Se corrige NameError por variable warnings no definida al guardar resumen de cuenta y al guardar saldo pendiente desde gv_core_ctacte.py.
+Ahora se toma warnings desde result.get("warnings") o lista vacia.

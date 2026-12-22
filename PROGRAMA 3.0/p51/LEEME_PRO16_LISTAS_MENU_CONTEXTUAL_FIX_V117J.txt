@@ -1,0 +1,34 @@
+PRO_16 LISTAS - FIX REAL MENU CONTEXTUAL + BARRA V117J
+
+Causa encontrada:
+Las modificaciones anteriores de Listas estaban agregadas al final del archivo principal,
+pero el arranque del programa se ejecutaba antes. Entonces la pestaña se creaba con la UI vieja.
+
+Corrección aplicada:
+- El parche de Listas ahora se instala ANTES del arranque de la app.
+- Menú contextual real con click secundario sobre el item:
+  * Editar producto
+  * Eliminar producto
+  * Historial del producto
+  * Enviar a compras
+- Barra superior con submenús:
+  * Lista
+  * Productos
+  * Importación
+  * Precios
+  * Vista
+- Oculta los botones viejos:
+  * Agregar Excel
+  * Agregar PDF
+  * Nueva lista
+  * Renombrar lista
+  * Eliminar lista
+  * Mostrar todos
+  * Limpiar
+  * Agregar producto
+  * Editar producto
+  * Eliminar producto
+  * Guardar cambios
+
+Verificación:
+- Compilación OK de gestorfacturaa_pro03_paso3d.py

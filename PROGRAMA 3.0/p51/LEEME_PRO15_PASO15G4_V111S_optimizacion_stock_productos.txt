@@ -1,0 +1,42 @@
+PRO_15 PASO 15G.4 - OPTIMIZACION PROFUNDA DE STOCK / PRODUCTOS
+
+Incluye:
+- cache seguro para productos filtrados
+- indice en memoria para productos por ID
+- cache de valorizacion y alertas de stock
+- cache de opciones de producto para reportes stock/costos
+- cache de rubros para gerencial stock/costos
+- cache de reportes de stock:
+  - stock valorizado
+  - movimientos
+  - diferencias
+  - costos por periodo
+- cache de reportes gerenciales:
+  - resumen ejecutivo
+  - por producto
+  - por rubro
+  - variacion de costos
+- render por bloques con tags para:
+  - grilla principal de productos
+  - movimientos de stock
+  - reportes stock/costos
+  - gerencial stock/costos
+- metricas nuevas en diagnostico de rendimiento:
+  - pro15g4_productos_filtrados
+  - pro15g4_productos_refrescar
+  - pro15g4_stock_movimientos_refrescar
+  - pro15g4_stock_rep_valorizado
+  - pro15g4_stock_rep_movimientos
+  - pro15g4_stock_rep_diferencias
+  - pro15g4_stock_rep_costos
+  - pro15g4_stock_ger_resumen
+  - pro15g4_stock_ger_producto
+  - pro15g4_stock_ger_rubro
+  - pro15g4_stock_ger_variacion
+
+Prueba sugerida:
+1) Abrir Productos con muchos items y buscar/cambiar filtros.
+2) Abrir Movimientos de stock de un producto con muchos movimientos.
+3) Abrir Reportes stock/costos y generar las 4 vistas.
+4) Abrir Gerencial stock/costos y probar las 4 subpestanas.
+5) Revisar Diagnostico de rendimiento y comparar los eventos pro15g4_*.

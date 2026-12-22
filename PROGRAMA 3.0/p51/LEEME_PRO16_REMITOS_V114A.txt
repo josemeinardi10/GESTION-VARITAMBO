@@ -1,0 +1,43 @@
+PRO_16 - Ajuste funcional Remitos con impacto en stock y sincronización multi-PC
+
+Base de trabajo:
+- PRO_16_PASO16E_REFRESCOS_CRITICOS_V113E.zip
+
+Qué se agregó:
+- Nuevo módulo gv_core_remitos.py
+- Nueva pestaña "Remitos" con subpestañas:
+  - Nuevo remito
+  - Historial por clientes
+- Nuevo repositorio/colección remitos (JSON/PostgreSQL según backend activo)
+- Descuento de stock al guardar remito
+- Opción de remito "Solo entrega" o "A cuenta corriente"
+- Cliente desde lista o cliente manual/casual
+- Opción de trabajar con precios y mostrarlos u ocultarlos en PDF
+- PDF profesional con logo VARITAMBO + DeLaval y datos de empresa
+- Registro del PDF en archivos_generados para compartir/enviar igual que otros PDFs
+- Refrescos de UI y reload selectivo preparados para remitos
+
+Reglas implementadas:
+- Si el remito es "Solo entrega": descuenta stock y guarda historial
+- Si el remito es "A cuenta corriente":
+  - exige cliente existente de la lista
+  - exige trabajar con precios
+  - descuenta stock
+  - genera cargo en Resúmenes / cuenta corriente
+- Si no se permite stock negativo, bloquea cuando el stock no alcanza
+
+Sincronización multi-PC:
+- remitos se guarda como colección propia del backend
+- si el backend activo es PostgreSQL, queda sincronizado con las demás PCs igual que el resto de colecciones
+- los PDFs se registran en archivos_generados para que entren al circuito común de archivos compartidos
+
+Archivos tocados:
+- gv_core_remitos.py (nuevo)
+- gv_core_config.py
+- gv_data_repositories.py
+- gv_data_backend.py
+- gestorfacturaa_pro03_paso3d.py
+
+Verificación:
+- py_compile OK
+- compileall OK

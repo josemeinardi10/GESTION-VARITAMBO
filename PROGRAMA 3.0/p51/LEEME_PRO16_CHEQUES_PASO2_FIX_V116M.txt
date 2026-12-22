@@ -1,0 +1,3 @@
+Ajuste V116M:
+Se corrigió SyntaxError en gv_core_services.py dentro del flujo central de cheque pendiente.
+Cambio: se normaliza estado en variable previa y se evita f-string conflictiva.

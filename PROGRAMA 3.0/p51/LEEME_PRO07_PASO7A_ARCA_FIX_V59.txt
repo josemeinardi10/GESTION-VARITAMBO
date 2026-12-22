@@ -1,0 +1,14 @@
+PRO_07 - PASO 7A - AJUSTE V59
+
+Base: PRO_07_PASO7A_consulta_arca_cuit_auto_v58.zip
+
+Cambios realizados:
+- Se desactivó la consulta automática a ARCA al salir del campo CUIT en Clientes y Proveedores.
+- Ahora al salir del CUIT solo se formatea el dato y queda el estado "ARCA: listo para consultar".
+- La consulta se hace únicamente con el botón "Consultar ARCA".
+- Se mejoró el mensaje de error cuando falla la autenticación WSAA/loginCms.
+- El estado muestra el ambiente usado al consultar: HOMOLOGACION o PRODUCCION.
+
+Objetivo:
+- Evitar que la interfaz quede congelada al salir del campo CUIT.
+- Evitar errores automáticos de loginCms mientras el certificado/servicio todavía no está bien configurado.

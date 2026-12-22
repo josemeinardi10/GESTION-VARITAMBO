@@ -1,0 +1,17 @@
+PRO_16 FIX V118ZE
+
+Base usada:
+- PRO_16_FIX_V118ZD_REPUESTOS_CODIGO_DOLAR_BNA_SSL.zip
+
+Cambio:
+- Órdenes de servicio > Historial.
+- Se agregó la acción "Eliminar orden".
+
+Comportamiento:
+- Al eliminar una orden desde el historial, se elimina el registro interno de la orden.
+- Si esa orden había descontado stock por repuestos cargados, se revierten automáticamente esos movimientos de stock.
+- Se recalculan productos/stock y se refrescan las vistas relacionadas.
+- No se borra físicamente el PDF de la carpeta, para mantener respaldo documental y evitar pérdidas accidentales.
+
+Verificación:
+- Compilación completa de todos los .py sin errores.

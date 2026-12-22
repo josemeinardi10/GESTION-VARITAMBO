@@ -1,0 +1,26 @@
+PRO_20 FIX V120PG4 - RECIBOS TRANSFERENCIA / SALDO A FAVOR FANTASMA
+
+Base: PRO_20_OS_MEMORIA_MULTIPC_POSTGRES_RECIBOS_CHECKLIST_ITEMIZADO_FIX.zip
+
+Problema corregido:
+- En Recibos, al registrar una Transferencia por el mismo monto del saldo pendiente de un cliente,
+  Resúmenes de cuenta podía quedar con saldo a favor falso, por ejemplo -1.000.000.
+
+Causa técnica:
+- Cuando el recibo se aplicaba a ítems abiertos del Resumen de Cuenta, esos ítems se marcaban como pagados
+  y dejaban de sumar en el período actual.
+- Además, el servicio descontaba el monto completo del recibo contra saldo_base.
+- Eso podía descontar dos veces la parte correspondiente a ítems abiertos.
+
+Corrección:
+- Se calcula qué parte del recibo corresponde a ítems abiertos todavía no cerrados en un resumen.
+- Esa parte NO vuelve a descontarse de saldo_base, porque ya sale del saldo al marcar el ítem como pagado.
+- Solo el resto del recibo impacta saldo_base.
+- Se guarda en cada recibo el campo saldo_base_impacto para que eliminar o editar el recibo revierta exactamente lo que se aplicó.
+
+Archivos modificados:
+- gv_core_services.py
+- gv_core_ctacte.py
+
+Validación:
+- Compilación Python OK de todos los .py principales del paquete.

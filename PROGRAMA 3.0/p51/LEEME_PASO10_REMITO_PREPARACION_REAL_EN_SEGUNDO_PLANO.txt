@@ -1,0 +1,24 @@
+VARITAMBO PC — PASO 10
+Preparación del remito en segundo plano
+
+OBJETIVO
+El problema anterior era que, aunque la ventana de progreso se mostraba, el cálculo y la preparación del remito seguían ejecutándose en el hilo principal de Tkinter.
+
+CAMBIO DE ESTE PASO
+- La actualización inicial del repositorio continúa ejecutándose en un worker.
+- La preparación comercial del remito (validaciones posteriores a la lectura, armado de movimientos, cálculo de stock/cuenta corriente, armado del registro y copias grandes de datos) se ejecuta ahora en un hilo separado sobre una copia aislada del estado.
+- Las variables de Tkinter se leen en el hilo principal y se reemplazan por variables de solo lectura en el worker.
+- El worker no actualiza widgets ni muestra cuadros de diálogo.
+- Cuando termina, el hilo principal aplica los resultados, limpia el formulario y comienza la persistencia del backend y la generación del PDF en segundo plano.
+- Los mensajes de error se devuelven al hilo principal; si la preparación falla, no se inicia la persistencia/PDF.
+- Se conserva el registro de auditoría diferido para aplicarlo en el hilo principal.
+
+VALIDACIONES REALIZADAS
+- Compilación sintáctica de gv_core_remitos.py.
+- Compilación de todos los módulos Python del proyecto.
+- Integridad del ZIP.
+
+IMPORTANTE
+No se probó contra la base PostgreSQL real ni con la instalación en producción. Antes de reemplazar una instalación, probar en una carpeta separada con una copia/backup de la base y verificar: remito nuevo, remito abierto con entrega adicional, remito a cuenta corriente, stock, saldo, PDF y sincronización con otra PC. No se debe dar por validado hasta realizar esas pruebas.
+
+Este paso se concentra en el flujo de remitos. No implica que facturas, recibos u órdenes de servicio ya estén corregidos; esos flujos deben analizarse y migrarse por separado.

@@ -1,0 +1,22 @@
+PRO_16 CHEQUES PASO 2 FIX V116N
+
+Ajuste aplicado sobre la base V116M.
+
+Objetivo:
+permitir usar cheque pendiente para pagar a un proveedor aunque el proveedor tenga CUIT vacio o 0.
+
+Cambios realizados:
+- el flujo central ya no exige CUIT valido para resolver el proveedor
+- el pago al proveedor ahora se guarda por clave estable del proveedor (CUIT o _uid interno)
+- si el proveedor no tiene CUIT, igualmente se registra el pago usando su identidad interna
+- el cheque sigue pasando a estado CEDIDO A y mantiene proveedor / fecha cedido
+- la reversion del pago por cheque tambien se adapto a clave estable para no descalzar proveedores sin CUIT
+
+Archivos ajustados:
+- gv_core_services.py
+- gestorfacturaa_pro03_paso3d.py
+
+Verificacion:
+- compilacion OK de gv_core_services.py
+- compilacion OK de gv_core_operaciones.py
+- compilacion OK de gestorfacturaa_pro03_paso3d.py

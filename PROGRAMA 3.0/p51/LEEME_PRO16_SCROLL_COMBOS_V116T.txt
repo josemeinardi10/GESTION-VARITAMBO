@@ -1,0 +1,14 @@
+PRO_16 AJUSTE SCROLL COMBOS V116T
+
+Se corrigió el problema donde al usar la rueda del mouse sobre listas desplegables
+(ttk.Combobox y popup interno de su lista), se desplazaba toda la ventana del programa.
+
+Ajuste realizado:
+- Se agregó una detección central para identificar cuando la rueda del mouse está
+  sobre un Combobox o sobre su lista desplegable emergente.
+- En esos casos, el scroll global de la ventana ya no se ejecuta.
+- Se aplicó tanto al scroll principal de la app como a ventanas auxiliares con canvas.
+
+Resultado esperado:
+- Al mover la rueda sobre una lista desplegable, ya no baja o sube todo el programa.
+- El scroll general sigue funcionando fuera de los desplegables.

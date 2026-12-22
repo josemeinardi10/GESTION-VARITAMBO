@@ -1,0 +1,16 @@
+PRO_16 REMITOS FIX BLOQUEO EDICION REAL MULTI-PC V114Q
+
+Ajuste realizado:
+- El control de edicion de remitos abiertos ahora consulta remitos frescos desde backend antes de:
+  - abrir un remito abierto
+  - tomar el lock persistente
+  - validar guardado
+  - seguir cargando desde historial
+- Esto evita que una PC trabaje con una copia local vieja del remito y permita editarlo mientras otra PC ya lo tiene en edicion.
+
+Archivos tocados:
+- gv_core_remitos.py
+
+Verificacion:
+- py_compile OK
+- compileall OK

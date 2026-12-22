@@ -1,0 +1,27 @@
+PRO_16_FIX_V119IM_RESUMENES_ITEM_IVA_RECALCULA_SALDO
+
+Cambio único:
+- Corrige Resúmenes de cuenta cuando se modifica un ítem ya cargado/generado (remito, orden o factura) y se cambia el IVA.
+- Antes el ítem guardaba el IVA nuevo, pero el total del resumen y el saldo pendiente del cliente podían quedar con el cálculo anterior.
+- Ahora, al guardar la modificación del ítem, si el ítem ya pertenecía a un resumen generado, se recalculan los totales de ese resumen y de los resúmenes posteriores del mismo cliente.
+- También se actualizan subtotal, IVA, total, saldo pendiente anterior y snapshots de saldo pendiente relacionados.
+
+No modifica:
+- PDFs existentes ya emitidos.
+- Datos de otros clientes.
+- Remitos.
+- Facturación.
+- Órdenes de servicio.
+- Stock.
+- Cuenta corriente fuera del resumen afectado.
+- Backend salvo el guardado normal del resumen modificado.
+
+Mantiene:
+- V119IL con supervisor pasivo.
+- Backup automático pre-arranque.
+- Tareas automáticas de fondo apagadas por estabilidad.
+- Sincronización manual disponible.
+
+Siguiente paso recomendado:
+- Probar en el mismo cliente: modificar el IVA de un ítem ya resumido y verificar que cambien total y saldo pendiente.
+- Si queda OK y no se cierra solo, seguir con V119J cierre mensual / bloqueo de período.

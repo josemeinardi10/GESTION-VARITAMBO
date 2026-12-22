@@ -1,0 +1,14 @@
+PRO_20 - Fix Recibos: aplicar recibo a comprobantes
+
+Base: PRO_20_OS_MEMORIA_MULTIPC_POSTGRES_ESTADO_PAGO_HISTORIALES_GENERALES.zip
+
+Cambios:
+- En Recibos > Nuevo recibo, el bloque "Aplicar este recibo a comprobantes" deja de requerir Ctrl+click.
+- Cada comprobante ahora se marca/desmarca como checklist con un click.
+- Se corrigen duplicados: si un remito/orden ya fue facturado, se muestra la FACTURA como comprobante a cobrar, no también el origen.
+- Si la misma factura/remito aparece repetida por varios ítems del resumen, se agrupa en una sola fila.
+- Al guardar el recibo, una fila agrupada marca como vinculados/pagados todos los ítems asociados.
+- "Limpiar selección" ahora limpia las marcas del checklist.
+
+Validación técnica:
+- Compilación completa del paquete con compileall OK.

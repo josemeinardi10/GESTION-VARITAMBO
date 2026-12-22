@@ -1,0 +1,31 @@
+PRO_08 - PASO 8A - ventas con impacto total (v66)
+
+Base utilizada:
+- PRO_07_PASO7F_cierre_fiscal_estable_v65.zip
+
+Qué se agregó en este paso:
+- La facturación ahora deja impacto comercial total al guardar el comprobante.
+- Se mantiene el descuento / reversión de stock según el tipo de comprobante.
+- Se mantiene el costo asociado por ítem y por comprobante.
+- Además, la venta se integra automáticamente con caja o cuenta corriente:
+  * Si la condición de venta es "Cuenta Corriente", la factura / nota queda registrada en Resúmenes del cliente.
+  * Si la condición de venta es otra (Contado, Tarjeta, Cheque, etc.), queda registrada en Caja.
+- En Notas de Crédito el impacto se revierte:
+  * en caja como egreso,
+  * en cuenta corriente como cargo negativo.
+- El comprobante guardado conserva metadatos de integración comercial en el bloque "venta".
+
+Detalle técnico principal:
+- gv_core_services.py
+  * nuevos helpers de integración de ventas
+  * svc_factura_guardar(...) ahora persiste también resumenes/caja cuando corresponde
+  * rollback ampliado para facturas + stock + productos + resumenes + caja
+
+Cómo probar rápido:
+1) Emitir una factura con condición de venta "Contado".
+   - Debe impactar en Caja como ingreso.
+2) Emitir una factura con condición de venta "Cuenta Corriente".
+   - Debe aparecer en Resúmenes del cliente como nuevo comprobante/cargo.
+3) Emitir una Nota de Crédito.
+   - Debe revertir el impacto comercial según el medio.
+4) Verificar que el comprobante siga mostrando costo estimado y margen estimado.

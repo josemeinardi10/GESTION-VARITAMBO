@@ -1,0 +1,37 @@
+PRO_05 Paso 5J - V33
+
+Objetivo:
+- seguir con la limpieza final de dependencias cruzadas
+- reducir duplicaciones internas sin cambiar el comportamiento visible
+- dejar la base más lista para modularización más fuerte
+
+Cambios realizados:
+1) gv_core_services.py
+- se agregó _persist_app_attr_with_snapshot(...)
+  para centralizar el patrón repetido de:
+  - snapshot
+  - persistencia
+  - rollback en memoria si falla
+- se agregó _refresh_listas_selected(...)
+  para unificar el refresco de listas con selección
+- se refactorizaron los servicios de:
+  - listas
+  - facturación
+  - compras
+  para reutilizar ese helper común y reducir bloques try/except duplicados
+
+2) gv_data_backend.py
+- se agregó _can_use_postgres_native_batch(...)
+- se agregó _collect_local_snapshots(...)
+- se agregó _rollback_local_snapshots(...)
+- se agregó _save_many_postgres_native(...)
+- save_many(...) quedó más limpio y con menos lógica repetida
+- se mantiene exactamente el mismo criterio funcional:
+  - PostgreSQL usa transacción real
+  - local_json usa snapshots y rollback local
+
+Resultado esperado:
+- mismo comportamiento visible
+- menos duplicación interna
+- menor acoplamiento entre servicios y persistencia
+- base más prolija para seguir cerrando 5J

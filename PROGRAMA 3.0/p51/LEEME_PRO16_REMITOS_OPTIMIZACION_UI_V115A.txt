@@ -1,0 +1,41 @@
+PRO_16 - OPTIMIZACION REMITOS UI / REFRESCOS - V115A
+
+Base tomada:
+- PRO_16_FIX_VENTANA_MAXIMIZADA_REAL_APLICADA_V114Z.zip
+
+Objetivo:
+- aliviar la sensación de "tildado" en Remitos sin cambiar el comportamiento visible
+
+Ajustes implementados:
+1) Cache liviana en Remitos
+- índice por ID de remitos
+- índice de remitos abiertos por cliente/contexto
+- cache de clientes para combo y búsqueda
+- índice de productos por ID/código/descripción para autocompletado y lookup
+
+2) Refrescos menos pesados
+- historial de remitos reutiliza índice ya ordenado
+- lista de clientes del historial reutiliza mapa cacheado
+- combo de remitos abiertos reutiliza índice por cliente/contexto
+- tablas de ítems, entregas y auditoría evitan repintado completo si no cambió el contenido
+
+3) Debounce en entradas que disparaban mucho trabajo
+- búsqueda de clientes en Nuevo remito
+- actualización de remitos abiertos al editar cliente casual/manual
+- búsqueda de clientes en Historial
+
+4) Sincronización multi-PC más liviana
+- cuando el cambio remoto afecta solo Remitos/Stock/Productos/Archivos, hace recarga parcial de Remitos en lugar de recargar todo el programa
+- polling más relajado cuando Remitos no está en uso activo
+
+5) Invalidación controlada de cache
+- al guardar/cerrar/anular/eliminar remitos
+- al tomar/liberar lock de edición
+- al recargar datos remotos
+
+Archivos tocados:
+- gv_core_remitos.py
+
+Verificación:
+- py_compile OK
+- compileall OK

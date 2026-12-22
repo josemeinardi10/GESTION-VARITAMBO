@@ -1,0 +1,6 @@
+PRO_09 PASO 9D FIX V79B
+
+- Corregido error al abrir "Gerencial stock/costos..." en Productos.
+- La UI enviaba el filtro "estado" a los servicios, pero las funciones internas no aceptaban ese parámetro.
+- Se ajustaron los servicios para aceptar el filtro y mantener compatibilidad con la interfaz actual.
+- El comportamiento aprobado se conserva: el filtro sigue resolviendo activos/todos por medio de incluir_inactivos.

@@ -1,0 +1,33 @@
+PRO_14 Paso 14C V109
+
+Base utilizada:
+PRO_14_PASO14B_V108_guardado_archivos_ubicacion_compartida.zip
+
+Objetivo del paso:
+registrar en base los archivos generados y guardar metadatos asociados,
+manteniendo compatibilidad con la carpeta compartida central y con la
+estructura por tipo / cliente-proveedor / año / mes.
+
+Incluye:
+- nueva colección de backend: archivos_generados
+- archivo local de compatibilidad: archivos_generados.json
+- registro automático al generar:
+  * facturas
+  * recibos
+  * resúmenes de cuenta
+  * presupuestos
+  * facturas proforma
+  * pedidos de compra PDF
+  * PDF de caja
+  * borradores de presupuestos
+- guardado de metadatos JSON por archivo en la rama METADATOS
+- nuevo diagnóstico de registro en:
+  Datos -> Archivos compartidos -> Registro de archivos generados…
+
+Notas:
+- el registro guarda ruta, tipo, entidad, fecha, número, tamaño,
+  timestamp, usuario y modo de backend.
+- si el archivo está dentro de la carpeta compartida central, queda
+  marcado como compartido.
+- si no está en raíz compartida, sigue quedando registrado igual.
+

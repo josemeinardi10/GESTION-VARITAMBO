@@ -1,0 +1,27 @@
+PRO_16_FIX_V118I_PRESUPUESTOS_TABLA_MULTIRENGLON
+
+Base anterior:
+- PRO_16_FIX_V118H_PRESUPUESTOS_TABLAS_MULTIPLES.zip
+
+Cambio aplicado:
+- Presupuestos > Tabla profesional.
+- Cuando la descripción de un ítem ocupa varios renglones, la tabla ya no interpreta cada renglón como un ítem separado.
+- Las líneas de continuación que tienen texto solo en la columna DESCRIPCIÓN y las demás columnas vacías se vuelven a unir dentro de la misma celda del ítem anterior.
+- Se ajustó tanto el parser visible usado por el editor como el parser usado por PDF/fallback para mantener el comportamiento estable.
+- Se mantiene el formato de 6 columnas: DESCRIPCIÓN, CANT, PRECIO, IVA%, IMPORTE y TOTAL C/IVA.
+
+Prueba recomendada:
+1) Abrir Presupuestos.
+2) Insertar una tabla profesional.
+3) Editar la descripción de un ítem y escribir varios renglones, por ejemplo:
+   producto
+   caracteristica
+   caracteristica
+   caracteristica
+4) Aceptar.
+5) Volver a editar la tabla.
+6) Verificar que sigue habiendo un solo ítem, con la descripción en varios renglones.
+7) Generar PDF y verificar que la descripción sale dentro de la misma fila/ítem.
+
+Validación técnica realizada:
+- Se probó por función aislada que una tabla visible con líneas de continuación devuelve 1 solo item para esa descripción multirenglón, no varios items.

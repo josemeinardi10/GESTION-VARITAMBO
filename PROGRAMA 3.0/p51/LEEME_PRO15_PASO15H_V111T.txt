@@ -1,0 +1,36 @@
+PRO_15 PASO 15H - OPTIMIZACION PROFUNDA DE LISTAS DE PRECIOS
+
+BASE:
+PRO_15_PASO15G4_V111S_optimizacion_stock_productos.zip
+
+ZIP RESULTANTE:
+PRO_15_PASO15H_V111T_optimizacion_listas_precios_profunda.zip
+
+QUE INCLUYE:
+- optimizacion profunda del modulo Listas de precios
+- reutilizacion de tabs y treeviews en vez de recrearlos completos en cada refresco
+- cache seguro de filas base, filtros y filas renderizadas por lista
+- render por bloques para listas normales para evitar cuelgues con listas grandes
+- busqueda global apoyada sobre indice cacheado reutilizable
+- busqueda global worker usando el indice cacheado, sin rearmar todas las listas en cada tecla
+- resolucion directa de row_idx desde el iid del treeview para editar/eliminar mas rapido y preciso
+- invalidacion centralizada de caches de listas al refrescar desde servicios o guardados
+- nuevas metricas de rendimiento pro15h_* para medir el modulo
+
+ARCHIVOS TOCADOS:
+- gestorfacturaa_pro03_paso3d.py
+- gv_core_services.py
+- LEEME_PRO15_PASO15H_V111T.txt
+
+COMO PROBAR:
+1) Abrir Listas de precios con varias listas grandes.
+2) Cambiar entre listas y verificar que el cambio de pestañas se sienta mas liviano.
+3) Buscar por codigo o descripcion en una lista normal y comprobar que la tabla no se congele.
+4) Probar Búsqueda global con varias listas grandes y verificar que responda mejor.
+5) Aislar un item desde Búsqueda global y comprobar que siga abriendo la lista real de origen.
+6) Editar y eliminar productos para confirmar que sigue resolviendo bien el item seleccionado.
+7) Entrar a Diagnóstico de rendimiento y revisar eventos pro15h_*.
+
+NOTA:
+- no cambia la logica funcional de listas ya aprobada
+- apunta a fluidez, menos repintado pesado y menor costo de refresco

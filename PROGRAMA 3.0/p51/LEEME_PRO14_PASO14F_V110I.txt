@@ -1,0 +1,17 @@
+PRO_14 Paso 14F - Sincronización multi-PC de Usuarios / Roles / Auditoría / Seguridad
+
+Base usada:
+PRO_14_PASO14E_V110H_sync_proveedores_multi_pc.zip
+
+Incluye:
+- recarga multi-PC de usuarios
+- recarga multi-PC de roles y permisos
+- recarga multi-PC de auditoría de usuarios
+- recarga multi-PC de seguridad operativa
+- actualización del usuario actual en memoria cuando cambió remotamente su ficha/rol
+- reaplicación de menú/permisos UI después de la recarga remota
+- refresco de paneles abiertos de usuarios, roles, auditoría y seguridad
+- en Seguridad operativa, el panel ahora también actualiza los campos de política al refrescar
+
+Objetivo:
+Que los cambios hechos en una PC sobre administración de usuarios y seguridad se reflejen automáticamente en otra PC conectada al mismo backend PostgreSQL central.

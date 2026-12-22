@@ -1,0 +1,16 @@
+PRO_16 CHEQUES PASO 2 - FIX V116P
+
+Ajuste realizado:
+- se reforzó la búsqueda del cheque de terceros asociado a un pago de proveedor
+- ya no depende de una coincidencia demasiado rígida
+- ahora busca por número de cheque y luego afina progresivamente por banco, monto, CUIT proveedor y nombre proveedor
+- si queda un único candidato o uno claramente mejor, lo toma
+
+Objetivo:
+- permitir eliminar el pago del proveedor y devolver el cheque a PENDIENTE cuando el cheque sí existe en la planilla con estado CEDIDO A
+
+Archivos verificados con compilación:
+- gv_core_operaciones.py
+- gv_core_services.py
+- gv_core_ctacte.py
+- gestorfacturaa_pro03_paso3d.py

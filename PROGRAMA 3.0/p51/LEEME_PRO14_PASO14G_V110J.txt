@@ -1,0 +1,22 @@
+PRO_14 PASO 14G - SINCRONIZACION MULTI-PC DE STOCK / PRODUCTOS / REPORTES
+
+Base tomada:
+PRO_14_PASO14F_V110I_sync_usuarios_roles_auditoria_seguridad_multi_pc.zip
+
+Objetivo:
+Completar el refresco multi-PC de vistas abiertas de Stock / Productos / Reportes.
+
+Incluye:
+- refresco visual multi-PC para ventana abierta de Reportes stock/costos
+- refresco visual multi-PC para ventana abierta de Movimientos de stock
+- refresco visual multi-PC para ventana abierta de Gerencial stock/costos
+- resincronizacion de combos de producto en reportes cuando cambia catalogo/descripcion/producto
+- resincronizacion de combo de rubro en gerencial cuando cambian productos/rubros
+- proteccion para no disparar mensajes por fechas invalidas mientras entra un refresco remoto
+
+Archivos tocados:
+- gestorfacturaa_pro03_paso3d.py
+- gv_data_backend.py
+
+Validacion realizada:
+- compilacion de sintaxis OK con py_compile

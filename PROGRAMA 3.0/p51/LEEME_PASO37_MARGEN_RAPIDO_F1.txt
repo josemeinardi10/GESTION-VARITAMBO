@@ -1,0 +1,14 @@
+PASO 37 - MARGEN RAPIDO EN LISTAS DE PRECIOS
+
+Cambios:
+- Se quito de la barra principal el campo visible de Margen %.
+- En la pestaña Listas de precios, F1 abre una ventana pequeña con el margen actual.
+- F1 nuevamente aplica el porcentaje y cierra la ventana.
+- Enter aplica y cierra.
+- Esc o el boton X cierra sin aplicar.
+- Se conserva margen_var, su traza de refresco y los calculos existentes de margen e IVA.
+
+Validacion realizada:
+- Compilacion sintactica Python (py_compile) del archivo principal: correcta.
+
+Pendiente de validar en Windows con la interfaz real y los calculos de precios.

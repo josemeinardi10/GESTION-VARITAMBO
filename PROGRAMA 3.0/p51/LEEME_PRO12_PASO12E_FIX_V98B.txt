@@ -1,0 +1,16 @@
+PRO_12 Paso 12E FIX V98B
+
+Corrección aplicada:
+- Se corrige el bloqueo previo al login cuando PostgreSQL está apagado o inaccesible.
+- El diálogo de despliegue bloqueado ahora se muestra de forma visible y estable antes del login.
+- La ventana principal ya no se oculta antes del chequeo de despliegue.
+- Si se cancela o se cierra el bloqueo, la salida del programa se hace de forma limpia para evitar dejar el proceso vivo en CMD.
+
+Cómo probar:
+1. Cerrar todas las instancias.
+2. Apagar PostgreSQL.
+3. Abrir el programa.
+4. Debe aparecer la ventana de despliegue bloqueado y no cerrarse sola.
+5. Pulsar Salir: el programa debe terminar por completo.
+6. Volver a iniciar PostgreSQL.
+7. Abrir el programa otra vez: debe pasar al login normal.

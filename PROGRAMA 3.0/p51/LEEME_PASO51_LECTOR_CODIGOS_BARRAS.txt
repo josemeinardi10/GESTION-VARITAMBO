@@ -1,0 +1,31 @@
+PASO 51 - LECTOR DE CODIGOS DE BARRAS EN VENTAS
+
+Base: PASO 50 - facturar directo desde Ventas.
+
+Esta etapa incorpora un campo de lectura USB HID en Ventas. El lector actua
+como teclado y debe estar configurado para enviar Enter al terminar cada
+lectura. El codigo leido se busca de forma exacta en las filas de las listas
+de precios y, si existe, en los codigos de barras ya presentes en el catalogo
+de productos vinculados por codigo interno/codigo.
+
+Al encontrar una sola coincidencia, agrega el articulo con el calculo actual
+de precio publico e IVA de la lista. Si el mismo articulo/precio/IVA ya esta
+en el carrito, aumenta su cantidad en una unidad. Si no hay coincidencia o
+hay mas de una lista posible, avisa y no agrega ningun articulo.
+
+No se modificaron las rutinas de facturacion, emision ARCA, stock, remitos,
+PostgreSQL ni sincronizacion. Se conserva el buscador manual y el resto del
+PASO 50.
+
+IMPORTANTE: esta primera etapa no incorpora aun una pantalla para administrar
+multiples codigos por producto. Eso queda para la etapa siguiente, luego de
+validar el lector fisico y el flujo de Ventas.
+
+PRUEBA CUANDO LLEGUE EL LECTOR:
+1. Conectar el lector USB.
+2. Abrir Bloc de notas y escanear un producto: debe escribir el codigo.
+3. Confirmar que el lector envie Enter al finalizar.
+4. En VARITAMBO > Ventas, escanear un codigo que coincida con el codigo de
+   una fila de lista de precios.
+5. Verificar que se agregue con precio/IVA correctos y que repetirlo aumente
+   la cantidad.

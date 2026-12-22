@@ -1,0 +1,26 @@
+PRO_10 Paso 10D - recuperación, backup y rollback de versión
+
+Se agregó en Datos:
+- Recuperación / rollback…
+- Crear backup integral…
+- Crear punto de rollback…
+- Aplicar rollback ZIP…
+- Restaurar carpeta backup…
+
+Incluye:
+- módulo gv_core_recovery.py
+- script generar_backup_integral.py
+- script generar_punto_rollback.py
+- script aplicar_rollback_version.py
+
+Alcance:
+- backup integral del programa + datos operativos
+- punto de rollback solo de versión
+- rollback desde ZIP con backup previo automático
+- restauración desde carpetas BACKUP_PRE_UPDATE_* o BACKUP_PRE_ROLLBACK_*
+
+Salidas:
+- BACKUPS/INTEGRALES
+- BACKUPS/ROLLBACK_VERSION
+- BACKUPS/PRE_ROLLBACK
+- ACTUALIZACIONES/BACKUP_PRE_UPDATE_*

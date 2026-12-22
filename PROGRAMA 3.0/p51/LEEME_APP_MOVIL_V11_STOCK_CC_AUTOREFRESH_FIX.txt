@@ -1,0 +1,27 @@
+V11 - App móvil / tablet - corrección stock, cuenta corriente y auto-refresco
+
+Base: PRO_20_OS_MEMORIA_MULTIPC_POSTGRES_APP_MOVIL_V10_CONSTANCIA_VALORIZACION.zip
+
+Cambios principales:
+- Corrige búsqueda de productos para stock desde documentos móviles:
+  ahora cruza contra codigo_interno, codigo, codigo_barras, producto_id y descripción.
+- Aplica stock usando la lógica central del sistema y origen por línea, evitando duplicados y permitiendo reintentos.
+- Corrige cuenta corriente para que la orden/remito móvil valorizado se cargue bajo la misma clave del cliente que usa Resúmenes/Cuenta Corriente.
+  Si el cliente no tiene CUIT, usa/crea el _uid interno correspondiente.
+- No marca el documento como integración finalizada si falló stock o cuenta corriente; queda pendiente y permite volver a aplicar.
+- Refuerza el auto-refresco del panel Móvil: vuelve a programar el refresco automático y mantiene lectura directa cada pocos segundos.
+- Refresca vistas relacionadas después de aplicar stock/CC.
+
+Prueba recomendada:
+1. Crear/sincronizar una orden móvil de prueba.
+2. Esperar que aparezca sola en Móvil sin reiniciar.
+3. Valorizarla desde PC.
+4. Aplicar stock/CC y elegir Sí a cuenta corriente.
+5. Verificar que:
+   - el stock tenga movimiento de salida para productos existentes;
+   - la cuenta corriente del cliente muestre la orden/remito como pendiente;
+   - el panel Móvil muestre Valorización/Integración correcta.
+
+Notas:
+- No hace falta recompilar la app Android para esta corrección.
+- Si un ítem viene de una lista pero no existe en Productos, seguirá avisando que no descuenta stock.

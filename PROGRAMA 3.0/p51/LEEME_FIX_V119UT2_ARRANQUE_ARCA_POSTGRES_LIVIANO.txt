@@ -1,0 +1,23 @@
+PRO_16_FIX_V119UT2_ARRANQUE_ARCA_POSTGRES_LIVIANO
+
+Base: PRO_16_FIX_V119US2_ARRANQUE_POSTGRES_SIN_SPLASH_COLGADA.zip
+
+Motivo:
+Después de activar la configuración de padrón ARCA/AFIP por CUIT, el programa quedaba en la splash al 14%: "Preparando entorno de trabajo / Configurando estilo e interfaz".
+Ese punto está justo antes de pasar a "Inicializando acceso a datos" y la causa más probable es una validación inicial de PostgreSQL/DDL que queda esperando, no una consulta de CUIT en sí misma.
+
+Cambio único:
+Arranque PostgreSQL ultra liviano: durante la splash ya no se ejecuta ensure_storage()/DDL contra PostgreSQL por defecto. La tabla compartida se considera existente en bases ya inicializadas y las lecturas reales se realizan después, cuando cada módulo carga sus datos. Esto evita que una espera/lock de PostgreSQL deje la splash clavada.
+
+Detalle técnico:
+- RepositoryRegistry.ensure_files(), en modo postgres, ya no abre conexión ni ejecuta create schema/table/index durante el arranque.
+- Marca las storages PostgreSQL como listas para permitir que el arranque continúe.
+- Si alguna instalación nueva necesita forzar la creación de tabla al iniciar, puede agregar startup_ensure_storage=true en data_backend_config.json.
+- Mantiene autocompletar ARCA/AFIP por CUIT de V119UR2.
+- Mantiene factura AFIP async, PDFs compartidos, sincronización liviana, PostgreSQL tolerante, órdenes sin garantía y arranque rápido.
+
+No modifica:
+Datos, PDFs, Facturación, Remitos, Órdenes, Stock, Caja, Resúmenes, Cheques ni configuración AFIP.
+
+Verificación:
+py_compile de 48 .py OK, compile() de 48 .py OK, ZIP íntegro, 48 .py en raíz, sin carpeta work_* y sin __pycache__.

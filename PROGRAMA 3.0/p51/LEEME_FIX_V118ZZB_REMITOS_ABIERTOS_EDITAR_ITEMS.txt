@@ -1,0 +1,22 @@
+PRO_16_FIX_V118ZZB_REMITOS_ABIERTOS_EDITAR_ITEMS
+
+Base usada:
+- PRO_16_FIX_V118ZZA_REMITOS_NUMERO_EDITABLE_ABIERTO_DEFAULT.zip
+
+Cambio:
+- Remitos abiertos: ahora se puede modificar la cantidad de una línea ya guardada anteriormente.
+- Remitos abiertos: ahora se puede quitar/eliminar una línea ya guardada anteriormente.
+- Al guardar el remito abierto modificado, se recalculan los efectos del remito:
+  * se revierten los movimientos de stock anteriores vinculados a ese remito;
+  * se vuelven a aplicar los movimientos según los ítems actuales;
+  * se recalculan productos afectados;
+  * se actualiza el PDF del remito;
+  * se actualiza cuenta corriente/resumen si corresponde.
+- Si el movimiento de cuenta corriente del remito ya fue pagado o vinculado a recibo, se bloquea la modificación para evitar inconsistencias.
+- Se mantiene bloqueado cambiar el código/producto de una línea ya guardada; si se necesita otro producto, se quita la línea y se agrega el producto correcto.
+- No se tocó todavía el paso de enviar/preparar factura desde remitos.
+
+Verificación:
+- py_compile/compile() de 48 archivos .py sin errores.
+- Prueba lógica de detección de cambios: sin cambios, cantidad modificada y línea eliminada.
+- Integridad del ZIP verificada con unzip -t.

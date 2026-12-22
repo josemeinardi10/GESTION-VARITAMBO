@@ -1,0 +1,51 @@
+PROGRAMA GESTION 4
+PRO_10 Paso 10A - pruebas automáticas de backend
+Versión: V82
+
+Base usada:
+- PRO_09_PASO9F_exportaciones_tableros_v81.zip
+
+Qué agrega este paso:
+- Menú Datos > Pruebas automáticas backend…
+- Menú Datos > Exportar pruebas automáticas…
+- Módulo nuevo gv_core_backend_tests.py
+- Script nuevo ejecutar_pruebas_backend.py
+
+Qué prueban las pruebas automáticas:
+1) Backend temporal aislado (sin tocar datos reales)
+   - estado inicial
+   - carga de estructuras por defecto
+   - guardado/carga simple
+   - save_many
+   - rollback de save_many ante error
+   - validación de integridad
+   - comparación contra JSON legacy
+   - diagnóstico
+   - exportación de chequeo
+   - exportación de diagnóstico JSON
+   - exportación de reporte técnico
+   - creación de backup ZIP
+
+2) Entorno real (solo lectura)
+   - estado backend
+   - integridad
+   - comparación legacy
+   - chequeo completo
+   - conexión PostgreSQL si corresponde
+
+Cómo probar desde la app:
+- Abrir el programa
+- Ir a Datos > Pruebas automáticas backend…
+- Debe abrir una ventana con el resumen de resultados
+- Ir a Datos > Exportar pruebas automáticas…
+- Debe guardar TXT y JSON en REPORTES/TESTS_BACKEND
+
+Cómo probar por consola:
+- Abrir una terminal en la carpeta del programa
+- Ejecutar: python ejecutar_pruebas_backend.py
+- Debe imprimir rutas TXT y JSON generadas
+
+Notas:
+- Las pruebas de laboratorio usan una carpeta temporal separada
+- No modifican los datos reales del usuario
+- Las pruebas del entorno real son de lectura y pueden informar advertencias si los datos del usuario tienen observaciones

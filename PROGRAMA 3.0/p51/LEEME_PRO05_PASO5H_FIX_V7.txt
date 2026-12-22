@@ -1,0 +1,15 @@
+PRO_05 Paso 5H - Fix V7 guardado de recibos
+
+Causa corregida:
+- save_many(...) en PostgreSQL seguía reingresando por self._repo(name) dentro de la transacción agrupada.
+- self._repo() llama a ensure_runtime(), y ensure_runtime() terminaba ejecutando ensure_files()/ensure_storage().
+- En PostgreSQL eso abre otra conexión y ejecuta DDL mientras la transacción del guardado ya había hecho INSERT/UPDATE.
+- Resultado probable: bloqueo contra la propia transacción y la UI queda en “no responde”, típicamente al pasar de recibos a resumenes.
+
+Corrección aplicada:
+- ensure_runtime() ya no ejecuta ensure_files() en cada acceso cuando el modo activo es postgres.
+- save_many(...) toma los repositorios directamente desde self.repositories dentro de la misma transacción.
+- Se evita reabrir conexiones/DDL intermedios mientras se guardan varias colecciones.
+
+Base usada:
+- PRO_05_PASO5H_fix_recibo_traba_v6_patch_real.zip

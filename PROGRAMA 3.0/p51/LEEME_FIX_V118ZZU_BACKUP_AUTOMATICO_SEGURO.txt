@@ -1,0 +1,34 @@
+PRO_16 FIX V118ZZU - BACKUP AUTOMATICO SEGURO
+================================================
+
+Base usada:
+PRO_16_FIX_V118ZZT_PANEL_SALUD_SISTEMA.zip
+
+Cambio único:
+Se agrega un sistema de backup seguro automático/manual desde el menú Sistema.
+
+Funciones nuevas:
+- Sistema > Crear backup seguro ahora…
+- Sistema > Estado de backups…
+- Sistema > Abrir carpeta BACKUPS
+- Backup automático diferido al iniciar, una vez por día, guardado en:
+  BASE_DIR/BACKUPS/SISTEMA
+
+Contenido del backup:
+- Snapshot del backend activo mediante gv_data_backend.
+- En PostgreSQL, lee las colecciones desde el backend activo.
+- En modo local_json, lee las colecciones desde archivos locales.
+- Agrega configuración contextual y estado del sistema dentro del ZIP.
+- Verifica integridad del ZIP generado con testzip().
+
+Seguridad:
+- Corre en hilo de fondo para no congelar la interfaz.
+- No modifica Remitos, Facturación, Órdenes de servicio, stock, cuenta corriente, resúmenes, productos ni datos guardados.
+- Si falla, registra el error en LOGS/CRASH/backup_auto_v118zzu.txt y no cierra la aplicación.
+- Limpia backups automáticos antiguos conservando los 14 más recientes.
+
+Verificación realizada:
+- py_compile sobre 48 archivos .py sin errores.
+- compile() sobre 48 archivos .py sin errores.
+- ZIP generado sin carpeta interna work_*.
+- ZIP generado sin __pycache__.

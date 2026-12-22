@@ -1,0 +1,15 @@
+V37 - Corrección Recibidas desde app + Remito cliente manual
+
+Cambios:
+- Órdenes de servicio > Recibidas desde app: el botón Refrescar ahora y el auto-refresco fuerzan lectura fresca desde PostgreSQL, sin usar caché local del repositorio. Esto corrige PCs cliente donde las órdenes móviles recién sincronizadas no aparecían hasta cerrar y abrir el programa.
+- Remitos > Nuevo remito: al activar Cliente manual / casual, los campos Nombre/CUIT/Teléfono/Dirección quedan editables y se enfoca automáticamente el campo Nombre.
+
+No requiere recompilar la app Android. Es cambio del programa PC/API.
+
+Prueba recomendada:
+1) Abrir API V37 con el .env funcionando.
+2) Abrir programa PC V37.
+3) Sincronizar una orden desde el celular.
+4) Ir a Órdenes de servicio > Recibidas desde app y esperar o tocar Refrescar ahora.
+5) Verificar que aparece sin reiniciar el programa.
+6) Ir a Remitos > Nuevo remito, marcar Cliente manual / casual y escribir nombre manual.

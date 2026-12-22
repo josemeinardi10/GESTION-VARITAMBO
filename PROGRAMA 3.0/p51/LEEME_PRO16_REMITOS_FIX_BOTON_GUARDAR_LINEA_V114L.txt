@@ -1,0 +1,13 @@
+PRO_16 - REMITOS - FIX BOTON GUARDAR CAMBIOS LINEA V114L
+
+Ajuste realizado:
+- Correccion del modo edicion de lineas en Remitos.
+- El boton 'Guardar cambios linea' quedaba deshabilitado cuando se editaba la primera linea del remito.
+- La causa era una interpretacion incorrecta del indice 0 como si no hubiera linea activa en edicion.
+
+Correccion aplicada:
+- Se normalizo la lectura del indice de edicion sin perder el valor 0.
+- Ahora el boton 'Guardar cambios linea' se habilita correctamente tambien al editar la primera linea.
+
+Archivos tocados:
+- gv_core_remitos.py

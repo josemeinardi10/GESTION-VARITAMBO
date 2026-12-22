@@ -1,0 +1,23 @@
+VARITAMBO PC - PASO 8
+Optimización del cálculo de stock durante la emisión de remitos
+
+CAMBIO INCLUIDO
+- Se calcula el mapa de stock una sola vez al procesar los ítems del remito, y se actualiza incrementalmente por producto. Antes se reconstruía y ordenaba el historial completo repetidamente para cada ítem.
+- Se recalculan los movimientos de todos los productos afectados en una pasada agrupada, en vez de filtrar el historial completo una vez por cada producto.
+- Se conserva la lógica de movimientos, stock negativo, cantidades, orden cronológico y ajustes.
+
+VALIDACIONES REALIZADAS
+- Compilación sintáctica de los módulos Python modificados.
+- Prueba de equivalencia con 30 historiales de stock generados aleatoriamente: los saldos finales y los campos stock_previo, stock_final y cantidad coinciden con el cálculo anterior para los productos afectados.
+- Integridad del ZIP verificada al generarse.
+
+IMPORTANTE
+Este paso reduce un cuello de botella algorítmico concreto que podía crecer mucho cuando existe un historial extenso de movimientos de stock. No se ha probado todavía contra la base PostgreSQL real ni se puede afirmar que elimine todos los bloqueos de la interfaz: la preparación del remito aún contiene otras operaciones síncronas y la generación del PDF/guardado ya usa su trabajador existente.
+
+PRUEBA RECOMENDADA
+1. Extraer el ZIP en una carpeta nueva; no reemplazar la instalación habitual.
+2. Usar datos de prueba o una copia de seguridad.
+3. Emitir un remito con varios productos registrados.
+4. Verificar saldo de stock, movimientos generados, cuenta corriente si corresponde, remito guardado y PDF.
+5. Comparar el tiempo con el que tardaba antes y observar si la ventana de progreso sigue quedando estática.
+6. Si persiste el congelamiento, enviar los registros de LOGS relacionados con REMITOS; el siguiente paso debe instrumentar/aislar el tramo síncrono restante antes de moverlo a segundo plano.

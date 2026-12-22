@@ -1,0 +1,48 @@
+PRO_16 LISTAS OPTIMIZACION MAXIMA V116Z
+
+Base tomada:
+- PRO_16_CHEQUES_OPTIMIZACION_EXTREMA_V116Y.zip
+
+Objetivo:
+- llevar Listas de precios al maximo nivel practico de optimizacion dentro de la arquitectura actual (Tkinter + listas cargadas en memoria), sin cambiar el comportamiento visible.
+
+Ajustes aplicados:
+1) Filtro local incremental
+- cuando el usuario sigue escribiendo, la busqueda local intenta filtrar desde el subconjunto anterior en vez de recorrer toda la lista desde cero.
+- se agrego indice rapido por codigo para coincidencias exactas.
+
+2) Busqueda global incremental
+- la busqueda global ahora reutiliza coincidencias anteriores cuando el texto nuevo extiende al texto previo.
+- se agrego indice global por codigo para busquedas exactas.
+
+3) Render inteligente de Treeview
+- si la misma vista ya esta pintada, no repinta.
+- si el orden no cambio, actualiza solo filas modificadas.
+- si la mayoria de las filas sigue siendo la misma, hace diff parcial (insert/update/delete/move) en vez de borrar y reconstruir todo.
+- solo cae a render completo chunked cuando realmente conviene.
+
+4) Chunk adaptativo
+- para volumenes grandes se aumenta el tamano del bloque de render para terminar antes sin congelar la UI.
+
+5) Warmup de cache al entrar a la pestaña
+- al cambiar de lista, se precalientan cache base, filtro, render y busqueda global para bajar el costo de la primera interaccion.
+
+6) Debounce mas agresivo y adaptativo
+- la busqueda reacciona mas rapido para codigos exactos y un poco mas suavemente para texto corto.
+
+Resultado esperado:
+- cambio de lista mas fluido
+- filtrado local mas rapido
+- busqueda global mas liviana
+- menos repintado inutil
+- mejor comportamiento con listas grandes
+
+Verificacion:
+- compilacion OK de gestorfacturaa_pro03_paso3d.py
+- compilacion OK de gv_core_services.py
+- compilacion OK de gv_core_operaciones.py
+- compilacion OK de gv_core_ctacte.py
+
+Limite honesto:
+- este es un salto fuerte dentro de la arquitectura actual.
+- el siguiente salto grande real ya seria con cambios de arquitectura mas profundos (virtualizacion de grillas, backend de consultas dedicado, etc.).

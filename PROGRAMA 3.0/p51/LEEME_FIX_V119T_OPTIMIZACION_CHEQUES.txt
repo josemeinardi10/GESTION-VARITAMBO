@@ -1,0 +1,22 @@
+PRO_16_FIX_V119T_OPTIMIZACION_CHEQUES
+
+Base usada: PRO_16_FIX_V119SA_CIERRE_PERIODO_ACTUAL_Y_MENU.zip
+
+Cambio único:
+Optimización profunda de Cheques sin reactivar tareas automáticas de fondo.
+
+Incluye:
+- Vista liviana inicial para Cheques de terceros.
+- Botón Mostrar todos los cheques.
+- Botón Vista liviana cheques.
+- Vista liviana inicial para Cheques propios.
+- Botón Mostrar todos propios.
+- Botón Vista liviana propios.
+- Caché de lectura de Excel por firma de archivo para evitar recargas repetidas si CHEQUES.xlsx no cambió.
+- Búsqueda con debounce más conservador.
+- Render por lotes para grillas grandes, evitando trabas al cargar historiales completos.
+- Menos refrescos automáticos al abrir la pestaña.
+- Log: LOGS/CRASH/cheques_opt_v119t.txt
+
+No modifica datos, backend, PDFs existentes, Remitos, Facturación, Órdenes de servicio, stock, cuenta corriente, resúmenes, productos ni caja.
+No reactiva sincronización automática multi-PC, auto-sync de Remitos, dólar BNA automático ni tareas automáticas de fondo.

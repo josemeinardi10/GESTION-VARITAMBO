@@ -1,0 +1,11 @@
+PRO_07 - PASO 7D - PDF Y REPRESENTACION IMPRESA FISCAL - V63
+
+Cambios incluidos:
+- PDF fiscal con leyendas obligatorias segun tenga CAE o no.
+- Se agrego representacion ORIGINAL / REIMPRESION.
+- Se agrega moneda, cotizacion y comprobante asociado en notas.
+- Se guarda snapshot fiscal del cliente y del emisor para reimpresion consistente.
+- Se agrega boton Reimprimir PDF en historial de Facturacion.
+- Si falta el PDF al abrir / enviar / imprimir, el sistema lo regenera desde el historial usando los datos guardados del comprobante.
+
+Base utilizada: PRO_07_PASO7C_numeracion_puntos_venta_v62.zip

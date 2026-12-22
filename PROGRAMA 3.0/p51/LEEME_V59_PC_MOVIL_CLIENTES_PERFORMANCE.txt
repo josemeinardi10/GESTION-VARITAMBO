@@ -1,0 +1,34 @@
+VARITAMBO V59 - PC + App móvil
+
+Cambios incluidos:
+
+1) PC - Órdenes de servicio > Recibidas desde app
+- El estado de clientes contraídos/minimizados se conserva.
+- Si el auto-refresco detecta cambios, ya no vuelve a abrir automáticamente los clientes que el usuario dejó cerrados.
+- El panel usa auto-refresco liviano: primero revisa un marcador de cambios y no reconstruye toda la tabla cada pocos segundos.
+- Si la pestaña no está visible, baja la frecuencia de refresco para que el programa general quede más ágil.
+- Se evita refrescar historiales pesados varias veces seguidas.
+
+2) App móvil
+- Se agregó Crear cliente nuevo desde el buscador de clientes del formulario de orden/remito.
+- El cliente se guarda localmente en el celular, queda disponible offline y entra en cola de sincronización.
+- Cuando se sincroniza, la API agrega/actualiza el cliente en la colección Clientes de PostgreSQL.
+- Si una orden/remito viene con un cliente creado en la app, también viaja una copia del cliente dentro del documento para evitar órdenes sin cliente si falla el orden de sincronización.
+
+3) API móvil
+- Procesa entity_type=cliente.
+- Inserta o actualiza clientes nuevos en app_collections/clientes.
+- Mantiene compatibilidad con documentos móviles ya existentes.
+- Conserva la API segundo plano V57.
+
+Instalación:
+- Cerrar el programa en todas las PC.
+- Reemplazar la carpeta APPGV por esta versión o copiarla encima aceptando reemplazar.
+- En la PC servidor, si ya estaba instalada la API segundo plano V57, ejecutar:
+  05_DESINSTALAR_API_MOVIL_SEGUNDO_PLANO.bat
+  06_REPARAR_API_MOVIL_DEPENDENCIAS.bat
+  01_INSTALAR_API_MOVIL_SEGUNDO_PLANO.bat
+- Verificar con 04_VER_ESTADO_API_MOVIL.bat.
+
+Nota:
+Para usar la opción Crear cliente nuevo desde el celular hay que recompilar/instalar el APK desde el mobile_app incluido en esta versión.

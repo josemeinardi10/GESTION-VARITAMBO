@@ -1,0 +1,16 @@
+V32 - Gestión de documentos pendientes en app móvil/tablet
+
+Cambios principales en la app:
+- Historial de documentos más completo.
+- Filtro "Con error".
+- Ver detalle técnico/error de una orden/remito.
+- Editar orden/remito pendiente antes de sincronizar.
+- Borrar documento pendiente antes de sincronizar.
+- Marcar para reintentar sincronización.
+- Reintentar sincronización ahora.
+- Si falla la subida al servidor, se guarda el error en la cola para verlo desde Historial.
+- Al editar un documento pendiente se regenera el PDF y se actualiza la cola de sincronización.
+
+Notas:
+- Los documentos ya sincronizados no se pueden editar/borrar desde el celular para evitar diferencias con la PC.
+- La app mantiene numeración real reservada, PDFs, firma, adjuntos e historial de V31.

@@ -1,0 +1,23 @@
+PRO_16 LISTAS – OPTIMIZACION EXTREMA V117L
+
+Base usada:
+- PRO_16_LISTAS_BARRA_GRANDE_MOSTRAR_TODOS_V117K.zip
+
+Mejoras aplicadas en la seccion Listas de precios:
+- cache de filtrado por lista, texto y codigo aislado
+- filtrado incremental cuando se sigue escribiendo
+- cache de filas ya calculadas para la vista visible
+- render diferencial de la grilla: si no cambio, no repinta; si cambio poco, actualiza solo filas distintas
+- warmup de cache al entrar a la pestaña y listas vecinas
+- debounce de busqueda mas corto
+- actualizacion de estado visible con cantidad de productos mostrados
+- invalidacion centralizada de cache cuando cambian las listas
+
+Objetivo:
+- aliviar busquedas
+- evitar repintados completos innecesarios
+- hacer mas fluido el cambio entre listas
+- reducir recalculo repetido de precios visibles
+
+Verificacion:
+- compilacion OK de gestorfacturaa_pro03_paso3d.py

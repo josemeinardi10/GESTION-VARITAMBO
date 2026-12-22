@@ -1,0 +1,18 @@
+PASO 23 - FINALIZACION DEL REMITO Y REPORTES DIFERIDOS
+
+Base: APPGV_paso22_auditoria_remito_segundo_plano.zip
+
+Cambios:
+1. Al confirmar el guardado en backend y la generación/registro del PDF, la ventana de progreso ya no espera a que termine el recálculo independiente de costos. La confirmación informa cuando la actualización de costos continúa en segundo plano.
+2. El refresco automático de reportes de órdenes de servicio deja de ejecutarse cuando la pestaña Reportes no está visible. Se marca como pendiente y se actualiza al entrar en esa pestaña.
+3. Se mantiene el refresco manual y el comportamiento de filtros de la pestaña Reportes.
+
+Motivo:
+Los diagnósticos mostraron que la finalización visible del remito duraba varios segundos, en parte porque la ventana de progreso esperaba al recálculo de costos. También se detectó un callback de reportes de órdenes de servicio de 0,767 s mientras se emitía un remito.
+
+Verificaciones realizadas:
+- Compilación sintáctica de todos los archivos Python con compileall.
+- Verificación de integridad del ZIP.
+
+Limitación:
+Esta versión no se ejecutó en la PC del usuario contra su PostgreSQL real. Debe probarse con un remito de prueba. La persistencia y el recálculo de costos siguen ejecutándose; solo se desacopla la confirmación visual del remito y se evita refrescar reportes que no están visibles.

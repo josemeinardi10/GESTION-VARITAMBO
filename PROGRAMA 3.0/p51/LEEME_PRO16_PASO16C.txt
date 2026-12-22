@@ -1,0 +1,19 @@
+PRO_16 PASO 16C
+
+Base derivada de PRO_16_PASO16B_MEDICION_REAL_V113A.
+
+Objetivo de este subpaso:
+- aliviar el arranque
+- separar el primer render de cargas visuales pesadas
+- no cambiar reglas de negocio ni comportamiento funcional visible
+
+Implementación concreta:
+- nuevo módulo gv_core_arranque_liviano.py
+- diferido de refrescos iniciales pesados en Proveedores, Compras, Resúmenes, Recibos, Cheques y Caja
+- forzado inmediato del warmup si el usuario entra a una tab antes de que corra la carga programada
+- reportes técnicos PRO16C en DIAGNOSTICO_TECNICO
+
+
+Ajuste V113C:
+- corregida recursión al iniciar Tk antes de que exista self.tk
+- el warmup de PRO_16C ahora inicializa su estado usando __dict__ directo

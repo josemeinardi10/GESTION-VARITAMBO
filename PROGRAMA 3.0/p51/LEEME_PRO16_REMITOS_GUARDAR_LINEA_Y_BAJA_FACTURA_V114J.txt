@@ -1,0 +1,37 @@
+PRO_16 REMITOS / FACTURACION - AJUSTE V114J
+
+Base de partida:
+PRO_16_REMITOS_FIX_MODIFICAR_LINEA_V114I.zip
+
+Cambios realizados:
+
+1) REMITOS - EDICION DE LINEA
+- El botón ahora cambia de texto según el estado:
+  * "Modificar línea" cuando solo hay una fila seleccionada
+  * "Guardar cambios línea" cuando la fila ya fue cargada en modo edición
+- Se reforzó el mensaje de ayuda para indicar explícitamente cómo guardar los cambios de la línea editada.
+
+2) FACTURACION - FACTURA VINCULADA A REMITO
+- Se agregó menú contextual con click secundario sobre el historial de facturas.
+- Nueva opción: "Eliminar factura".
+- Si la factura está vinculada a un remito, al eliminarla:
+  * también se elimina el remito vinculado
+  * se recalcula el stock
+  * se intenta eliminar el PDF del remito y el de la factura
+- Se revierte también el impacto comercial propio de la factura:
+  * caja
+  * cuenta corriente
+  * stock (si esa factura sí había generado movimientos)
+- Si la factura o el remito ya tienen movimientos aplicados en recibos/cuenta corriente, la baja se bloquea para no romper consistencia.
+
+3) UI
+- En historial de facturas, click derecho ofrece:
+  * Abrir PDF
+  * Reimprimir PDF
+  * Enviar
+  * Imprimir
+  * Eliminar factura
+
+Verificación:
+- py_compile OK
+- compileall OK

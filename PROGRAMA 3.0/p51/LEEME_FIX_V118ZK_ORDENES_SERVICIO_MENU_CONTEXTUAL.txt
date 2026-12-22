@@ -1,0 +1,20 @@
+PRO_16_FIX_V118ZK_ORDENES_SERVICIO_MENU_CONTEXTUAL
+
+Base usada:
+- PRO_16_FIX_V118ZJ_ORDENES_SERVICIO_DUPLICAR.zip
+
+Cambio:
+- En Órdenes de servicio > Historial se eliminaron los botones de acciones sobre órdenes.
+- Las acciones pasan a un menú contextual con clic derecho sobre la orden del historial:
+  - Modificar en formulario
+  - Duplicar como nueva
+  - Abrir PDF
+  - Abrir carpeta
+  - Regenerar PDF
+  - Eliminar orden
+  - Actualizar historial
+- Se mantiene doble clic para modificar en formulario.
+- Queda como criterio para futuras acciones de este estilo: agregarlas al menú contextual del historial, no como botones sueltos.
+
+Verificación:
+- Compilación sintáctica de gv_core_ordenes_servicio.py realizada sin errores.

@@ -1,0 +1,24 @@
+PRO_16_FIX_V119UR2_CLIENTES_AUTOCOMPLETAR_ARCA_CUIT
+
+Base usada: PRO_16_FIX_V119UQ2_FACTURACION_CARTEL_SIN_COSTO_AVISOS.zip
+
+Cambio único:
+- Clientes permite consultar ARCA/AFIP por CUIT y autocompletar datos disponibles del padrón/constancia.
+- Al salir del campo CUIT, si hay 11 dígitos y está habilitado, consulta automáticamente en segundo plano.
+- También hay botón y menú Fiscal > Consultar ARCA/AFIP ahora.
+- La consulta no bloquea Tkinter: corre en hilo secundario y actualiza la interfaz por after/poll.
+- Completa CUIT, Nombre/Razón social, Dirección, Localidad, Provincia y Condición fiscal sugerida.
+- Si el cliente ya tenía datos, la consulta automática completa solo campos vacíos; la consulta manual pregunta antes de reemplazar.
+
+Configuración requerida en afip_config.json:
+- cuit_emisor, cert_path, key_path y env ya usados para Facturación.
+- padron_enabled: true
+- padron_autocompletar_clientes: true
+
+Servicio ARCA/AFIP requerido:
+- ws_sr_constancia_inscripcion.
+
+Log:
+- LOGS/CRASH/clientes_padron_arca_v119ur2.txt
+
+No modifica Facturación, emisión AFIP, PDFs compartidos, PostgreSQL, sincronización, Remitos, Órdenes, Stock, Caja, Resúmenes ni Cheques.

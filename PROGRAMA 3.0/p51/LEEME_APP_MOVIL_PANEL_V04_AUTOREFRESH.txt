@@ -1,0 +1,17 @@
+PROGRAMA GESTION 4 - APP MOVIL PANEL V04 AUTOREFRESH
+
+Cambios sobre V03:
+- El panel Móvil ahora se auto-refresca cada pocos segundos.
+- Si el celular/tablet sincroniza una orden/remito mientras el programa de PC está abierto, aparece sin cerrar y volver a abrir.
+- El botón Refrescar ahora fuerza lectura directa desde PostgreSQL de ordenes_servicio y remitos.
+- La sincronización manual general del programa ahora también recarga ordenes_servicio y refresca el panel Móvil.
+- Se refrescan también historial de Remitos y de Órdenes cuando se detectan documentos móviles nuevos.
+
+Prueba recomendada:
+1. Abrir API V04 en servidor con el .env que ya funcionaba.
+2. Abrir el programa PC V04.
+3. Entrar a la pestaña Móvil.
+4. Desde el celular, crear orden/remito de prueba y tocar Sincronizar.
+5. En 3 a 6 segundos debe aparecer solo en el panel Móvil, sin reiniciar el programa.
+
+No cambia la app Android en esta versión: no hace falta recompilar ni reinstalar en el celular.

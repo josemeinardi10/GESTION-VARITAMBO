@@ -1,0 +1,25 @@
+VARITAMBO PC - PASO 6
+Guardado de remitos y PDF fuera del hilo principal
+
+BASE
+Esta versión conserva la corrección previa de facturación desde resúmenes de cuenta.
+
+CAMBIO
+- El guardado de las colecciones del remito mediante el backend y la generación del PDF se ejecutan en el worker del remito.
+- La ventana de progreso se muestra antes de empezar ese trabajo de E/S.
+- Si falla la escritura del backend, se informa explícitamente y no se muestra el mensaje de operación finalizada correctamente.
+- Si el guardado terminó pero falla el PDF, se informa que el remito fue guardado y que falló el PDF.
+
+LÍMITES
+- Esta etapa se concentra en el flujo de guardar remitos. No modifica todavía el guardado de órdenes de servicio ni recibos.
+- Los cálculos y validaciones que ocurren antes de iniciar el worker todavía se ejecutan en el hilo de interfaz; si el bloqueo ocurre ahí, requiere una etapa adicional.
+- No se probó contra la base PostgreSQL real ni contra la interfaz Windows del usuario. Compilación sintáctica Python completada.
+- El laboratorio de regresión tiene 4 errores conocidos en pruebas de facturación/reportes porque su clase _RegressionApp no define el atributo remitos; no se considera validación integral de la aplicación.
+
+PRUEBA RECOMENDADA
+1. Extraer el ZIP en una carpeta nueva; no sobrescribir la instalación habitual.
+2. Usar una copia/entorno de prueba, no datos reales.
+3. Emitir un remito sencillo.
+4. Mientras aparece la ventana, navegar a otra sección sin guardar cambios que afecten productos/stock/cuenta corriente durante esta primera prueba.
+5. Confirmar que el remito aparece en historial y que se genera el PDF.
+6. Si hay error, guardar el texto exacto y los logs de la carpeta LOGS.

@@ -1,0 +1,15 @@
+PRO_16 CHEQUES PASO 1A AJUSTE AUTO-REFRESH V116I
+
+Objetivo:
+Evitar que al abrir el programa la sección Cheques quede aparentemente vacía hasta apretar manualmente Mostrar todos o Refrescar.
+
+Ajustes aplicados:
+- se agregó autocarga inicial programada para Cheques con reintentos cortos a los 350 ms, 1200 ms y 2600 ms
+- al entrar a la pestaña Cheques se fuerza refresco automático de terceros y propios
+- en la primera autocarga se limpia la búsqueda de terceros para replicar el efecto de Mostrar todos sin intervención manual
+- se mantiene el blindaje de lectura segura del Paso 1A
+
+Resultado esperado:
+- Cheques de terceros debe aparecer solo al entrar a la pestaña, sin apretar Mostrar todos
+- Cheques propios debe aparecer solo al entrar a la pestaña, sin apretar Refrescar
+- si hay una lectura momentáneamente fallida, sigue aplicando snapshot/blindaje del Paso 1A

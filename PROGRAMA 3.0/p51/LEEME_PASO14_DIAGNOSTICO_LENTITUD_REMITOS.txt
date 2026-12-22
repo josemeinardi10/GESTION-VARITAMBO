@@ -1,0 +1,27 @@
+PASO 14 - DIAGNÓSTICO DE LENTITUD DE REMITOS
+
+Este paso NO pretende afirmar que la lentitud ya quedó solucionada. Incorpora mediciones locales para identificar qué etapa tarda y si el bucle de eventos de Tkinter deja de responder.
+
+CÓMO PROBAR
+1. Hacé una copia de seguridad de la versión que usás.
+2. Extraé este ZIP en una carpeta nueva y ejecutá VARITAMBO desde allí.
+3. Emití UN remito como los que se ponen lentos. Esperá a que termine todo, incluido el PDF y la actualización de las pantallas.
+4. Cerrá VARITAMBO normalmente.
+5. Buscá el archivo:
+   APPGV/LOGS/DIAGNOSTICO_REMITOS_TIEMPOS.log
+   Si ejecutás una versión empaquetada, buscá la carpeta LOGS al lado del módulo/programa desde donde se ejecuta.
+6. Enviame ese .log. No contiene el detalle de los artículos ni los importes; registra nombres de etapas, duración y número de remito.
+
+QUÉ REGISTRA
+- RECARGA_BACKEND_ANTES_REMITO: cuánto tarda en actualizar datos antes de preparar.
+- PREPARACION_REMITO_WORKER: tiempo de preparación/cálculos en segundo plano.
+- BLOQUEO_BUCLE_TK: intervalos de 0,65 segundos o más en los que Tkinter no pudo ejecutar su temporizador; es una señal de que algo ocupó el hilo de interfaz.
+- BACKEND_SAVE_MANY: duración de la persistencia principal.
+- GENERAR_PDF: tiempo de generación del PDF.
+- ACTUALIZAR_LISTA_HIST_CLIENTES / ACTUALIZAR_HISTORIAL_REMITOS: tiempos de actualización de pantallas al finalizar.
+- PUBLICAR_RESULTADO_Y_LIMPIAR_FORMULARIO y PROGRAMAR_RECALCULO_COSTOS: tiempos de la etapa final de interfaz.
+
+NOTAS
+- El registro se escribe localmente y no requiere acceso a Internet.
+- No se debe considerar este paso una solución definitiva; su objetivo es dejar evidencia de qué etapa produce la demora, en lugar de seguir cambiando código a ciegas.
+- No cambies ni borres datos de PostgreSQL para realizar la prueba.

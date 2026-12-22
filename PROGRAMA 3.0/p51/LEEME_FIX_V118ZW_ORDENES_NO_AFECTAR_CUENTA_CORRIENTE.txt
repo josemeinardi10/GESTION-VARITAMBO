@@ -1,0 +1,22 @@
+PRO_16_FIX_V118ZW_ORDENES_NO_AFECTAR_CUENTA_CORRIENTE
+
+Base usada:
+- PRO_16_FIX_V118ZV_ORDENES_FACTURACION_VINCULADA.zip
+
+Cambio implementado:
+- En Órdenes de servicio se agregó una opción manual para que una orden no afecte la cuenta corriente / resumen del cliente.
+- La opción aparece en el formulario como:
+  "No afectar cuenta corriente / resumen con esta orden".
+- La opción queda desactivada por defecto, por lo tanto el comportamiento normal sigue siendo impactar automáticamente en resumen de cuenta.
+- Si se activa manualmente, al guardar la orden no se crea ni actualiza el cargo automático en Resúmenes.
+- Si una orden ya tenía cargo automático y luego se activa esta opción, el cargo pendiente se elimina del resumen si todavía no está incluido en un resumen/pago.
+- Si el cargo ya estaba incluido en resumen o pago, no se borra automáticamente y se deja aviso para revisión manual.
+- La vista previa de la orden muestra que la orden está marcada para no afectar cuenta corriente/resumen.
+- Al duplicar una orden como nueva, la opción vuelve a quedar desactivada por defecto.
+- Al preparar factura desde órdenes que no afectaron cuenta corriente, no se fuerza la omisión de cuenta corriente de la factura; si la factura está configurada para impactar cuenta corriente, puede hacerlo normalmente.
+- Se mantiene el comportamiento anterior cuando la orden sí impactó resumen: la factura preparada desde la orden no duplica cuenta corriente.
+
+Verificación:
+- compile() de los 48 archivos .py sin errores.
+- Prueba lógica simulada: una orden marcada como "No afectar cuenta corriente" elimina el cargo automático pendiente vinculado cuando no está bloqueado.
+- Integridad del ZIP verificada.

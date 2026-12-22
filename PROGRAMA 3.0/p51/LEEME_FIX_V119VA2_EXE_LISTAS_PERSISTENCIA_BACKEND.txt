@@ -1,0 +1,23 @@
+PRO_16_FIX_V119VA2_EXE_LISTAS_PERSISTENCIA_BACKEND
+
+Base usada: PRO_16_FIX_V119UZ2_EXE_TKINTER_COLORCHOOSER_FIX.zip
+
+Cambio único:
+- Corrige que en el EXE las Listas de precios desaparecieran al cerrar y volver a abrir.
+
+Causa:
+- Al iniciar, Listas seguía cargándose desde el JSON legacy local listas_guardadas.json.
+- En modo EXE la carpeta del programa pasa a dist\GestionVaritambo y puede no tener ese JSON.
+- Las demás colecciones ya cargaban desde el repositorio/backend, pero Listas no.
+- Por eso la lista importada podía verse durante la sesión y guardarse en backend, pero al reiniciar el EXE arrancaba con Listas vacías.
+
+Corrección:
+- Listas ahora carga desde _repo_load_listas(), igual que Clientes, Facturas, Caja, etc.
+- Si el repositorio falla, conserva fallback al JSON legacy para no romper instalaciones viejas.
+
+No se modificó:
+- Facturación, ARCA/CUIT, PostgreSQL, sincronización, PDFs compartidos, Remitos, Órdenes, Stock, Caja, Resúmenes, Cheques ni datos existentes.
+
+Uso:
+- Regenerar el EXE con 02_GENERAR_EXE_CON_ICONO.bat.
+- Probar importar/crear una lista, cerrar el programa y volver a abrir el EXE.

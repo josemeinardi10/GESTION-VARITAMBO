@@ -1,0 +1,30 @@
+PRO_12 Paso 12D: sesiones multiusuario más reales
+
+Base usada:
+PRO_12_PASO12C_V96_auditoria_operativa_extendida.zip
+
+Qué incluye este paso:
+- detección de otras sesiones activas del mismo usuario al iniciar sesión
+- detección de otras sesiones activas del mismo usuario al cambiar usuario
+- confirmación explícita para continuar o cancelar si ese usuario ya está trabajando en otra instancia
+- registro de auditoría para confirmación o cancelación de multiusuario
+- sesiones activas enriquecidas con:
+  * abierta desde
+  * última actividad
+  * estado de sesión
+  * pestaña actual
+  * ventana actual
+- panel de concurrencia mejorado con vista más real de sesiones
+- opción “Solo mi usuario” en concurrencia
+- reporte exportado de concurrencia con los nuevos campos de sesión
+- actualización más frecuente de sesión por actividad y cambio de pestaña
+
+Cómo probar:
+1) Abrir una instancia e iniciar sesión con un usuario.
+2) Abrir una segunda instancia e intentar entrar con el mismo usuario.
+3) El sistema debe avisar que ya existe una sesión activa de ese usuario y permitir continuar o cancelar.
+4) Ir a Datos > Concurrencia y bloqueos y verificar las nuevas columnas:
+   abierta desde, última actividad, estado, pestaña y ventana.
+5) Marcar “Solo mi usuario” y comprobar que filtra la grilla.
+6) Cambiar de pestaña dentro del programa y volver a concurrencia: la pestaña actual debe actualizarse.
+7) Exportar concurrencia y revisar que el TXT/JSON incluya los nuevos datos.

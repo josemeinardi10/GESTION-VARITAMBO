@@ -1,0 +1,39 @@
+PRO_20 - FIX LISTAS A FACTURACION / REMITOS / ORDENES
+
+Base: PRO_20_OS_MEMORIA_MULTIPC_POSTGRES_LISTAS_A_FACTURACION_AUTO_PRODUCTO_FIX.zip
+
+Cambios implementados:
+
+1) Listas de precios - menu contextual
+   Al hacer click secundario sobre un item aparecen estas opciones:
+   - Enviar a facturación...
+   - Enviar a remito...
+   - Enviar a orden de servicio...
+
+2) Enviar a remito
+   - Pregunta cantidad con 1 por defecto.
+   - La cantidad es modificable.
+   - Agrega el item al remito en preparación.
+   - No borra items cargados previamente.
+   - Lleva código, descripción, unidad, cantidad, precio público actual e IVA.
+   - Si la lista está en U$D, convierte a AR$ con cotización BNA venta cargada.
+   - Si el producto no existe, lo crea automáticamente con stock 0.
+
+3) Enviar a orden de servicio
+   - Pregunta cantidad con 1 por defecto.
+   - La cantidad es modificable.
+   - Agrega el item en Ordenes de servicio > Detalle de repuestos.
+   - No borra repuestos cargados previamente.
+   - Lleva código, descripción, cantidad, precio público actual y total.
+   - Si la lista está en U$D, convierte a AR$ con cotización BNA venta cargada.
+   - Si el producto no existe, lo crea automáticamente con stock 0.
+
+4) Enviar a facturación
+   - Se mantiene como ya estaba:
+     código, descripción, cantidad modificable, precio público actual, IVA, conversión U$D -> AR$ y creación automática de producto si no existe.
+
+Verificación:
+- Compilación completa de todos los .py: OK.
+- Importación del programa: OK.
+- Prueba interna de envío a Remitos: OK.
+- Prueba interna de envío a Ordenes de servicio / Detalle de repuestos: OK.

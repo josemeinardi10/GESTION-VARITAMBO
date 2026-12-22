@@ -1,0 +1,35 @@
+PRO_05 PASO 5I - V19
+
+Cambios incluidos en esta base:
+
+1) Cheques de terceros - modificación con impacto en cuenta corriente del cliente
+- Al modificar un cheque de terceros recibido de un cliente, si cambia:
+  - número
+  - banco
+  - fecha de emisión
+  - fecha de vencimiento
+  - monto
+  - cliente/CUIT
+  se sincroniza el recibo relacionado.
+- Si cambia el monto, también se recalcula el total del recibo y el saldo_base del cliente,
+  para que el resumen de cuenta refleje el cambio automáticamente.
+- Se regenera el PDF del recibo afectado.
+
+2) Cheques de terceros - estado CEDIDO A con proveedor desde lista desplegable
+- Al pasar un cheque a estado CEDIDO A, ahora se puede:
+  - elegir un proveedor cargado desde una lista desplegable
+  - o escribir manualmente un destinatario no cargado
+- Si se elige un proveedor cargado, el cheque se registra automáticamente como pago al proveedor.
+- Ese pago se refleja en el estado de cuenta del proveedor.
+
+3) Cheques de terceros - modificación completa
+- En el diálogo de modificar cheque también se agregó el selector de proveedor cargado.
+- Si el cheque queda en estado CEDIDO A con proveedor cargado, se sincroniza el pago al proveedor.
+- Si antes estaba cedido a un proveedor y luego cambia o deja de estarlo, se revierte el pago anterior.
+
+Archivos tocados:
+- gv_core_services.py
+- gv_core_operaciones.py
+
+Chequeo realizado:
+- Compilación Python OK

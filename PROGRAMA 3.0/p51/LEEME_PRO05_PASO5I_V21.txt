@@ -1,0 +1,24 @@
+PRO_05 - Paso 5I - bloque inicial listas
+
+Cambios principales:
+- Se movió a gv_core_services.py la lógica sensible de listas para:
+  - guardar listas
+  - importar lista
+  - crear lista
+  - renombrar lista
+  - eliminar lista
+  - agregar producto
+  - editar producto
+  - eliminar producto
+- La UI en gestorfacturaa_pro03_paso3d.py quedó más fina en esos flujos:
+  - toma datos
+  - confirma acciones
+  - muestra mensajes
+  - delega persistencia y mutación al servicio interno
+- _save_listas ahora persiste contra el backend activo usando el repositorio real,
+  en lugar de guardar solo el JSON legacy.
+
+Archivos tocados:
+- gv_core_services.py
+- gestorfacturaa_pro03_paso3d.py
+- LEEME_PRO05_PASO5I_V21.txt

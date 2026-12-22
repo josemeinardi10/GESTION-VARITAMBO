@@ -1,0 +1,16 @@
+PRO_16 FIX V118ZF
+
+Cambio:
+- Órdenes de servicio > Guardar y generar PDF / Regenerar PDF.
+- El PDF ahora usa primero la carpeta compartida configurada en el programa, igual que Facturas, Recibos, Resúmenes y Remitos.
+- Si la carpeta compartida está habilitada y accesible, se guarda en:
+  PDFS / ORDENES DE SERVICIO / Cliente / Año / Mes
+- Si no hay carpeta compartida habilitada o no se puede acceder, mantiene el guardado local anterior en:
+  ORDENES DE SERVICIO / Cliente / Año / Mes
+- El registro de archivos generados queda asociado al PDF compartido cuando se pudo guardar allí.
+
+Base usada:
+- PRO_16_FIX_V118ZE_ORDENES_SERVICIO_ELIMINAR_REVIERTE_STOCK.zip
+
+Verificación:
+- Compilación sintáctica completa de todos los .py sin errores.

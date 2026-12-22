@@ -1,0 +1,12 @@
+PRO_08 PASO 8B - AJUSTE V70
+
+Cambio realizado:
+- Al marcar un pedido de compra como COMPRADO, el programa ahora pregunta si la compra fue con IVA o sin IVA.
+- Si se elige que fue con IVA, pide la alícuota (por ejemplo 21 / 10,5 / 27).
+- El stock y el costo del producto siguen tomando el precio base sin IVA.
+- El impacto en el estado de cuenta del proveedor ahora se registra por el total base + IVA, solo si corresponde.
+- Si se elige sin IVA, el estado de cuenta del proveedor queda con el importe base del pedido.
+
+Notas:
+- El pedido de compra sigue guardando el costo base sin IVA, como estaba antes.
+- El comprobante automático del proveedor guarda también monto base, IVA% e IVA monto para poder recalcular o actualizar si se vuelve a marcar.

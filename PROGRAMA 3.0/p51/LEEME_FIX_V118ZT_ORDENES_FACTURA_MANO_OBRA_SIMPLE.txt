@@ -1,0 +1,15 @@
+PRO_16_FIX_V118ZT_ORDENES_FACTURA_MANO_OBRA_SIMPLE
+
+Base usada:
+- PRO_16_FIX_V118ZS_ORDENES_GENERAR_FACTURA_RECIBO_REMITO.zip
+
+Cambio:
+- En Órdenes de servicio > historial > Generar / enviar desde orden > Preparar factura desde esta orden,
+  cuando se genera el ítem correspondiente a mano de obra, la descripción enviada a Facturación queda fija como:
+  "Servicio, mano de obra y viaje".
+- Ya no arrastra el número de orden ni el detalle técnico de mano de obra dentro de la descripción del ítem de factura.
+- Los detalles técnicos siguen quedando en la orden de servicio y en su PDF, pero no ensucian el ítem facturado.
+
+Verificación:
+- compile() de los 48 archivos .py sin errores.
+- Prueba lógica de _os_record_to_factura_items(): repuesto conserva su descripción y el ítem de mano de obra sale exactamente como "Servicio, mano de obra y viaje".

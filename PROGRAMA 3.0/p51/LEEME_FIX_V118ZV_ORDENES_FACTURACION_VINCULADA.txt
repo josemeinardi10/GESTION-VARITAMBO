@@ -1,0 +1,35 @@
+PRO_16 FIX V118ZV - ÓRDENES DE SERVICIO: FACTURACIÓN VINCULADA
+
+Base usada:
+- PRO_16_FIX_V118ZU_ORDENES_FACTURA_MULTIPLES_ORDENES.zip
+
+Cambio implementado:
+- Cuando se emite/guarda una factura preparada desde una o varias órdenes de servicio, las órdenes quedan marcadas automáticamente como facturadas.
+- Se registra en cada orden:
+  - id interno de factura,
+  - fecha,
+  - tipo,
+  - punto de venta,
+  - número,
+  - CAE cuando exista,
+  - estado,
+  - cliente,
+  - total,
+  - ruta del PDF de factura.
+- El historial de Órdenes de servicio agrega columna "Facturación".
+- El historial agrega filtro "Facturación": Todos / Facturadas / No facturadas.
+- La búsqueda del historial incluye datos de facturación vinculada.
+- La vista previa de la orden muestra bloque FACTURACIÓN con comprobantes vinculados.
+- Si se intenta preparar factura desde una orden ya facturada, avisa y pregunta si se quiere cargar igual.
+- El menú contextual agrega "Abrir factura vinculada / PDF".
+- Al guardar la factura se limpia el vínculo activo de órdenes en Facturación para evitar seguir sumando accidentalmente sobre una factura ya emitida.
+- Se mantiene el comportamiento de V118ZU:
+  - varias órdenes del mismo cliente se pueden sumar a una sola factura,
+  - los ítems no se reinician al sumar otra orden,
+  - los ítems manuales agregados desde Facturación siguen permitidos,
+  - los ítems provenientes de órdenes no descuentan stock otra vez,
+  - la factura no duplica cuenta corriente/resumen porque la orden ya impactó ese módulo.
+
+Verificación:
+- compile() de los 48 archivos .py sin errores.
+- Prueba lógica simulada: dos órdenes vinculadas a una misma factura quedan marcadas como facturadas, sin duplicar la misma factura si se procesa dos veces.

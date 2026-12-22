@@ -1,0 +1,62 @@
+PRO_05 - PASO 5G
+=================
+
+Base usada:
+- PRO_05 Paso 5F funcional.
+
+Objetivo del paso:
+- consolidar servicios internos del backend
+- sumar chequeo completo operativo dentro de la app
+- comparar backend activo contra JSON legacy
+- agregar mantenimiento de logs viejos
+
+Cambios principales:
+1) Nuevo módulo gv_core_services.py
+   - formateo centralizado para:
+     - validación de integridad
+     - comparación contra JSON legacy
+     - chequeo completo del backend
+     - pretty JSON para diagnósticos
+
+2) gv_data_backend.py
+   - compare_with_legacy_json(...)
+   - run_health_check(...)
+   - export_health_report(...)
+   - cleanup_logs(...)
+   - diagnose_backend(...) ampliado con legacy_compare y logs_summary
+   - wrappers para la app:
+     - _data_backend_full_health_check(...)
+     - _data_backend_compare_legacy_json(...)
+     - _data_backend_export_health_report(...)
+     - _data_backend_cleanup_logs(...)
+
+3) gv_core_logs.py
+   - summarize_logs(...)
+   - cleanup_old_logs(...)
+
+4) gestorfacturaa_pro03_paso3d.py
+   - menú Datos ampliado con:
+     - Chequeo completo backend…
+     - Comparar con JSON legacy…
+     - Exportar chequeo backend…
+     - Limpiar logs viejos…
+   - la vista de integridad ahora usa servicio centralizado
+   - el diagnóstico usa pretty JSON centralizado
+
+Pruebas hechas en este entorno:
+- compilación Python OK
+- create_data_backend() OK
+- run_health_check() OK
+- cleanup_logs() OK
+
+Pruebas recomendadas en tu máquina:
+1. abrir la app
+2. ir a Datos > Chequeo completo backend…
+3. ir a Datos > Comparar con JSON legacy…
+4. exportar Datos > Exportar chequeo backend…
+5. correr Datos > Limpiar logs viejos…
+
+Resultado esperado:
+- mejor diagnóstico consolidado
+- comparación rápida entre backend activo y JSON legacy
+- limpieza simple de logs sin salir de la app

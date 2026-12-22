@@ -1,0 +1,15 @@
+PRO_06 Paso 6C - Ajuste V47
+
+Cambios:
+- Auto alta de productos desde compras/listas reforzada:
+  - normaliza códigos importados (ej. 123.0 -> 123)
+  - al enviar a compras refresca también Productos
+  - al generar pedido PDF vuelve a normalizar y asegurar productos
+- Facturación:
+  - autocompleta descripción por código con búsqueda más tolerante
+  - responde en escritura, Enter y salida del campo
+  - si el usuario pone código y deja descripción vacía, al agregar ítem intenta completar automáticamente
+
+Objetivo:
+- que el alta automática en Productos funcione también con códigos traídos desde listas/importaciones
+- que la descripción en Facturación se complete al escribir el código del producto, sin volver obligatorio el código

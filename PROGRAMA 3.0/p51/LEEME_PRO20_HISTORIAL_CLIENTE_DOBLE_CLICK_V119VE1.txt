@@ -1,0 +1,25 @@
+PRO_20 - Historial completo del cliente por doble click - V119VE1
+
+Corrección incluida:
+- El doble click sobre un cliente ya no abre la ventana de modificar cliente.
+- Ahora abre una ventana nueva: "Historial completo del cliente".
+- La ventana muestra pestañas por categoría:
+  - Facturas
+  - Remitos
+  - Órdenes de servicio
+  - Presupuestos
+  - Recibos
+  - Cheques
+  - Resúmenes de cuenta
+- Se mantiene el clic secundario para modificar/eliminar cliente.
+- Se agrega una opción contextual "Ver historial completo...".
+
+Importante técnico:
+- El parche fue insertado ANTES de _ejecutar_main_si_corresponde().
+- El ZIP anterior no aplicaba correctamente porque parte del parche había quedado debajo del arranque real del programa.
+
+Prueba recomendada:
+1) Ejecutar 01_PROBAR_DESDE_CODIGO.bat
+2) Ir a Clientes
+3) Hacer doble click sobre un cliente
+4) Debe abrirse "Historial completo del cliente", no "Modificar cliente".

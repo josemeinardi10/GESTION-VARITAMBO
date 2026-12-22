@@ -1,0 +1,21 @@
+PRO_05 Paso 5I - bloque inicial facturación
+
+Base:
+- PRO_05_PASO5I_compras_pdf_wrap_v16.zip
+
+Cambios aplicados:
+- Se movió a gv_core_services.py la lógica sensible de guardado del comprobante de facturación.
+- Nuevo servicio interno: svc_factura_guardar(...)
+- La UI de gv_core_facturacion.py ahora delega el alta/persistencia del comprobante al servicio.
+- El servicio:
+  - arma el registro final de factura
+  - asigna ID interno
+  - actualiza la colección facturas
+  - persiste usando _repo_save_many(...) cuando está disponible
+  - refresca historial de facturación
+  - deja rollback en memoria si falla la persistencia
+
+Objetivo:
+- seguir afinando la separación UI / lógica / persistencia en facturación
+- mantener el comportamiento visible igual para el usuario
+- preparar el dominio para seguir unificando más flujos en próximos pasos de 5I

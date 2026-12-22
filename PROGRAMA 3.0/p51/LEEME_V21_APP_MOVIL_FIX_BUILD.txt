@@ -1,0 +1,13 @@
+V21 - App móvil/tablet
+
+Correcciones:
+- Corrige error de compilación en documento_form_screen.dart: se eliminó const de un Padding que dependía de _esOrden.
+- Se mantiene share_plus actualizado a ^13.0.0 en pubspec.yaml para reducir advertencias de Kotlin Gradle Plugin.
+- Mantiene las correcciones V20: orden nueva sin cliente precargado, datos técnicos en PDF desde la primera orden, firma/aclaración en PDF y posibilidad de guardar orden sin repuestos.
+
+Compilar desde esta carpeta nueva, no desde una carpeta vieja:
+cd /d C:\APPGV_V21\varitambo_mobile_base\mobile_app
+flutter create . --platforms=android
+flutter clean
+flutter pub get
+flutter build apk --debug

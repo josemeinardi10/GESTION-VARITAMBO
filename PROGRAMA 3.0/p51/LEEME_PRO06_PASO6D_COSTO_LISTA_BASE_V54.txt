@@ -1,0 +1,19 @@
+PRO_06 - ajuste sobre base v53
+Versión: v54
+
+Cambio realizado:
+- el costo ahora puede tomar automáticamente el valor de la lista de precios de origen,
+  usando el precio base sin IVA de la clave seleccionada en la lista
+- si en Compras/Pedidos el costo unitario viene vacío o en 0, el sistema intenta
+  completarlo desde la lista por código o descripción
+- al recalcular costos, si un producto todavía no tiene costo de compra/promedio/
+  reposición, toma como referencia el precio base de la lista
+- valorización y margen estimado también contemplan esta referencia desde lista
+- en la grilla de Productos, si el costo todavía no quedó persistido pero la fuente
+  efectiva es LISTA_BASE, se muestra ese valor como referencia visual
+- al guardar o modificar listas, también se recalculan y guardan los costos de productos
+  relacionados
+
+Objetivo:
+- que el costo use el precio base sin IVA de la lista cuando todavía no haya un costo
+  propio de compra cargado

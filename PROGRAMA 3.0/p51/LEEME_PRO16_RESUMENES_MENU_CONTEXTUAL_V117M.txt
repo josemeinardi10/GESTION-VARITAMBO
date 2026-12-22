@@ -1,0 +1,11 @@
+PRO_16 RESUMENES MENU CONTEXTUAL + BARRA V117M
+
+Cambios aplicados en Resúmenes de cuenta:
+- se ocultaron los botones viejos visibles de acciones principales
+- se agregó una barra superior con submenús: Resumen, Saldo pendiente, Ítems, Documentos, Cliente / Vista
+- se agregó menú contextual real con clic secundario sobre la grilla de ítems
+- se agregó edición de ítems por doble clic o menú contextual
+- se mantuvo el menú contextual del historial de PDFs
+
+Archivos tocados:
+- gv_core_ctacte.py

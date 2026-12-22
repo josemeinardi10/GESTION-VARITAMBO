@@ -1,0 +1,13 @@
+PRO_15 PASO 15G.1 FIX2 - V111M
+
+Incluye:
+- corrección de emisión de Facturación: se restaura el camino probado de emisión para evitar que la ventana quede colgada sin emitir en esa instalación.
+- se mantiene la ventana de progreso, pero se prioriza que AFIP emita correctamente.
+- corrección en Resúmenes de cuenta y Recibos para clientes con CUIT vacío.
+- los combos de clientes ahora resuelven por clave estable (CUIT o UID interno).
+- agregar item, generar resumen, guardar saldo pendiente y recibos ya reconocen clientes sin CUIT.
+
+Archivos tocados:
+- gv_core_facturacion.py
+- gv_core_ctacte.py
+- gestorfacturaa_pro03_paso3d.py

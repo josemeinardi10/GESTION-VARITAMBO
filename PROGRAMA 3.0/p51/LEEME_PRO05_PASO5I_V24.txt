@@ -1,0 +1,9 @@
+PRO_05 PASO 5I - LISTAS - AJUSTES V24
+
+Cambios:
+- La columna PRECIO AL PÚBLICO ahora queda visualmente resaltada con amarillo claro.
+- La disposición visual volvió al orden original: Código, Descripción, Base, Precio al Público, IVA, c/IVA.
+- Se corrigió el doble click para aislar un producto: ahora toma la fila exacta bajo el cursor, agenda el refresco con after_idle(...) y corta la propagación del evento para evitar bloqueos de la UI.
+
+Archivo tocado:
+- gestorfacturaa_pro03_paso3d.py

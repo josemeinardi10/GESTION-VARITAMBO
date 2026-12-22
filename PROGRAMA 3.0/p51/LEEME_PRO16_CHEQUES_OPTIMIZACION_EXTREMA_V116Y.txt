@@ -1,0 +1,50 @@
+PRO_16 CHEQUES OPTIMIZACION EXTREMA V116Y
+
+Base tomada:
+- PRO_16_CHEQUES_PASO7_OPTIMIZACION_V116X.zip
+
+Objetivo:
+- exprimir más rendimiento y suavidad en Cheques sin romper la base ya cerrada.
+
+Ajustes hechos:
+1) Filtro extremo en Cheques terceros
+- cache por firma real del archivo
+- reutiliza resultados previos por texto/modo
+- si el texto nuevo extiende al anterior, filtra sobre la vista ya reducida
+- cache LRU chica de consultas recientes
+
+2) Total pendientes cacheado
+- ya no recalcula el total completo si la firma del origen no cambió
+
+3) Render más liviano en Treeview
+- ya no repinta todo si no cambió
+- si el orden es el mismo, actualiza solo filas realmente distintas
+- guarda mapa previo de items para evitar item(...) inútiles
+- aplicado a terceros y propios
+
+4) Autocarga más inteligente
+- evita recargas redundantes muy seguidas al abrir o al entrar a la pestaña
+- mantiene el comportamiento visible, pero con menos trabajo repetido
+
+5) Sync multi-PC adaptativa
+- intervalo más rápido cuando la pestaña Cheques está visible o hay cambios pendientes
+- intervalo más lento cuando no está visible o la ventana está minimizada
+- al entrar a Cheques fuerza re-chequeo rápido
+
+6) Refresh remoto selectivo
+- si cambió Cheques terceros, refresca terceros
+- si cambió Cheques propios, refresca propios
+- evita refrescar ambas grillas porque sí
+
+Archivos tocados:
+- gestorfacturaa_pro03_paso3d.py
+- gv_core_cheques_sync.py
+
+Verificación:
+- compilación OK:
+  - gestorfacturaa_pro03_paso3d.py
+  - gv_core_cheques_sync.py
+  - gv_core_cheques_blindaje.py
+  - gv_core_services.py
+  - gv_core_operaciones.py
+  - gv_core_ctacte.py

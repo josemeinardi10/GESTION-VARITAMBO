@@ -1,0 +1,17 @@
+PASO 19 - DIAGNOSTICO DE CALLBACKS LENTOS DE TK
+
+Este paso NO afirma corregir el congelamiento. Su objetivo es identificar qué callback de la interfaz bloquea el hilo principal en los últimos instantes de la emisión.
+
+Cambio:
+- Durante la emisión de un remito, instrumenta callbacks programados con self.after.
+- Registra cada callback que tarda 150 ms o más con nombre, archivo/línea y duración.
+- Retira la instrumentación cuando se cierra la ventana de progreso.
+- No cambia el guardado comercial, stock, cuenta corriente ni generación del PDF.
+
+Prueba:
+1. Extraer en una carpeta nueva y ejecutar la aplicación.
+2. Emitir un remito como en las pruebas anteriores.
+3. Adjuntar LOGS/DIAGNOSTICO_REMITOS_TIEMPOS.log.
+4. Buscar entradas TK_CALLBACK_LENTO y enviarlas junto con las líneas de BLOQUEO_BUCLE_TK.
+
+Nota: validación estática/compilación no equivale a prueba contra PostgreSQL real. Este paso es diagnóstico para no seguir modificando a ciegas.

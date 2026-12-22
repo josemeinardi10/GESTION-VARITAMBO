@@ -1,0 +1,4 @@
+PRO_16 PASO 16E
+
+Esta base reduce bloqueos en refrescos críticos de combos, grillas y planillas.
+Evita refrescos reentrantes duplicados y repite solo la última solicitud pendiente.

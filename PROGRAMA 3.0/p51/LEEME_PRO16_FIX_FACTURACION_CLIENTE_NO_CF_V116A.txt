@@ -1,0 +1,9 @@
+PRO_16 FIX FACTURACION CLIENTE NO CF V116A
+
+- Se corrige el caso crítico donde una factura se guardaba/emitía como CONSUMIDOR FINAL por tener CUIT vacío, aun con un cliente real seleccionado.
+- Facturación ahora distingue entre:
+  * CONSUMIDOR FINAL real
+  * Cliente seleccionado sin CUIT
+- Las facturas de clientes sin CUIT se guardan bajo una clave interna estable de cliente y ya no caen en el bucket consumidor_final.
+- Se mantiene doc_tipo/doc_nro AFIP en 99/0 cuando el cliente no tiene CUIT, pero respetando el nombre y carpeta del cliente seleccionado.
+- Historial y reportes de Facturación ya leen por clave interna del cliente.

@@ -1,0 +1,29 @@
+PRO_20 FIX V120PG5 - RECIBOS PDF "APLICADO A" CON TIPO CORRECTO
+
+Base utilizada:
+PRO_20_OS_MEMORIA_MULTIPC_POSTGRES_RECIBOS_TRANSFERENCIA_SALDO_FIX.zip
+
+Corrección:
+- En el PDF del recibo, el bloque "Aplicado a:" ahora muestra el tipo real de comprobante + número.
+- Corrige casos donde los remitos aparecían como "FACTURA REMITO" por el marcador interno histórico usado en Resúmenes.
+- Soporta:
+  * REMITO N°
+  * ORDEN DE SERVICIO N°
+  * FACTURA N°
+- Si un ítem del resumen tiene origen + factura real, se imprimen ambas referencias sin duplicar el renglón.
+- El checklist de "Aplicar este recibo a comprobantes" también muestra las referencias con el tipo correcto.
+
+Verificación:
+- Compilación completa de los 48 archivos .py del paquete sin errores.
+
+Prueba recomendada:
+1. Abrir desde 01_PROBAR_DESDE_CODIGO.bat.
+2. Ir a Recibos.
+3. Seleccionar cliente.
+4. Marcar un remito, una orden de servicio o una factura en "Aplicar este recibo a comprobantes".
+5. Emitir el recibo.
+6. Revisar que el PDF diga, por ejemplo:
+   Aplicado a:
+   REMITO 123
+   ORDEN DE SERVICIO 45
+   FACTURA A 0001-00000010

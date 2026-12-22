@@ -1,0 +1,19 @@
+PRO_08 - Paso 8F
+
+Cambios incluidos:
+- Cierre comercial / auditoría sobre el circuito completo de ventas, compras, stock, caja, cuenta corriente y proveedores.
+- Nuevo botón "Cierre comercial" en Facturación > Historial.
+- Detección y reparación automática de faltantes comerciales simples sin duplicar impactos ya existentes.
+
+Qué controla:
+- Ventas contado / otros medios con impacto en caja.
+- Ventas en cuenta corriente con impacto en Resúmenes.
+- Facturas con movimientos de stock faltantes.
+- Facturas con costos / márgenes faltantes.
+- Compras COMPRADO con stock faltante.
+- Compras COMPRADO sin comprobante automático en proveedor.
+
+Criterios:
+- Solo repara faltantes simples e idempotentes; no cambia la lógica ya aprobada.
+- No duplica caja, cuenta corriente, stock ni deudas de proveedor.
+- El resumen final muestra pendientes remanentes, reparaciones aplicadas y valorización actual del stock.

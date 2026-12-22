@@ -1,0 +1,9 @@
+PRO_11 Paso 11B - ajuste extra sobre base v89b
+
+Correcciones incluidas:
+- alta de usuario con confirmación clara de clave personalizada
+- si se deja la clave vacía, confirma creación con clave inicial admin
+- al guardar usuario se recargan usuarios desde repositorio para evitar listas desactualizadas
+- Cambiar usuario recarga usuarios antes de abrir y antes de autenticar
+- Cambiar usuario reaplica roles y permisos al confirmar
+- los usuarios nuevos activos vuelven a aparecer en la lista de cambio de usuario

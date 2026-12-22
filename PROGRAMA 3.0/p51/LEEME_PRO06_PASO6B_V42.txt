@@ -1,0 +1,14 @@
+PRO_06 Paso 6B - Ajustes ventana de movimientos de stock (v42)
+
+Cambios:
+- La ventana de Movimientos de stock ahora se centra sobre el programa.
+- Se refresca con un mapa interno de filas por producto, sin depender de la selección actual de la grilla de productos.
+- Agrega botones Editar movimiento y Eliminar movimiento.
+- Doble clic sobre un movimiento abre edición.
+- La edición permite cambiar tipo, fecha, cantidad/stock final, motivo y observaciones.
+- La ventana muestra mensaje explícito si el producto no tiene movimientos.
+- La ventana de alta/edición de movimiento usa centrado común y la edición recalcula la cadena de stock del producto.
+
+Archivos tocados:
+- gestorfacturaa_pro03_paso3d.py
+- gv_core_services.py

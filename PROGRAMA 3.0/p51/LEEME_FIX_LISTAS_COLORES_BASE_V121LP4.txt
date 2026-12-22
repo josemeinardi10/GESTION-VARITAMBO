@@ -1,0 +1,21 @@
+PRO_20 FIX V121LP4 - Listas de precios: colores y ocultar Base
+
+Base utilizada:
+PRO_20_OS_MEMORIA_MULTIPC_POSTGRES_CLIENTES_SIN_CUIT_MODIFICAR_FIX.zip
+
+Cambios implementados:
+1) Agregado check "Mostrar precio base" en el módulo Listas de precios.
+   - Marcado: muestra la columna Base.
+   - Desmarcado: oculta la columna Base solo visualmente.
+   - No borra ni modifica el precio base guardado.
+
+2) Resaltado visual de columnas de precios:
+   - PRECIO AL PÚBLICO: amarillo.
+   - c/IVA: verde.
+
+Corrección respecto a intentos anteriores:
+- Se eliminó el enfoque que superponía labels por celda y podía desalinear/mover visualmente las columnas.
+- Se aplicó un overlay estable con Canvas solo sobre las dos columnas visibles, sin cambiar ancho, orden, datos, cálculo ni edición.
+
+Verificación realizada:
+- Compilación completa de todos los archivos .py: OK.

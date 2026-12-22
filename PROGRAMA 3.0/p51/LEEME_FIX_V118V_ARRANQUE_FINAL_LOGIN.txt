@@ -1,0 +1,20 @@
+PRO_16 FIX V118V - ARRANQUE FINAL LOGIN
+
+Base usada:
+- PRO_16_FIX_V118U_PRESUPUESTOS_PDF_MONTOS_GRANDES.zip
+
+Problema:
+- El programa arrancaba, pero quedaba detenido antes de llegar al login.
+
+Causa técnica probable:
+- El archivo principal ejecutaba _ejecutar_main_si_corresponde() antes de cargar todos los parches agregados al final del archivo.
+- Al entrar a _main()/mainloop(), los parches posteriores de arranque liviano, login, cheques/listas/presupuestos podían no instalarse a tiempo.
+- Esto dejaba al programa vulnerable a cargas pesadas antes del login o a inicializaciones incompletas.
+
+Corrección:
+- Se desactivó la llamada temprana a _ejecutar_main_si_corresponde().
+- Se agregó una única llamada activa al final absoluto del archivo gestorfacturaa_pro03_paso3d.py.
+- De esta manera todos los parches se cargan antes de abrir login / mainloop.
+
+Verificación:
+- Compilación sintáctica completa de todos los .py realizada con py_compile sin errores.

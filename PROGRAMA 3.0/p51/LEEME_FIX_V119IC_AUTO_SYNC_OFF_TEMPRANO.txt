@@ -1,0 +1,16 @@
+PRO_16_FIX_V119IC_AUTO_SYNC_OFF_TEMPRANO
+
+Base usada: PRO_16_FIX_V119IB_ESTABILIDAD_AUTO_SYNC_FATAL.zip
+
+Cambio único:
+- Bloquea más temprano la programación automática de sincronización/detección multi-PC.
+- Intercepta callbacks after relacionados con auto_refresh, remote_tick/remote_apply y rem_sync heredados.
+- Desactiva _pro13c_remote_init/schedule/tick/apply automáticos.
+- Mantiene disponible la sincronización manual V119G desde Sistema > Forzar sincronización ahora… y botón Sincronizar ahora.
+
+No modifica datos, PDFs, Remitos, Facturación, Órdenes de servicio, stock, cuenta corriente, resúmenes, productos ni backend.
+
+Prueba recomendada:
+1) Abrir usando sistema.py.
+2) Dejar 20-30 minutos sin usar Sincronizar ahora.
+3) Si no se reinicia, probar una sincronización manual.

@@ -1,0 +1,26 @@
+PASO 49 - ACCESO FACTURAR DESDE VENTAS
+
+BASE: APPGV_paso48_fix_error_registro_venta.zip
+
+CAMBIO INCLUIDO
+- Agrega el botón FACTURAR al panel de resumen de Ventas.
+- Copia los artículos del carrito a la pestaña Facturación, conservando cantidad, precio unitario neto, código, descripción e IVA por artículo.
+- Si hay un cliente seleccionado, exige que coincida con un cliente existente y lo transfiere. Si no hay cliente, prepara CONSUMIDOR FINAL.
+- Conserva el carrito original de Ventas: no lo borra ni registra ventas, recibos, caja o movimientos de cheques.
+- No emite CAE automáticamente. Abre Facturación para que se revisen tipo de comprobante, condición IVA, punto de venta y talonario antes de usar el botón existente «Emitir CAE y guardar PDF».
+
+IMPORTANTE - ALCANCE Y VALIDACIÓN
+Esta entrega NO implementa todavía el flujo completo solicitado de emisión automática seguida de cobro parcial/total con reanudación segura si falla el recibo. Tampoco cambia la lógica de FINALIZAR VENTA. Se evita deliberadamente emitir una factura o mover dinero sin una integración transaccional probada.
+
+PRUEBAS REALIZADAS EN ESTE entorno
+- Compilación sintáctica Python de gestorfacturaa_pro03_paso3d.py: OK.
+- Compilación sintáctica Python de gv_core_facturacion.py: OK.
+- Compilación sintáctica Python de gv_core_services.py: OK.
+
+NO PROBADO
+- Inicio de la aplicación en Windows con su entorno real.
+- Navegación Tkinter en ejecución.
+- Emisión real contra ARCA, generación/impresión de PDF, persistencia PostgreSQL, caja, cheques o recibos.
+
+RECOMENDACIÓN
+Probar primero en una copia de la instalación y con un entorno de pruebas/contingencia autorizado. No usar el botón de emisión en producción hasta validar los datos fiscales y el circuito real.

@@ -1,0 +1,28 @@
+PRO_08 - Paso 8E
+
+Cambios incluidos:
+- Nuevo botón "Reportes stock/costos…" dentro de Productos.
+- Nueva ventana de reportes con 4 vistas:
+  - Stock valorizado
+  - Movimientos
+  - Diferencias
+  - Costo por período
+- Los cálculos de reportes se resolvieron en servicios internos para no cargar lógica en la UI.
+
+Detalle por vista:
+- Stock valorizado:
+  - muestra stock actual, fuente de costo, costo unitario, valor del stock, precio estimado y margen estimado sobre stock.
+- Movimientos:
+  - permite filtrar por rango de fechas, producto, tipo y origen.
+  - resume entradas, salidas y ajuste neto.
+- Diferencias:
+  - toma los movimientos de AJUSTE como diferencias de stock.
+  - muestra stock teórico, stock ajustado, diferencia y dirección (aumento/disminución).
+- Costo por período:
+  - toma compras marcadas como COMPRADO dentro del rango.
+  - agrupa por producto y resume cantidad, costo promedio, base, IVA y total.
+
+Criterios:
+- No modifica la lógica ya aprobada de stock, compras ni facturación.
+- No altera persistencia existente; agrega solo reportes de consulta.
+- Mantiene como base exacta PRO_08_PASO8D_alertas_stock_v73.

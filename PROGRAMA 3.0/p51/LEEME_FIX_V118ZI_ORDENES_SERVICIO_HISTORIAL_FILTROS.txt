@@ -1,0 +1,27 @@
+PRO_16 FIX V118ZI
+
+Base usada:
+- PRO_16_FIX_V118ZH_ORDENES_SERVICIO_NUMERO_EDITABLE.zip
+
+Cambio:
+- Órdenes de servicio > Historial.
+- Se amplió el buscador para encontrar órdenes por:
+  - cliente,
+  - número de orden,
+  - fecha,
+  - domicilio,
+  - código postal,
+  - localidad,
+  - teléfono,
+  - provincia,
+  - ubicación del tambo,
+  - usina remitente,
+  - tambo N°,
+  - características del equipo,
+  - repuestos por código/descripción/cantidad/precio/total,
+  - detalle de mano de obra,
+  - observaciones,
+  - importe, IVA y total.
+
+Verificación:
+- Compilación sintáctica completa de todos los .py sin errores.

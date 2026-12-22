@@ -1,0 +1,17 @@
+V36 - FIX AUTOARRANQUE API MOVIL
+
+Corrige el autoarranque de la API móvil cuando la tarea programada decía instalada pero no levantaba.
+
+Cambios:
+- Launcher nuevo en PowerShell: api_mobile_launcher.ps1.
+- Tarea programada creada con PowerShell para evitar errores de comillas/rutas.
+- Inicio manual ya no depende de schtasks /Run: arranca directo el launcher.
+- Acceso de respaldo en carpeta Inicio de Windows.
+- Log claro en varitambo_mobile_base\sync_api\logs\api_mobile_service.log.
+- Nuevo DIAGNOSTICO_API_MOVIL_CONSOLA.bat para ver el error real si no levanta.
+
+Modo de uso:
+1) Copiar .env funcionando a varitambo_mobile_base\sync_api\.env.
+2) Ejecutar INSTALAR_API_MOVIL_AUTOARRANQUE.bat como administrador.
+3) Probar http://localhost:8787/health.
+4) Si no levanta, ejecutar VER_LOG_API_MOVIL.bat o DIAGNOSTICO_API_MOVIL_CONSOLA.bat.

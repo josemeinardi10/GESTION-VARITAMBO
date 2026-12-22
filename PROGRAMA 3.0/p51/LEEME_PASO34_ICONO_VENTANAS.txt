@@ -1,0 +1,4 @@
+PASO 34 - ICONO VARITAMBO EN VENTANAS SECUNDARIAS
+
+Basado en PASO 33. Se aplica el archivo varitambo.ico a las ventanas secundarias Tkinter (Toplevel), manteniendo la ventana principal y los cambios previos sin modificar.
+No se modifican datos, lógica comercial, facturación ni comprobantes.

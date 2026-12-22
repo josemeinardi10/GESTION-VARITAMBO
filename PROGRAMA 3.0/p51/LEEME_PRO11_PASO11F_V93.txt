@@ -1,0 +1,20 @@
+PRO_11 Paso 11F - Escalabilidad
+
+Base: PRO_11_PASO11E_seguridad_operativa_v92.zip
+
+Incluye:
+- Datos > Escalabilidad…
+- Datos > Exportar escalabilidad…
+- colección nueva: escalabilidad_operativa.json
+- módulo: gv_core_scalability.py
+- script: ejecutar_escalabilidad.py
+
+Funciones:
+- monitoreo de volumen por colección
+- alertas por tamaño y cantidad de registros
+- recomendaciones para crecimiento
+- resumen de directorios operativos
+- limpieza segura de temporales y __pycache__
+- exportación TXT / JSON / ZIP
+
+No modifica la lógica comercial ni operativa ya aprobada.

@@ -1,0 +1,7 @@
+PRO_06 Paso 6B V43
+- Correccion de ventana Movimientos de stock
+- Apertura con un solo click usando seleccion o foco del producto
+- Refresco inmediato y refuerzo a 80 ms
+- Doble click sobre movimiento ahora selecciona la fila exacta y abre edicion
+- Botones visibles EDITAR MOVIMIENTO y BORRAR MOVIMIENTO
+- Ventana centrada sobre el programa

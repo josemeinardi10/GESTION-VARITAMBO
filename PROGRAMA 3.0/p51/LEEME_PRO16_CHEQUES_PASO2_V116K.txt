@@ -1,0 +1,50 @@
+PRO_16 CHEQUES PASO 2 — V116K
+
+Objetivo:
+Unificar “Usar cheque pendiente” con un flujo central para que no queden desacompasados:
+- el pago al proveedor
+- el estado del cheque
+- el refresco visual de Proveedores y Cheques
+
+Qué se hizo:
+1. Se creó un servicio central nuevo:
+   - svc_proveedor_usar_cheque_pendiente(...)
+
+2. El botón “Usar cheque pendiente” de Proveedores ahora ya no hace:
+   - pago al proveedor por un lado
+   - cambio de estado del cheque por otro
+
+   Ahora todo pasa por el servicio central.
+
+3. El flujo central hace en orden:
+   - valida proveedor seleccionado
+   - valida que el cheque siga en estado PENDIENTE
+   - arma el pago del proveedor con referencia estable del cheque
+   - persiste Proveedores
+   - actualiza el cheque a estado CEDIDO A con proveedor, CUIT y fecha
+   - refresca Proveedores y Cheques
+   - deja trazas técnicas del inicio/error/ok
+
+4. Se agregó rollback defensivo:
+   - si falla el cambio del cheque después de guardar Proveedores,
+     intenta restaurar el estado anterior de Proveedores
+
+5. Se unificó el formato del pago generado por cheque de terceros
+   para que coincida con la lógica central y la reversión posterior.
+
+Resultado esperado:
+Cuando usás un cheque pendiente para pagar a un proveedor:
+- se registra el pago del proveedor
+- el cheque cambia automáticamente a CEDIDO A
+- queda vinculado al proveedor correcto
+- Cheques y Proveedores refrescan sin quedar uno sí y el otro no
+
+Archivos tocados:
+- gv_core_services.py
+- gv_core_operaciones.py
+
+Chequeo realizado:
+- compilación OK de:
+  - gv_core_services.py
+  - gv_core_operaciones.py
+  - gestorfacturaa_pro03_paso3d.py

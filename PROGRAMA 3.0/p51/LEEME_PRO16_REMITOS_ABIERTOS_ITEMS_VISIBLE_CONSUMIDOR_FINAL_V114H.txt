@@ -1,0 +1,10 @@
+PRO_16 REMITOS V114H
+
+Cambios incluidos:
+- Al seleccionar un remito abierto, ahora se muestran en la grilla los ítems ya cargados en ese remito.
+- Se agregó edición de línea desde la misma grilla (doble click o click derecho): permite ajustar descripción, precio e IVA de líneas ya guardadas.
+- En líneas ya guardadas, código y cantidad quedan protegidos para no recalcular stock por error.
+- Si se vuelve a agregar un ítem igual a uno ya guardado, se suma a la cantidad visible y queda pendiente solo el delta nuevo para stock.
+- Quitar ítem sobre una línea ya guardada solo revierte la cantidad pendiente agregada en esta sesión; no elimina la línea histórica.
+- Se agregó CONSUMIDOR FINAL como opción seleccionable dentro de la lista de clientes de Remitos.
+- Se mantiene compatibilidad con remitos abiertos, PDF, stock y sincronización multi-PC.

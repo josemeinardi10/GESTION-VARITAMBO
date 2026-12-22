@@ -1,0 +1,13 @@
+PRO_16 FIX V118ZZI - Listas de precios: buscador estable
+
+Base usada: PRO_16_FIX_V118ZZH_REMITOS_NUMERO_PDF_ACTUALIZA.zip
+
+Cambio:
+- Corrige el buscador de Listas de precios cuando al escribir rápido el cursor podía volver a una posición vieja y las letras se insertaban en el medio de la palabra.
+- Se mantiene el foco del campo Buscar, pero ya no se fuerza una posición vieja de cursor durante el repintado de resultados.
+- Si el repintado de la grilla quita el foco del buscador, se devuelve al campo Buscar con el cursor al final del texto actual.
+- No modifica datos de listas, precios, productos, remitos, facturación, stock, cuenta corriente ni órdenes de servicio.
+
+Verificación:
+- py_compile de todos los archivos .py sin errores.
+- ZIP generado con archivos directamente en la raíz, sin carpeta contenedora work_*.

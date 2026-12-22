@@ -1,0 +1,27 @@
+PRO_12 Paso 12A AJUSTE V94C
+
+Base usada:
+PRO_12_PASO12A_FIX_V94B_sin_SyntaxWarning.zip
+
+Incluye:
+- opción "Ver clave" al cargar o editar la clave de un usuario
+- opción "Ver clave" en login inicial y en cambiar usuario
+- reseteo de clave de usuario con ventana propia y opción "Ver clave"
+- recuperación segura de clave del administrador mediante código de recuperación
+- botón "Recuperación admin…" dentro de la ventana Usuarios
+- botón "Recuperar admin…" en el login inicial
+- auditoría de configuración y uso de recuperación admin
+- almacenamiento seguro: el sistema guarda hash del código de recuperación, no el código en texto plano
+
+Flujo de recuperación admin:
+1) entrar al sistema con un administrador
+2) ir a Usuarios
+3) usar el botón "Recuperación admin…"
+4) guardar el código mostrado en un lugar seguro
+5) si luego se olvida la clave admin, usar "Recuperar admin…" desde el login inicial
+6) ingresar el código guardado y definir una clave nueva
+
+Importante:
+- el sistema no muestra la clave actual del administrador
+- la recuperación segura funciona reseteando la clave del administrador con el código de recuperación
+- si se genera un código nuevo, el anterior deja de servir

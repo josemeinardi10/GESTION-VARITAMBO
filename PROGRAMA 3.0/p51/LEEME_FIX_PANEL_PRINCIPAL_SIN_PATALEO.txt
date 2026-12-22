@@ -1,0 +1,1 @@
+PRO_20: Corrige el pataleo visual de las ventanas nuevas del Panel principal/Alertas/Cobranza. La ventana se crea oculta, renderiza tablas y tarjetas, y luego se muestra visible con minimizar/maximizar.

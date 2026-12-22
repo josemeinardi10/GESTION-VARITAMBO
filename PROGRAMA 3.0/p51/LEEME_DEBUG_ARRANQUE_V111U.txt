@@ -1,0 +1,9 @@
+Instrumentación de arranque agregada.
+
+Archivos generados al ejecutar:
+- debug_arranque_log.txt
+- arranque_debug_trace.txt
+- ERROR_INICIO.txt (si hay excepción)
+
+Esperá 20 a 30 segundos cuando quede colgado y luego cerrá el programa.
+Después enviame esos archivos.

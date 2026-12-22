@@ -1,0 +1,14 @@
+PRO_20 - FIX PDFs compartidos apertura multi-PC
+
+Qué corrige:
+- Si un PDF fue generado en la PC servidor y quedó guardado en la carpeta compartida, la PC cliente ya no depende de la ruta absoluta original de la PC servidor.
+- Al abrir un PDF desde historial del cliente, facturación/envío, órdenes de servicio o visor de archivos compartidos, el sistema intenta resolver la ruta contra la carpeta compartida configurada en ESTA PC.
+- Soporta rutas UNC y unidades mapeadas diferentes entre PCs, siempre que apunten a la misma carpeta compartida.
+- Si la ruta exacta no existe, reconstruye la ruta por marcadores como PDFS, FACTURAS, REMITOS, RECIBOS, ORDENES DE SERVICIO, PRESUPUESTOS, etc.
+- Como último recurso, solo cuando el usuario intenta abrir/imprimir/enviar, busca el archivo por nombre dentro de la carpeta compartida.
+
+Log técnico:
+%APPDATA%\GestionVaritambo\LOGS\CRASH\pdf_resolver_v119vf1.txt
+
+Requisito:
+En todas las PCs debe estar configurada la misma carpeta compartida central desde Datos/Sistema, aunque una PC la vea como \SERVIDOR\Carpeta y otra como una unidad mapeada.

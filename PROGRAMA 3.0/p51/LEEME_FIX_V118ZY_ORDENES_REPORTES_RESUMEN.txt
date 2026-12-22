@@ -1,0 +1,27 @@
+PRO_16_FIX_V118ZY_ORDENES_REPORTES_RESUMEN
+
+Base utilizada:
+PRO_16_FIX_V118ZX_ORDENES_HISTORIAL_BUSCADOR_CLIENTE.zip
+
+Cambio:
+Se agregó una nueva subpestaña Reportes dentro de Órdenes de servicio.
+
+Funciones agregadas:
+- Filtros de reporte por fecha desde/hasta, cliente, estado, garantía y facturación.
+- Resumen operativo de órdenes filtradas.
+- Totales de importe, IVA, total, repuestos y mano de obra.
+- Conteo de órdenes pendientes, facturadas/no facturadas, con stock insuficiente confirmado y con opción de no afectar cuenta corriente.
+- Agrupación por estado, facturación, garantía y cliente.
+- Ranking/listado de repuestos usados con cantidad y total.
+- Grilla de detalle con scroll vertical y horizontal.
+- Botón para generar PDF del reporte.
+- Botón para abrir carpeta de reportes.
+
+Notas:
+- El reporte no modifica órdenes, stock, facturación, resúmenes ni cuenta corriente.
+- El PDF se guarda en la carpeta REPORTES dentro de la carpeta de Órdenes de servicio.
+- Las fechas se filtran en formato dd/mm/aaaa, manteniendo compatibilidad con órdenes viejas.
+
+Verificación:
+- compile() de los 48 archivos .py sin errores.
+- Integridad del ZIP verificada.

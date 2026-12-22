@@ -1,0 +1,8 @@
+PRO_16 REMITOS PDF CONTROL V114E
+
+Cambios:
+- Si se elimina un remito, se intenta eliminar también su PDF asociado.
+- Si el remito estaba abierto y se vuelve a generar, reutiliza el mismo pdf_path para que quede solo la última versión del PDF.
+- Al generar/regenerar PDF de remitos, ya no se abre automáticamente.
+- Ahora pregunta si se quiere abrir el PDF luego de generarlo.
+- También se aplica al cerrar y anular remitos.

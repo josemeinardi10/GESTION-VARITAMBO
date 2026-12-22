@@ -1,0 +1,105 @@
+2026-09-23 18:21:20 | instalar_debug_arranque: inicio
+2026-09-23 18:21:20 | instalar_debug_arranque: stderr duplicado
+2026-09-23 18:21:20 | instalar_debug_arranque: faulthandler.enable OK
+2026-09-23 18:21:20 | instalar_debug_arranque: dump_traceback_later OK (12s repeat=False)
+2026-09-23 18:21:20 | instalar_debug_arranque: sys.excepthook OK
+2026-09-23 18:21:20 | hilo principal: nombre='MainThread' ident=12732
+2026-09-23 18:21:20 | _ejecutar_main_si_corresponde V119N: llamando a _main
+2026-09-23 18:21:20 | _main V118ZZM: inicio
+2026-09-23 18:21:20 | _main V118ZZM: creando GestorApp
+2026-09-23 18:21:20 | INICIO GestorApp.__init__
+2026-09-23 18:21:20 | TK Toplevel.__init__: creando ventana secundaria
+2026-09-23 18:21:20 | TOPLEVEL detectada title='Gestor Comercial - VARITAMBO' class=Toplevel
+2026-09-23 18:21:24 | INICIO GestorApp._refresh_client_combos
+2026-09-23 18:21:24 | FIN GestorApp._refresh_client_combos
+2026-09-23 18:21:24 | INICIO GestorApp._refresh_client_combos
+2026-09-23 18:21:24 | FIN GestorApp._refresh_client_combos
+2026-09-23 18:21:24 | INICIO GestorApp._pro05f_post_init
+2026-09-23 18:21:24 | INICIO GestorApp._crear_tab_productos
+2026-09-23 18:21:24 | FIN GestorApp._crear_tab_productos
+2026-09-23 18:21:24 | INICIO GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:21:24 | FIN GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:21:25 | INICIO GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:21:25 | FIN GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:21:25 | INICIO GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:21:25 | FIN GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:21:26 | INICIO GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:21:26 | FIN GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:21:26 | INICIO GestorApp._pro12a_login_inicial
+2026-09-23 18:21:26 | PRO15J prelogin blando: ok=True configured_mode='postgres' active_mode='postgres' driver='psycopg'
+2026-09-23 18:21:26 | INICIO GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:21:26 | FIN GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:21:26 | TK Toplevel.__init__: creando ventana secundaria
+2026-09-23 18:21:26 | _pro12a_login_inicial: ventana de login creada
+2026-09-23 18:21:26 | marcar_ventana_modal transient OK
+2026-09-23 18:21:26 | marcar_ventana_modal OK sin grab/topmost
+2026-09-23 18:21:26 | INICIO GestorApp._refresh_client_combos
+2026-09-23 18:21:26 | FIN GestorApp._refresh_client_combos
+2026-09-23 18:21:26 | INICIO GestorApp._pro15c_finish_splash
+2026-09-23 18:21:26 | TOPLEVEL detectada title='Inicio de sesión' class=Toplevel
+2026-09-23 18:21:26 | marcar_ventana_modal transient OK
+2026-09-23 18:21:26 | marcar_ventana_modal OK sin grab/topmost
+2026-09-23 18:21:26 | TOPLEVEL login/modal reforzada title='Inicio de sesión'
+2026-09-23 18:21:38 | FIN GestorApp._pro15c_finish_splash
+2026-09-23 18:21:38 | _pro12a_login_inicial: entrando en wait_window(login)
+2026-09-23 18:21:38 | TK wait_window: inicio title='Inicio de sesión'
+2026-09-23 18:23:28 | INICIO GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:23:28 | FIN GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:23:28 | INICIO GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:23:28 | FIN GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:23:28 | INICIO GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:23:28 | FIN GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:23:29 | INICIO GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:23:29 | FIN GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:23:30 | INICIO GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:23:30 | FIN GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:23:30 | TK wait_window: fin title='Inicio de sesión'
+2026-09-23 18:23:30 | _pro12a_login_inicial: volvió de wait_window(login)
+2026-09-23 18:23:30 | FIN GestorApp._pro12a_login_inicial
+2026-09-23 18:23:30 | FIN GestorApp._pro05f_post_init
+2026-09-23 18:23:30 | INICIO GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:23:30 | FIN GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:23:30 | FIN GestorApp.__init__
+2026-09-23 18:23:31 | _main V118ZZM: GestorApp creada
+2026-09-23 18:23:31 | _main V118ZZM: entrando a mainloop
+2026-09-23 18:23:35 | INICIO GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:23:35 | FIN GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:24:03 | INICIO GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:24:03 | FIN GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:24:32 | INICIO GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:24:32 | FIN GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:24:33 | INICIO GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:24:33 | FIN GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:24:34 | INICIO GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:24:34 | FIN GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:24:37 | INICIO GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:24:37 | FIN GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:25:16 | INICIO GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:25:17 | FIN GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:25:17 | INICIO GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:25:18 | FIN GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:25:31 | INICIO GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:25:31 | FIN GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:25:31 | INICIO GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:25:32 | FIN GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:25:32 | INICIO GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:25:32 | FIN GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:26:02 | INICIO GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:26:02 | FIN GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:26:03 | INICIO GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:26:03 | FIN GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:26:05 | INICIO GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:26:05 | FIN GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:26:18 | TK Toplevel.__init__: creando ventana secundaria
+2026-09-23 18:26:18 | INICIO GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:26:18 | FIN GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:26:19 | TOPLEVEL detectada title='Facturación' class=Toplevel
+2026-09-23 18:26:24 | INICIO GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:26:24 | FIN GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:26:27 | INICIO GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:26:27 | FIN GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:26:28 | INICIO GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:26:28 | FIN GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:26:28 | INICIO GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:26:28 | FIN GestorApp._pro13c_remote_sync_baseline
+2026-09-23 18:28:18 | _main V118ZZM: mainloop salio

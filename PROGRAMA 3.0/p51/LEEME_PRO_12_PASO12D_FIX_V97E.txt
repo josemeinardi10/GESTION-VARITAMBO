@@ -1,0 +1,16 @@
+PRO_12 Paso 12D FIX V97E
+
+Corrección aplicada:
+- exclusividad real del mismo usuario usando advisory lock de PostgreSQL
+- el lock queda tomado durante toda la sesión validada
+- al cerrar la instancia o cambiar de usuario, el lock se libera
+- se mantiene el registro de sesión para concurrencia y auditoría
+
+Prueba sugerida:
+1. Abrir una instancia y entrar con un usuario.
+2. Abrir una segunda instancia.
+3. Intentar entrar con el mismo usuario.
+4. Debe rechazar el ingreso.
+5. Cerrar la primera instancia.
+6. Reintentar en la segunda.
+7. Debe permitir entrar.

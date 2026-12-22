@@ -1,0 +1,11 @@
+PRO_16 PRODUCTOS - MENU CONTEXTUAL Y BARRA CON SUBMENUS - V117B
+
+Cambios realizados:
+- Se eliminaron de la vista principal los botones directos de Productos.
+- Se reorganizaron acciones en una barra con submenús: Producto, Catálogos, Stock y Análisis.
+- Se movieron Entrada stock, Salida stock y Movimientos al clic secundario sobre un producto.
+- También se agregó Ajuste stock al mismo menú contextual para mantener coherencia operativa.
+- El clic derecho selecciona primero el producto y luego abre el menú contextual.
+
+Verificación:
+- Compilación OK de gestorfacturaa_pro03_paso3d.py

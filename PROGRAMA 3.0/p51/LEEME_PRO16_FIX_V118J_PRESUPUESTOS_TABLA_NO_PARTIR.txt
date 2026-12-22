@@ -1,0 +1,16 @@
+PRO_16 FIX V118J - PRESUPUESTOS: TABLA PROFESIONAL NO SE PARTE SI ENTRA EN HOJA NUEVA
+
+Base: PRO_16_FIX_V118I_PRESUPUESTOS_TABLA_MULTIRENGLON.zip
+
+Cambio realizado:
+- En Presupuestos > Generar PDF, la tabla profesional ahora mide su altura completa antes de dibujarse.
+- Si la tabla completa no entra en el espacio restante de la hoja actual, pero sí entra completa en una hoja nueva, el PDF salta antes a la hoja siguiente.
+- Si la tabla profesional por sí misma ocupa dos hojas o más, se mantiene el comportamiento de partirla y repetir encabezado de tabla en la hoja siguiente.
+- Se mantiene el soporte anterior de descripciones con varios renglones dentro de un mismo ítem.
+- Se mantiene el formato de tabla profesional con IVA por ítem, descuento, subtotal, IVA y total.
+
+Prueba recomendada:
+1. Crear un presupuesto con texto arriba de la tabla para dejar poco espacio al final de la hoja.
+2. Insertar una tabla profesional que completa sí pueda entrar en una hoja nueva.
+3. Generar PDF y verificar que la tabla completa salta a la hoja siguiente sin partirse.
+4. Probar una tabla muy larga que ocupe más de una hoja y verificar que se parte normalmente.

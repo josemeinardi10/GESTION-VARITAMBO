@@ -1,0 +1,12 @@
+PRO_15 PASO 15G.1 FIX3 V111N
+
+Incluye:
+- corrección adicional para Resúmenes de cuenta con clientes sin CUIT
+- resolución robusta del cliente seleccionado desde el combo aun si res_sel_norm quedó vacío
+- uso de clave estable (CUIT o UID_INTERNO) antes de agregar items, generar resumen, marcar pagado, imprimir, enviar y recalcular totales
+
+Prueba sugerida:
+1) seleccionar en Resúmenes un cliente con CUIT vacío
+2) agregar item
+3) generar resumen
+4) marcar resumen y PDF si corresponde

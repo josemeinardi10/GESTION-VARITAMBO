@@ -1,0 +1,175 @@
+PASO 50 - FACTURACION DIRECTA DESDE VENTAS
+Base: APPGV_paso49_facturar_desde_ventas_PRELIMINAR.zip
+
+QUE HACE
+- Boton FACTURAR debajo de FINALIZAR VENTA (reemplaza al boton preliminar del paso 49, que solo copiaba el carrito a Facturacion).
+- Con cliente seleccionado: toma sus datos fiscales de Clientes, determina el comprobante y emite directamente (sin abrir la pestana Facturacion).
+- Sin cliente: emite a CONSUMIDOR FINAL (Factura B, doc 99/0).
+- Antes de emitir abre la ventana de cobro: Efectivo, Transferencia, Cheque, ECHEQ, pago combinado o Sin pago. Muestra cuanto paga, cuanto queda y el estado (PENDIENTE / PARCIALMENTE PAGADA / CANCELADA).
+- Al terminar ofrece imprimir la factura.
+
+COMPROBANTE SEGUN CONDICION FISCAL (emisor Responsable Inscripto)
+  Responsable Inscripto -> Factura A     (CondicionIVAReceptorId 1)
+  Monotributo           -> Factura A     (id 6)  *ver nota*
+  Exento                -> Factura B     (id 4)
+  Consumidor Final      -> Factura B     (id 5)
+  IVA No Alcanzado      -> Factura B     (id 15)
+  No categorizado       -> Factura B     (id 7)
+  Cliente del Exterior  -> se bloquea (requiere Factura E: usar Facturacion)
+NOTA MONOTRIBUTO: el pedido decia "Factura B", pero la tabla de ARCA ("Clases de comprobantes a emitir") y la RG 5022/2021
+indican que un Responsable Inscripto emite Factura A a un monotributista, con la leyenda "Receptor del comprobante - Responsable
+Monotributo". Con Factura B y condicion receptor 6 ARCA rechaza la solicitud. Se implemento Factura A y la leyenda se agrega al PDF
+(tambien en reimpresiones y en Facturacion manual). Si tu contador indica otra cosa se cambia en TIPO_POR_CONDICION
+(gv_core_ventas_facturar.py), pero hay que cambiar tambien el id de condicion del receptor.
+Requisitos: RI/Monotributo/Exento/No alcanzado exigen CUIT valido de 11 digitos; sin condicion fiscal cargada y con CUIT se pide completarla.
+
+REGISTRO (mecanismos existentes, sin sistemas paralelos)
+- Emision: _afip_emitir_cae_wsfev1. PDF: _fac_pdf. Guardado: _fac_store -> svc_factura_guardar (numeracion, stock, rentabilidad).
+- Cliente cargado: la factura SIEMPRE queda en su Resumen de Cuenta (item auto_factura) con numero, tipo, fecha, importe, CAE; pague o no.
+  Los pagos se registran con svc_recibo_guardar (Recibo + PDF, Caja para efectivo, CHEQUES.xlsx para cheques/ECHEQ) imputado a esa factura.
+  Pago parcial: queda el saldo. Pago total: el item queda pagado (factura cancelada). Funciona tambien con clientes sin CUIT (clave interna).
+- Consumidor Final sin cliente: es de contado. Debe cobrarse el total. Efectivo -> Caja; transferencia/cheques quedan anotados en la
+  factura (cobro_ventas) y los cheques van a CHEQUES.xlsx. No admite "sin pago" ni pago parcial (no hay a quien dejarle saldo).
+- Permisos: exige facturacion_emitir (y recibos_guardar_pdf si hay cobro). Auditoria VENTA_FACTURAR.
+
+SEGURIDAD ANTE FALLAS (sin duplicados ni inconsistencias)
+- Si ARCA falla: NO se guarda nada (ni factura, ni resumen, ni recibo, ni caja). El carrito queda para reintentar.
+- Despues de obtener el CAE cada etapa es idempotente y el avance se guarda en la carpeta VENTAS_FACTURAR_PENDIENTES (dentro de la carpeta
+  de datos). Si falla el guardado, el resumen o el recibo, el programa ofrece REINTENTAR y completa solo lo que falta, sin pedir otro CAE ni
+  duplicar nada; si se cierra el programa, la proxima vez que se presione FACTURAR ofrece completar la operacion pendiente.
+- El recibo lleva la marca [VF-...]: nunca se crea dos veces. Bloqueo de doble clic mientras hay una emision en curso.
+- Journal tecnico: VENTAS_FACTURAR_JOURNAL.jsonl.
+- Con modo contingencia manual activo el boton no emite (usar Facturacion).
+- Alicuotas que ARCA no admite (por ej. 18 %) se rechazan antes de emitir. Alicuotas mezcladas: el bruto del resumen coincide con el total.
+
+CAMBIOS VISUALES EN VENTAS
+- Buscador de clientes en un bloque propio (BUSCADOR DE CLIENTES), campo grande, boton "Quitar cliente" y linea que muestra cliente, CUIT,
+  condicion y comprobante que se emitira. Las acciones (Modificar cantidad, Quitar articulo, Limpiar venta) quedan en otra fila.
+- SUBTOTAL, IVA y TOTAL mucho mas grandes y en negrita (TOTAL destacado en recuadro verde); la letra se reduce sola si el importe es muy largo.
+
+ARCHIVOS
+- NUEVO  gv_core_ventas_facturar.py (toda la logica) y ejecutar_pruebas_ventas_facturar.py (pruebas).
+- gestorfacturaa_pro03_paso3d.py: solo se agrego el bloque PASO 50 antes del arranque (nombre del programa sin cambios).
+- GestionVaritambo.spec: se agrego gv_core_ventas_facturar a hiddenimports.
+- gv_core_regression_tests.py: el laboratorio no definia 'remitos' y 4 de 7 pruebas existentes fallaban ya en el paso 49; se agrego esa linea.
+- No se toco la base de datos, PostgreSQL ni el servidor movil.
+
+LO QUE NO SE PUDO PROBAR (declarado)
+- No hay credenciales/certificados ni conexion a ARCA en el entorno de desarrollo: NO se emitio ninguna factura real ni de homologacion.
+  La respuesta de ARCA fue simulada. Probar primero en HOMOLOGACION (la ventana de confirmacion muestra el entorno).
+- No hay Tkinter/Windows/PostgreSQL/impresora en el entorno de desarrollo: la interfaz se verifico construyendola con un Tk simulado y
+  corriendo el flujo completo del boton con dialogos simulados; NO se vio la ventana real ni se imprimio. Revisar el aspecto visual al abrirla.
+- Resultado de pruebas: 26/26 del PASO 50 y 7/7 de regresion existente (laboratorio JSON). Ejecutar: python ejecutar_pruebas_ventas_facturar.py
+
+QUE PROBAR EN TU PC
+1) Homologacion: FACTURAR a RI (A), Monotributo (A), Exento (B), Consumidor Final sin cliente (B).
+2) Sin pago / pago parcial / pago total: revisar Resumenes de Cuenta, Recibos y Caja. 3) Cheque y ECHEQ: CHEQUES.xlsx.
+4) Cortar internet y facturar: debe mostrar el error y no registrar nada. 5) Imprimir desde el aviso final.
+
+AJUSTE POSTERIOR (ventana de cobro y vuelto)
+- La ventana de cobro se ajusta a su contenido (sin scroll) y se centra en la pantalla cada vez que se abre.
+- Vuelto: si se carga un pago en EFECTIVO mayor al importe pendiente (ej. venta de 8.596 y pagan con 10.000), aparece el aviso
+  "VUELTO A DAR", queda visible en la ventana, en la confirmacion y en el mensaje final. Se registra solo el importe de la factura
+  (Caja y recibo no incluyen el vuelto). Transferencias y cheques no pueden superar el total.
+
+AJUSTE 2 (finalizar venta, buscador, recibo)
+- FINALIZAR VENTA usa la misma ventana que FACTURAR: se centra en pantalla, se ajusta al contenido (sin scroll) y avisa el VUELTO cuando
+  se paga de mas en efectivo. El registro (un item por articulo en el Resumen de Cuenta + recibo imputado) es el mismo del paso 46.
+  El cliente se elige ahora en el BUSCADOR DE CLIENTES de la pestana Ventas (obligatorio para registrar la venta); ya no se elige dentro de la ventana de cobro.
+- BUSCADOR DE CLIENTES: panel propio (campo de busqueda + lista de resultados por nombre, razon social, CUIT o telefono; doble clic o Enter para elegir)
+  y, a su lado, el panel CLIENTE DE LA VENTA que muestra el cliente elegido, su condicion fiscal y el comprobante que se emitira, con el boton "Quitar cliente".
+- Despues de la factura (FACTURAR) y despues de registrar la venta (FINALIZAR VENTA) se ofrece imprimir el RECIBO generado por el cobro
+  (en FACTURAR se pregunta primero por la factura y luego por el recibo).
+
+AJUSTE 3 (FINALIZAR VENTA sin cliente = venta de contado)
+- Si no hay cliente elegido, FINALIZAR VENTA registra una VENTA DE CONTADO (antes se bloqueaba). Debe cobrarse el total.
+  Medios: Efectivo, Transferencia, Cheque, ECHEQ o combinados. Efectivo -> Caja (solo lo efectivamente cobrado, sin el vuelto);
+  Transferencia -> no mueve Caja (mismo criterio de Recibos); Cheque/ECHEQ -> CHEQUES.xlsx.
+- Se genera un COMPROBANTE DE VENTA en PDF (articulos, total, forma de pago, vuelto; leyenda "no valido como factura") con el encabezado de la empresa,
+  en la carpeta compartida VENTAS CONTADO (o COMPROBANTES_VENTAS dentro de la carpeta de datos) y se ofrece imprimirlo.
+- No se crea ningun cliente ni se toca Resumenes de Cuenta ni Recibos (el recibo trabaja por cliente). Repetir el registro no duplica Caja.
+- Si el texto del campo cliente no coincide con un cliente existente se avisa (no se registra como contado por error).
+
+AJUSTE 4 (recibo tambien para el consumidor final casual)
+- Siempre que haya un cobro se genera el RECIBO normal (numeracion de Recibos, PDF en la carpeta RECIBOS, Caja por el efectivo, cheques a CHEQUES.xlsx)
+  y se ofrece imprimirlo: cliente cargado o consumidor final casual, tanto en FACTURAR como en FINALIZAR VENTA. Sin cobro ("Sin pago") no hay recibo.
+- Consumidor final casual: el recibo se registra en una cuenta interna "CONSUMIDOR FINAL" (clave 'consumidor_final'); no se crea ningun cliente.
+  PDF: RECIBOS/CONSUMIDOR FINAL/... Si en Clientes existe uno llamado CONSUMIDOR FINAL se usa ese y sus recibos se ven en la pestana Recibos.
+  La cuenta interna no figura en la lista de clientes: sus recibos estan guardados y en el PDF, pero no aparecen en el historial de la pestana Recibos
+  a menos que cargues un cliente llamado CONSUMIDOR FINAL.
+- FINALIZAR VENTA sin cliente genera ademas el COMPROBANTE DE VENTA (indica el numero de recibo) y pregunta primero por imprimir el comprobante y luego el recibo.
+- La factura a consumidor final ya no asienta Caja por su cuenta: lo hace el recibo (solo el efectivo cobrado), sin duplicar.
+
+PASO 51 - PESTANAS REORDENABLES Y ATAJOS DE TECLADO
+- Arrastrar una pestana con el boton izquierdo del mouse para cambiarle el lugar. El orden se guarda por usuario y por PC
+  (archivo ORDEN_PESTANIAS.json en la carpeta de datos) y se recupera al abrir el programa. Las pestanas nuevas que no estaban guardadas quedan al final.
+- Clic derecho sobre una pestana: "Mover a la izquierda / derecha" y "Restablecer orden original de las pestanas".
+- Ctrl+Tab = pestana siguiente. Ctrl+Shift+Tab = pestana anterior (dan la vuelta). Tambien Ctrl+Av Pag / Ctrl+Re Pag.
+  Alt+Tab NO se puede usar: es el cambio de programas de Windows y ninguna aplicacion puede capturarlo.
+  Los atajos se ignoran si hay una ventana de dialogo abierta.
+- Solo cambia la posicion de las pestanas; su contenido y funcionamiento no se tocan (el programa las identifica por nombre).
+- Archivos: gv_core_tabs_orden.py (nuevo), ejecutar_pruebas_pestanas.py (14 pruebas con un Notebook simulado), bloque PASO 51 en el programa principal y .spec.
+- NO probado en una ventana real (sin Tkinter en el entorno de desarrollo): verificar el arrastre y los atajos en tu PC.
+
+PASO 52 - ENVIO POR WHATSAPP (mensaje por documento + archivo listo para adjuntar)
+- El mensaje ya no es fijo: "Hola! Te envio la factura. Saludos!" / "...el recibo..." / "...el resumen de cuenta..." / "...el remito..." /
+  "...la orden de servicio...". Si el documento tiene saldo por cobrar el mensaje dice "... pendiente. Saludos!".
+  Pendiente = ultimo estado en Resumenes de Cuenta: sin pago o pago parcial. Recibo: nunca. Resumen de cuenta: si el cliente tiene saldo.
+  Si no se puede saber (p. ej. factura de contado o documento viejo sin vinculo) se usa el mensaje sin "pendiente".
+- WhatsApp solo permite precargar el TEXTO en el enlace del chat: el adjunto no se puede pasar automaticamente. Por eso:
+  1) El PDF se copia al portapapeles como archivo: en el chat apretar Ctrl+V y Enter (WhatsApp lo pega como adjunto).
+  2) Se abre el Explorador de Windows con el PDF seleccionado (para arrastrarlo al chat si hace falta). Se abre antes que el chat para que WhatsApp quede adelante.
+  3) Un cartelito flotante recuerda el Ctrl+V. El mensaje NUNCA se envia solo.
+  Si el portapapeles falla, queda el Explorador. Si todo el modulo nuevo fallara, se usa el comportamiento anterior.
+- Cambios: gv_core_whatsapp_envio.py (nuevo), _send_dialog_pdf en el programa principal (2 parametros nuevos opcionales: categoria, pendiente) y los 4 envios
+  (factura en gv_core_facturacion.py, resumen y recibo en gv_core_ctacte.py, remito en gv_core_remitos.py). El boton Correo no cambia.
+- ORDENES DE SERVICIO: en este codigo no tienen un boton de envio que use esta ventana (solo factura, resumen, recibo y remito). La logica
+  (texto y pendiente por uid) esta lista y un remito originado en una orden de servicio dice "la orden de servicio", pero hay que conectar el boton de envio de la orden.
+- NO probado con WhatsApp ni Windows reales (el entorno de desarrollo es Linux): la logica y el orden de apertura se probaron con funciones simuladas
+  (ejecutar_pruebas_whatsapp.py, 10 pruebas). Verificar en tu PC que el Ctrl+V pegue el archivo en tu version de WhatsApp.
+
+PASO 53 - TIPO DE PRECIO BASE PREFERIDO, UNO POR CADA LISTA
+- Cuando elegis a mano el "Precio base" de una lista (G5, G3, G1, PRECIO, etc.) esa eleccion queda guardada como preferencia de ESA lista
+  (por usuario y por PC, archivo PRECIO_BASE_PREFERIDO.json en la carpeta de datos). Cada vez que se abre el programa, se dibujan las listas o se
+  cambia de lista, se vuelve a aplicar la preferencia de cada lista (si la lista tiene esa columna; si no, queda con la suya).
+- Solo cambia cuando elegis otro tipo de precio. Cambiar la moneda de la lista (AR$/U$D) sigue ajustando la columna a proposito y esa nueva columna
+  pasa a ser la preferida. Renombrar una lista no pierde la preferencia. No se toca la base de datos ni el calculo de precios: solo se fija la columna elegida,
+  asi Ventas y Facturacion usan el mismo tipo de precio.
+- No se pudo reproducir en el entorno de desarrollo POR QUE volvia a G1 (el guardado normal de la lista funciona en las pruebas); la preferencia local
+  se aplica igual, sea cual sea la causa (p. ej. sincronizacion con el servidor). Si despues de esto volviera a pasar, avisar para revisar los logs.
+- Archivos: gv_core_listas_precio_pref.py (nuevo), ejecutar_pruebas_precio_base.py (10 pruebas con una aplicacion simulada), bloque PASO 53 y .spec.
+- NO probado en una ventana real (sin Tkinter en el entorno de desarrollo): verificar en tu PC elegiendo un precio, cerrando y abriendo el programa.
+
+CORRECCION PASO 51 (las pestanas "cambiaban solas")
+- Causa: el programa crea varias pestanas (por ej. Productos) en una cola de arranque, unos segundos DESPUES de abrir la ventana. La primera version
+  restauraba el orden guardado solo durante los primeros 5 segundos; las pestanas que aparecian despues quedaban en el lugar que les da el programa y
+  parecia que el orden cambiaba solo. Ademas, si se arrastraba una pestana antes de que estuvieran todas, el orden se guardaba incompleto y se perdia el
+  lugar de las que faltaban, y un clic con la mano algo movida (6 px) podia mover una pestana sin querer.
+- Ahora: el programa vigila las pestanas cada ~0,7 s durante los primeros 3 minutos (despues cada 5 s) y, cuando aparece una pestana nueva o se identifica
+  otro usuario, vuelve a aplicar el orden guardado. Es idempotente y nunca mueve pestanas mientras se arrastra una. Al guardar se conserva el lugar de las
+  pestanas que todavia no existen. El arrastre ahora exige moverse 15 px. "Restablecer orden original" recupera el orden del programa aunque alguna pestana
+  haya aparecido tarde. Pruebas: 21 (7 de ellas fallan con la version anterior). NO probado en ventana real.
+- Si el orden volviera a verse raro: clic derecho sobre una pestana > "Restablecer orden original de las pestanas".
+
+PASO 54 - IVA MODIFICABLE EN LA VENTA + HISTORIAL DE VENTAS (dentro de la pestana Ventas)
+IVA de la venta
+- Panel de resumen: selector "IVA DE LA VENTA" (Segun lista / 0% / 2,5% / 5% / 10,5% / 21% / 27%). Se aplica a todos los articulos de la venta en curso.
+  Boton "Modificar IVA" (junto a Modificar cantidad): cambia el IVA de un solo articulo (hay que seleccionarlo antes) o vuelve al de la lista.
+- El PRECIO SIN IVA NO CAMBIA: cambian el IVA y el total. Los articulos que se agregan despues siguen el IVA elegido para la venta; los cambiados a mano uno por uno no
+  se pisan (salvo que se vuelva a elegir en el selector general). Al vaciar o terminar la venta el selector vuelve a "Segun lista".
+- Solo afecta a la venta en curso: no toca las listas de precios, los productos ni el selector "IVA" de la pestana Listas.
+- Un cartel rojo avisa "IVA modificado a mano" en la pantalla y en la ventana de confirmacion. FACTURAR (ARCA recibe las alicuotas elegidas; las no admitidas siguen
+  rechazandose), FINALIZAR VENTA y remitos usan el IVA ya cambiado. El IVA que se cargue es el que se informa en la factura: es responsabilidad de quien lo cambia.
+Historial de ventas
+- Dentro de Ventas hay dos solapas: "Nueva venta" y "Historial de ventas". Los datos se leen recien al abrir la solapa (no demora el inicio del programa).
+- Muestra lo vendido desde Ventas: facturas emitidas con FACTURAR, ventas de FINALIZAR VENTA (a clientes y de contado sin cliente). NO incluye las facturas emitidas
+  desde la pestana Facturacion. Las facturas de FACTURAR hechas antes de esta version se reconocen por la carpeta VENTAS_FACTURAR_PENDIENTES (archivos .completado).
+- Columnas: fecha, cliente, tipo (Factura A/B, Venta sin factura, Venta contado), N°, total, pagado, saldo, estado y medios de pago.
+- Filtros: periodo (hoy, semana, mes, mes anterior, ultimos 30 dias, anio, todo, personalizado), cliente, producto (codigo o nombre), tipo, estado de pago, medio de pago
+  (incluye "Sin pago") y texto libre. Totales arriba: ventas, vendido, cobrado, pendiente y ticket promedio de lo filtrado.
+- Doble clic / "Ver detalle": articulos (cantidad, precio sin IVA, IVA, importe) y recibos con sus pagos. Botones para abrir o imprimir la factura / comprobante y el recibo,
+  y "Exportar a Excel" (hoja Ventas con totales + hoja Detalle). Es una vista de solo lectura: no crea ni modifica datos.
+- Las ventas de FINALIZAR VENTA anteriores a esta version se listan sin cantidad ni precio unitario (solo importe) porque no se guardaban.
+- Se corrigio ademas que dos FINALIZAR VENTA hechas en el mismo segundo podian recibir la misma referencia: ahora la referencia lleva un sufijo unico.
+- Archivos: gv_core_ventas_historial.py (nuevo), cambios en gv_core_ventas_facturar.py, ejecutar_pruebas_historial_iva.py (15 pruebas) y .spec.
+- NO probado en una ventana real (sin Tkinter en el entorno de desarrollo): verificar el aspecto de las solapas, el selector de IVA y la tabla en tu PC.

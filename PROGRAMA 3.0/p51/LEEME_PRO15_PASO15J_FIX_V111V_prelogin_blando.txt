@@ -1,0 +1,14 @@
+PRO_15 Paso 15J FIX V111V - prelogin blando + diagnóstico rápido
+
+Qué cambia:
+- Ya no bloquea el arranque con la ventana 'Despliegue bloqueado'.
+- El chequeo previo pasa a ser rápido y no bloqueante.
+- Si detecta problemas, deja archivos:
+  - ULTIMO_DIAGNOSTICO_DESPLIEGUE_RAPIDO.txt
+  - ULTIMO_DIAGNOSTICO_DESPLIEGUE_RAPIDO.json
+- Permite llegar al login para no dejar la app congelada en el inicio.
+
+Importante:
+- Esto corrige el bloqueo de arranque.
+- No corrige por sí solo una configuración incorrecta de PostgreSQL si existiera.
+- Después de entrar, revisar 'Backend de datos'.

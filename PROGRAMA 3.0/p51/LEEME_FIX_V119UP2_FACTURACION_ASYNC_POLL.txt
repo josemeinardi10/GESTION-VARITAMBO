@@ -1,0 +1,22 @@
+PRO_16_FIX_V119UP2_FACTURACION_ASYNC_POLL_NO_QUEDA_ESPERANDO
+
+Base: PRO_16_FIX_V119UO2_FACTURACION_EMISION_AFIP_SIN_CONGELAR_UI.zip
+
+Cambio unico:
+Corrige la emision AFIP asincronica de V119UO2 cuando la ventana quedaba eternamente en "Conectando con AFIP y solicitando CAE" y no terminaba de emitir.
+
+Causa:
+El contexto de emision se asignaba antes de abrir la ventana de progreso. Al abrirla, la limpieza preventiva del modal anterior llamaba a _fac_emision_async_close() y borraba ese contexto. Entonces el hilo de AFIP podia terminar, pero el polling del hilo principal no encontraba la cola de resultado.
+
+Correccion:
+Se prepara el contexto, se abre la ventana de progreso y recien despues se publica _fac_emision_async_ctx. El polling vuelve a leer la cola, cerrar el modal y continuar con guardado/PDF/mensaje final.
+
+No modifica PDFs compartidos, PostgreSQL tolerante, sincronizacion, Remitos, Ordenes, Stock, Caja, Resumenes ni Cheques.
+
+Verificacion:
+- py_compile de 48 .py OK
+- compile() de 48 .py OK
+- ZIP integro
+- 48 .py en raiz
+- sin carpeta work_* interna
+- sin __pycache__

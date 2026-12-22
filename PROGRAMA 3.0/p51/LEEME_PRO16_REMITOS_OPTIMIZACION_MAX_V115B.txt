@@ -1,0 +1,42 @@
+PRO_16 REMITOS OPTIMIZACION MAX V115B
+
+Base tomada:
+- PRO_16_REMITOS_OPTIMIZACION_UI_V115A.zip
+
+Objetivo:
+- bajar tildes y repintados pesados en Remitos sin cambiar el comportamiento visible.
+
+Optimización aplicada:
+1) carga diferida real del historial
+- historial de remitos, entregas, auditoría y lock-status ya no se recalculan ni repintan si la subpestaña Historial no está visible.
+- cuando cambia la visibilidad de tabs, se hace flush diferido de lo pendiente.
+
+2) polling remoto más inteligente
+- si Remitos no está visible, el sondeo multi-PC baja a modo más liviano.
+- si el formulario de un remito está abierto, mantiene sondeo rápido.
+
+3) refresco incremental de Treeviews
+- items del remito
+- historial de remitos
+- entregas
+- auditoría
+Ahora actualizan solo filas necesarias, evitando borrar y reconstruir todo en cada refresco.
+
+4) dirty flags + coalescencia
+- múltiples cambios seguidos se agrupan y se refrescan juntos.
+- se evita refrescar tres o cuatro paneles por separado cuando alcanza con un solo flush.
+
+5) cache runtime de selección e historial
+- selección de remito del historial ya no escanea toda la colección.
+- historial de entregas y preparación de items visibles usan cache runtime sobre el propio remito.
+
+Resultado esperado:
+- menos tirones al entrar a Remitos
+- menos tildes al moverse entre Nuevo remito e Historial
+- menos costo cuando hay sincronización multi-PC de fondo
+- historial más liviano con muchos remitos
+
+Verificación:
+- py_compile gv_core_remitos.py OK
+- py_compile gestorfacturaa_pro03_paso3d.py OK
+- compileall proyecto OK

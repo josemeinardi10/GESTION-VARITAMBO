@@ -1,0 +1,19 @@
+BASE USADA
+- Esta versión parte de la base reenviada por el usuario.
+
+AJUSTES V52
+1) Facturación / stock
+- Al guardar una factura, si el item tiene código de producto, ahora se intenta vincular también por:
+  - codigo_interno
+  - codigo
+  - codigo_barras
+- El item de factura guarda producto_id cuando encuentra el producto.
+- Al emitir/guardar la factura, descuenta del stock la cantidad facturada.
+
+2) Error al emitir factura
+- Se corrigió el guardado agrupado de facturación.
+- Antes intentaba persistir la colección "facturacion" y el backend espera "facturas".
+- Ahora guarda en la colección correcta y deja persistido también el stock_movimientos cuando corresponde.
+
+3) Compatibilidad
+- La búsqueda de productos por código y la validación de códigos existentes ahora aceptan tanto codigo_interno como codigo y codigo_barras.

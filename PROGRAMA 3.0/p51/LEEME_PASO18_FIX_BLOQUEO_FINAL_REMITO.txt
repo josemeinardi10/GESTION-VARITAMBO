@@ -1,0 +1,20 @@
+PASO 18 - Evitar refresco pesado de Productos al terminar un remito
+
+Diagnóstico que motivó el cambio:
+- El guardado en backend y la generación del PDF ya se ejecutan en un worker.
+- El recálculo de costos también se ejecuta en un worker.
+- Al finalizar el recálculo, el programa llamaba a la actualización de la pestaña Productos aunque el usuario estuviera en otra pestaña. Esa actualización reconstruye el dashboard de productos, alertas y valores de stock desde el hilo Tk, lo que podía provocar el bloqueo percibido al final del remito.
+
+Cambio:
+- Después de persistir costos, se marca la vista Productos como pendiente.
+- Si Productos no está visible, se evita reconstruir su tabla/dashboard en ese momento.
+- Se instala un único handler para refrescar la vista al entrar en la pestaña Productos.
+- El guardado del remito, los movimientos comerciales y el PDF no se cambian en este paso.
+
+Validación técnica realizada:
+- py_compile del módulo gv_core_remitos.py: correcto.
+- compileall del proyecto: correcto.
+- unzip -t del ZIP: correcto.
+
+Limitación:
+- No se ha ejecutado la aplicación contra la base PostgreSQL real del usuario. Este paso apunta al trabajo de interfaz diferido identificado en el código; debe probarse en la PC para confirmar si elimina el bloqueo.

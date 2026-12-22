@@ -1,0 +1,21 @@
+LEEME - FIX INSTALADOR VERSIONINFO V119VC2
+
+Base usada:
+PRO_16_FIX_V119VB2_INSTALADOR_PROFESIONAL_TERMINOS.zip
+
+Problema corregido:
+Inno Setup cortaba la generacion del instalador con el error:
+Value of [Setup] section directive "VersionInfoProductVersion" is invalid.
+
+Causa:
+VersionInfoProductVersion estaba configurado como V119VB2, pero Inno Setup espera un formato numerico tipo 1.0.119.3 para la informacion de version del archivo.
+
+Correccion:
+- MyAppVersion visible: V119VC2
+- MyAppVersionNum numerico: 1.0.119.3
+- AppVersion usa 1.0.119.3
+- VersionInfoVersion usa 1.0.119.3
+- VersionInfoProductVersion usa 1.0.119.3
+- OutputBaseFilename genera Instalador_GestionVaritambo_V119VC2.exe
+
+No se modifico Facturacion, ARCA/CUIT, PDFs compartidos, PostgreSQL, sincronizacion, Remitos, Ordenes, Stock, Caja, Resumenes, Cheques ni datos guardados.

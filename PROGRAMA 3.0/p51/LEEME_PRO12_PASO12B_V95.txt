@@ -1,0 +1,28 @@
+PRO_12 Paso 12B - permisos finos por acción
+
+Base usada:
+PRO_12_PASO12A_FIX_V94D_login_visible_estable.zip
+
+Incluye:
+- nuevos permisos finos por acción dentro de roles
+- compatibilidad automática con roles ya existentes
+- si un rol ya tenía acceso al módulo, hereda por compatibilidad las acciones finas de ese módulo
+- control de acciones críticas en:
+  * clientes
+  * proveedores
+  * productos
+  * compras
+  * resúmenes
+  * recibos
+  * cheques
+  * caja
+  * presupuestos
+  * facturación
+  * usuarios
+  * roles
+  * exportaciones de auditoría, concurrencia, seguridad y escalabilidad
+- bloqueo operativo al ejecutar acciones no permitidas, con aviso al usuario
+
+Archivos modificados:
+- gv_core_roles.py
+- gestorfacturaa_pro03_paso3d.py

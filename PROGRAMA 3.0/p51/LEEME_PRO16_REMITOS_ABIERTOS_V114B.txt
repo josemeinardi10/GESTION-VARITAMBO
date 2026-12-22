@@ -1,0 +1,31 @@
+PRO_16 REMITOS ABIERTOS V114B
+
+Base:
+- PRO_16_REMITOS_STOCK_MULTI_PC_V114A.zip
+
+Qué se agregó:
+- remitos abiertos para seguir cargando entregas sobre el mismo número
+- alta nueva con opción "Dejar remito abierto"
+- selección de remito abierto existente por cliente/manual
+- botón "Seguir cargando" desde historial
+- botón "Cerrar remito" desde historial
+- PDF regenerado cada vez que se agrega una entrega o se cierra el remito
+- fecha por cada ítem entregado dentro del remito
+- estado ABIERTO / CERRADO en historial y PDF
+
+Qué mantiene:
+- descuento de stock en cada entrega
+- impacto en cuenta corriente si el remito es a cuenta corriente
+- guardado y sincronización por backend multi-PC sobre la colección remitos
+- estructura de carpetas PDF igual al resto del programa
+- envío y apertura desde historial
+
+Corrección incluida:
+- se corrigió el callback de selección de cliente en Remitos que estaba recibiendo el Event como self y rompía con AttributeError en gv_core_remitos.py
+
+Archivo principal tocado:
+- gv_core_remitos.py
+
+Verificación:
+- py_compile OK
+- compileall OK

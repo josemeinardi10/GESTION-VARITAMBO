@@ -1,0 +1,55 @@
+PRO_10 PASO 10B - PRUEBAS DE REGRESIÓN
+======================================
+
+BASE USADA
+----------
+PRO_10_PASO10A_v82b_fix_pdf_resumen_factura.zip
+
+OBJETIVO
+--------
+Agregar una batería de pruebas de regresión para validar circuitos cerrados del sistema sin tocar datos reales.
+
+INCLUIDO EN ESTE PASO
+---------------------
+1) Menú Datos
+   - Pruebas de regresión…
+   - Exportar pruebas de regresión…
+
+2) Módulo nuevo
+   - gv_core_regression_tests.py
+
+3) Script nuevo
+   - ejecutar_pruebas_regresion.py
+
+4) Exportación
+   - TXT + JSON en REPORTES/TESTS_REGRESION
+
+QUÉ CONTROLA
+------------
+LABORATORIO AISLADO
+- Compra pendiente auto-crea producto faltante.
+- Compra COMPRADO con IVA impacta stock y proveedores sin duplicar.
+- Factura contado impacta caja y stock.
+- Factura cuenta corriente impacta cuenta corriente sin duplicar caja.
+- Generación y eliminación de resumen recompone items y recibos.
+- Smoke de reportes y métricas clave de compras, stock, caja y gerenciales.
+- Rechazo de numeración duplicada de factura.
+
+ENTORNO REAL (SOLO LECTURA)
+- Smoke de reportes y métricas sobre datos reales cargados, sin escritura.
+
+CÓMO PROBAR
+-----------
+DESDE EL PROGRAMA
+- Ir a Datos > Pruebas de regresión…
+- Revisar el informe en pantalla.
+- Ir a Datos > Exportar pruebas de regresión…
+- Verificar que genere TXT y JSON.
+
+DESDE CONSOLA
+- Ejecutar: python ejecutar_pruebas_regresion.py
+
+ACLARACIÓN
+----------
+Las pruebas de laboratorio usan un backend temporal aislado.
+Las pruebas del entorno real son de solo lectura y no deben modificar datos del usuario.

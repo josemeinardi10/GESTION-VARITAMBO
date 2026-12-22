@@ -1,0 +1,82 @@
+PRO_05 PASO 5E - Auditoría, diagnóstico y reparación básica
+==========================================================
+
+Base tomada:
+- PRO_05 Paso 5D funcionando
+
+Objetivo del paso:
+- agregar trazabilidad operativa
+- mejorar diagnóstico técnico del backend
+- sumar utilidades de reparación básica y lectura de logs
+
+Cambios implementados:
+1) Auditoría backend
+- nueva colección lógica: "auditoria"
+- registra eventos relevantes del backend:
+  - save_collection(...)
+  - save_many(...)
+  - migración JSON -> PostgreSQL
+  - validación de reglas de negocio
+  - reparación de estructuras
+  - mantenimiento PostgreSQL
+- cada evento guarda:
+  - timestamp
+  - módulo
+  - acción
+  - detalle
+  - entidad / entidad_id
+  - mode y configured_mode
+  - level
+  - extra
+- tope automático de 5000 eventos recientes
+
+2) Diagnóstico técnico
+- nuevo método backend: diagnose_backend(...)
+- devuelve:
+  - status()
+  - validate_integrity()
+  - validate_business_rules()
+  - cola reciente de auditoría
+  - archivos de logs recientes con tail resumido
+
+3) Reglas de negocio
+- nuevo validate_business_rules(...)
+- chequea, entre otras cosas:
+  - clientes duplicados por nombre
+  - caja con ids repetidos o importes inválidos
+  - recibos repetidos o con desajuste entre total y pagos
+  - resúmenes con recibos inexistentes o montos negativos
+  - pagos / documentos de proveedores con montos inválidos
+
+4) Reparación básica
+- nuevo repair_collection_structures(...)
+- normaliza estructuras mínimas sin borrar datos válidos
+- recompone llaves base y tipos esperados por colección
+- usa save_many(...) para persistir con el backend activo
+
+5) Logs mejorados
+- gv_core_logs.py ahora expone:
+  - list_recent_logs(...)
+  - read_text_tail(...)
+- log_event(...) ahora marca nivel
+
+6) Interfaz
+- menú Datos ampliado con:
+  - Validar reglas de negocio...
+  - Diagnóstico backend...
+  - Auditoría reciente...
+  - Reparar estructuras...
+
+Archivos tocados:
+- gestorfacturaa_pro03_paso3d.py
+- gv_data_backend.py
+- gv_data_repositories.py
+- gv_core_logs.py
+
+Estado esperado:
+- PRO_05 Paso 5E cerrado
+- la app queda con mejor trazabilidad y herramientas de soporte
+
+Notas:
+- "auditoria" también aparece en el inventario del backend
+- la reparación implementada es estructural / conservadora; no intenta corregir decisiones de negocio automáticamente

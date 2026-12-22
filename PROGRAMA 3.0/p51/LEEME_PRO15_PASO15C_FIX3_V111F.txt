@@ -1,0 +1,8 @@
+PRO_15 PASO 15C FIX3 V111F
+
+- Se rehizo la splash del arranque con diseño mas compacto y prolijo.
+- Se usa el logo oficial exacto sin deformacion.
+- Se elimino la composicion con bloques molestos en el centro.
+- La barra de progreso ahora va integrada sobre una base visual limpia.
+- La splash sigue cerrando temprano para no bloquear el uso de la ventana principal.
+- Se mantiene compatibilidad con arranque desde CMD.

@@ -1,0 +1,36 @@
+PRO_12 Paso 12C - Auditoría operativa extendida
+
+Base usada:
+PRO_12_PASO12B_V95_permisos_finos_por_accion.zip
+
+Qué agrega este paso:
+- Extiende la auditoría para registrar acciones operativas críticas del sistema.
+- Ahora la auditoría no queda limitada a usuarios, roles y seguridad:
+  también registra acciones clave de clientes, proveedores, productos,
+  compras, resúmenes, recibos, cheques, caja, presupuestos y facturación.
+- Las denegaciones por permisos finos en estas acciones también quedan auditadas.
+- Si una acción crítica falla por excepción, el error también queda auditado.
+- La ventana de auditoría se amplió con:
+  - columna Resultado
+  - filtro por Resultado
+  - resumen de resultados
+  - botón “Solo operativa”
+- La exportación de auditoría ahora incluye el filtro Resultado y el resumen por resultado.
+
+Cómo probar:
+1) Abrir el programa e iniciar sesión.
+2) Ir a Datos > Auditoría por usuario / Auditoría.
+3) Hacer una acción operativa, por ejemplo:
+   - agregar o editar un cliente
+   - generar un PDF de recibo o resumen
+   - emitir una factura
+   - agregar o borrar un movimiento de caja
+4) Volver a Auditoría y confirmar que aparece un registro nuevo.
+5) Verificar que el registro muestre módulo, acción, resultado y detalle.
+6) Probar con un usuario sin permiso fino en una acción crítica:
+   debe bloquear la acción y además quedar un registro con resultado DENEGADO.
+7) Exportar la auditoría para verificar que el TXT/JSON/ZIP salgan bien.
+
+Observación:
+- Para no ensuciar la auditoría con intentos vacíos, algunas altas/bajas sólo se registran
+  si realmente se detecta cambio operativo visible.

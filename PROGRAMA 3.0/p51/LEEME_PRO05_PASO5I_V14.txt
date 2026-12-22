@@ -1,0 +1,28 @@
+PRO_05 Paso 5I - bloque inicial compras
+
+Base de trabajo:
+- PRO_05_PASO5H_fix_pago_proveedor_efectivo_caja_v13.zip
+
+Cambios aplicados:
+- Se movió a gv_core_services.py la lógica sensible de compras para:
+  - agregar compra
+  - eliminar compra
+  - marcar compra como COMPRADO
+  - generar pedido PDF
+- gv_core_operaciones.py quedó más fino en esos flujos:
+  - toma de selección/datos
+  - mensajes al usuario
+  - llamada a servicios internos
+- Se integró compras al refresco posterior de guardados agrupados en gv_data_backend.py
+  - _repo_save_many(...) ahora sincroniza COMPRAS.xlsx si la colección compras fue persistida
+- Se mantiene el comportamiento visible:
+  - mismo alta manual
+  - mismo borrado
+  - mismo cambio de estado
+  - mismo PDF de pedido
+
+Archivos tocados:
+- gv_core_services.py
+- gv_core_operaciones.py
+- gv_data_backend.py
+- LEEME_PRO05_PASO5I_V14.txt

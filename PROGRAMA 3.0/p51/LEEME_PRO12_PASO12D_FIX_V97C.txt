@@ -1,0 +1,22 @@
+PRO_12 Paso 12D FIX V97C
+
+Se corrigió el control de sesión exclusiva por usuario.
+
+Problema detectado:
+El control anterior validaba sesiones existentes, pero no tomaba una reserva exclusiva real del usuario al iniciar sesión. En ciertos casos todavía podía entrar una segunda instancia con el mismo usuario.
+
+Corrección aplicada:
+- sesión exclusiva real por usuario mediante archivo de claim exclusivo
+- refresh periódico del claim mientras la sesión siga abierta
+- liberación del claim al cerrar el programa
+- la instancia abierta sin login ya no reserva el usuario anterior guardado
+- el panel de concurrencia sigue funcionando, pero ahora el bloqueo del mismo usuario se hace de forma efectiva
+
+Prueba sugerida:
+1) Abrir una instancia e ingresar con un usuario.
+2) Abrir una segunda instancia.
+3) Intentar ingresar con el mismo usuario.
+4) Debe rechazar el ingreso.
+5) Cerrar la primera instancia.
+6) Esperar unos segundos y volver a intentar.
+7) Debe permitir el ingreso.

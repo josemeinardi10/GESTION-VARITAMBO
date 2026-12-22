@@ -1,0 +1,19 @@
+PASO 9 - REMITOS: ACTUALIZACIÓN PREVIA EN SEGUNDO PLANO Y STOCK AGRUPADO
+
+Base utilizada: APPGV_paso8_optimizacion_stock_recalculo_remitos.zip
+
+Cambios en gv_core_remitos.py:
+1. La recarga de remitos desde el repositorio/backend, que podía esperar por PostgreSQL o la red, ahora se ejecuta en un hilo de trabajo.
+2. La interfaz consulta el resultado mediante after/Queue y continúa la validación desde el hilo principal de Tkinter. El worker de recarga no actualiza widgets.
+3. La validación de bloqueo/versionado permite omitir una segunda recarga sincrónica cuando los datos ya se actualizaron en el paso de fondo.
+4. El cálculo de stock del remito usa el mapa calculado una sola vez y lo actualiza por cada movimiento agregado.
+5. El recálculo final de productos afectados se realiza agrupado en una pasada, en vez de filtrar todo el historial por separado para cada producto.
+
+Validaciones realizadas:
+- py_compile de gv_core_remitos.py y gv_core_services.py.
+- compileall del proyecto.
+- Verificación de integridad del ZIP.
+
+Importante:
+- No se probó contra la base PostgreSQL real ni con la instalación local del usuario; esta versión necesita validación en el entorno real.
+- La preparación comercial que queda en el hilo principal se redujo al eliminar la recarga de backend y los recorridos repetidos del historial, pero no se debe interpretar como una prueba de que todos los posibles bloqueos de todos los módulos (facturas, recibos y órdenes de servicio) estén corregidos. Este paso se limita al flujo de remitos.

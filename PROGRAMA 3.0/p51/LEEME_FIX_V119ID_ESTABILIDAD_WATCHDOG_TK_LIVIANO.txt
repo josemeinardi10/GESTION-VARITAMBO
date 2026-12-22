@@ -1,0 +1,23 @@
+PROGRAMA GESTION 4 - PRO_16_FIX_V119ID_ESTABILIDAD_WATCHDOG_TK_LIVIANO
+
+Base usada: PRO_16_FIX_V119IC_AUTO_SYNC_OFF_TEMPRANO.zip
+
+Cambio unico:
+- Reduce al minimo los monitores internos que consultaban Tk repetitivamente.
+- Mantiene el supervisor externo de sistema.py.
+- Mantiene sincronizacion manual multi-PC desde Sistema > Forzar sincronizacion ahora y boton Sincronizar ahora.
+- Deja desactivada la sincronizacion automatica de fondo por estabilidad.
+- Deja el monitor visual en modo estatico para no sumar callbacks repetitivos.
+
+Motivo:
+- Los logs de V119IC confirmaron que auto-sync estaba apagado, pero seguian apareciendo salidas fatales nativas returncode=3221225477.
+- Los ultimos estados estaban en heartbeat/after_tick, con sesion operativa y cierre_solicitado=False.
+- Se evita tocar state/winfo/geometry/notebook en bucles internos.
+
+No modifica:
+- datos, backend, PDFs, Remitos, Facturacion, Ordenes de servicio, stock, cuenta corriente, resumenes ni productos.
+
+Prueba recomendada:
+- Ejecutar desde sistema.py.
+- Dejar abierto 30-60 minutos sin usar Sincronizar ahora.
+- Luego probar una sincronizacion manual.

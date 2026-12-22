@@ -1,0 +1,39 @@
+PRO_16 FIX V118ZN - ÓRDENES DE SERVICIO: ESTADOS Y FILTROS
+
+Base de partida:
+- PRO_16_FIX_V118ZM_ORDENES_IMPACTO_RESUMEN.zip
+
+Cambio implementado:
+- Se agregó estado operativo a cada Orden de servicio.
+- Estados disponibles:
+  * Abierta
+  * En reparación
+  * Esperando repuesto
+  * Terminada
+  * Entregada
+  * Anulada
+
+Formulario:
+- Nueva orden inicia con estado Abierta.
+- En edición se muestra y permite modificar el estado desde el selector superior.
+- El indicador de modo edición muestra también el estado actual.
+
+Historial:
+- Se agregó columna Estado.
+- Se agregó filtro por Estado con opción Todos.
+- La búsqueda del historial también encuentra por estado.
+- El menú contextual del historial incorpora Cambiar estado.
+- Cambiar estado desde el menú contextual guarda el cambio sin tocar stock, PDF ni cuenta corriente.
+- Se registra historial interno de cambios de estado con fecha/hora, estado anterior y estado nuevo.
+
+PDF / Preview:
+- El PDF muestra el estado de la orden.
+- La vista previa del historial muestra estado actual y último cambio de estado.
+
+Compatibilidad:
+- Las órdenes anteriores sin estado se normalizan automáticamente como Abierta al cargarse.
+- Duplicar como nueva vuelve a estado Abierta y limpia historial de estados.
+- No modifica el comportamiento ya cerrado de stock, PDF compartido, edición, duplicado ni impacto en resumen de cuenta.
+
+Verificación:
+- py_compile de 48 archivos .py: sin errores.

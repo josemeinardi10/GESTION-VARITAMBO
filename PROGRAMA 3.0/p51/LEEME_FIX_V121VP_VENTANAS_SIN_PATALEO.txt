@@ -1,0 +1,27 @@
+PRO_20 - FIX V121VP - Ventanas internas sin "pataleo"
+
+Base usada:
+- PRO_20_OS_MEMORIA_MULTIPC_POSTGRES_CLIENTES_OS_DELETE_VER_ARS_LIVIANO_FIX.zip
+
+Problema reportado:
+- Algunas ventanas internas se movían/parpadeaban al abrirse, especialmente:
+  - Nuevo producto en Productos.
+  - Cedido a en Cheques.
+- Se sospechaba que el mismo comportamiento podía pasar en muchas ventanas Toplevel.
+
+Corrección aplicada:
+- Se agregó una capa central V121VP para apertura estable de ventanas Tkinter/Toplevel.
+- Las ventanas normales se crean ocultas, se arman completas y recién después se muestran.
+- Se reduce la normalización visible tardía de ventanas que podía provocar saltos.
+- Se respeta a las ventanas que ya se ocultaban a propósito para cargas pesadas.
+- Se mantiene la posibilidad de minimizar/maximizar/redimensionar en ventanas internas normales.
+
+Alcance:
+- Corrección global para ventanas Toplevel internas.
+- No se modificaron cálculos, PostgreSQL, facturación, recibos, remitos, órdenes, cheques, listas de precios ni datos guardados.
+
+Verificación técnica:
+- Compilación completa de archivos .py: OK.
+- Importación del archivo principal bajo entorno Tk/Xvfb: OK.
+- Prueba de Toplevel normal: nace oculta y se muestra estable.
+- Prueba de Toplevel ocultada explícitamente: permanece oculta hasta deiconify().

@@ -1,0 +1,11 @@
+PRO_13 Paso 13B V102
+Refresco automático controlado para backend PostgreSQL central.
+
+Incluye:
+- configuración persistente de refresco automático
+- ejecución solo cuando el backend activo es PostgreSQL
+- control por intervalo, reposo del usuario y enfriamiento tras guardado local
+- pausa / reanudación manual
+- estado operativo visible desde Backend de datos
+- menú Datos > Backend y pruebas > Refresco automático controlado…
+- corrección del punto de arranque para asegurar que PRO_13A y PRO_13B queden aplicados antes de abrir la app

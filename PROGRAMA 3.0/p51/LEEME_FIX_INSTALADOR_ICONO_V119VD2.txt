@@ -1,0 +1,17 @@
+PRO_16_FIX_V119VD2_INSTALADOR_ICONO_ACCESOS_FIX
+
+Base usada: PRO_16_FIX_V119VC2_INSTALADOR_VERSIONINFO_FIX.zip.
+
+Cambio unico:
+- Corrige el instalador profesional cuando el programa se instalaba correctamente pero los accesos directos quedaban sin icono/genericos.
+- El script Inno Setup ahora copia GestionVaritambo.ico dentro de la carpeta instalada {app}.
+- Los accesos directos del menu Inicio y Escritorio apuntan explicitamente a {app}\GestionVaritambo.ico con IconIndex 0.
+- El icono del desinstalador en Programas y caracteristicas tambien apunta al .ico instalado.
+
+Uso:
+1) Generar o conservar el EXE validado en dist\GestionVaritambo\GestionVaritambo.exe.
+2) Ejecutar 05_GENERAR_INSTALADOR_PROFESIONAL.bat.
+3) Desinstalar la version anterior instalada o instalar encima.
+4) Si Windows mantiene cache de iconos, borrar/recrear el acceso directo o reiniciar Explorador/PC.
+
+No se modifica el programa funcional: Facturacion, ARCA/CUIT, PDFs compartidos, PostgreSQL, sincronizacion, Remitos, Ordenes, Stock, Caja, Resumenes, Cheques ni datos.

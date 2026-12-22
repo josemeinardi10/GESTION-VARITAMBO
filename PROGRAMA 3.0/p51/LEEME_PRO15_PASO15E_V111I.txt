@@ -1,0 +1,47 @@
+PRO_15 PASO 15E V111I - OPTIMIZACION PROFUNDA DE DATOS, REPOSITORIOS Y LECTURAS
+
+QUE SE HIZO
+- cache seguro de lectura en repositorios JSON y PostgreSQL
+- invalidacion de cache al guardar y al pedir recarga fresca
+- batch load de colecciones en PostgreSQL para bajar ida y vuelta al backend
+- una sola lectura agrupada al recargar datos de la app desde backend
+- menos lecturas repetidas en validacion de integridad, comparacion legacy y backup de backend
+- ensure_storage de PostgreSQL ahora no repite DDL innecesario en cada acceso
+- guardado agrupado PostgreSQL ahora refresca cache de las colecciones afectadas
+- los snapshots de rollback local vuelven a tomar el estado persistido real, no el cache mutado
+
+ARCHIVOS TOCADOS
+- gv_data_repositories.py
+- gv_data_backend.py
+
+EFECTO ESPERADO
+- menos tiempo en lecturas repetidas de colecciones grandes
+- menos consultas separadas a PostgreSQL durante recargas y chequeos
+- refresco multi-PC mas liviano cuando baja datos completos
+- paneles tecnicos de backend mas rapidos
+- menos costo al generar backup tecnico y comparaciones de integridad
+
+COMO PROBAR
+1) abrir el programa normal y usarlo en modo PostgreSQL
+2) comparar contra la base anterior:
+   - recarga de datos desde backend
+   - apertura de panel backend/diagnosticos
+   - refresco multi-PC cuando entra cambio remoto
+   - backup backend
+3) entrar a Datos > Rendimiento y optimizacion > Diagnostico de rendimiento
+4) mirar especialmente:
+   - _data_backend_reload_app_data
+   - _repo_load_collection
+   - _pro13c_remote_detect_now
+   - operaciones de backend y repo
+5) verificar que siga funcionando el guardado normal en:
+   - clientes
+   - proveedores
+   - compras
+   - facturacion
+   - recibos
+   - stock
+
+NOTA
+- el cache se invalida en guardados y en refresh/reload
+- no se cambio la logica funcional de negocio

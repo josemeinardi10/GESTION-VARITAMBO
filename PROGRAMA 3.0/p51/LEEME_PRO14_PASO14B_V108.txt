@@ -1,0 +1,18 @@
+PRO_14 Paso 14B V108
+
+Se agregó guardado de PDFs y archivos en ubicación compartida central usando la configuración de PRO_14A.
+
+Incluye:
+- FACTURAS -> carpeta compartida central si está habilitada
+- RECIBOS -> carpeta compartida central si está habilitada
+- RESUMENES DE CUENTA -> carpeta compartida central si está habilitada
+- PRESUPUESTOS / FACTURA PROFORMA -> carpeta compartida central si está habilitada
+- BORRADORES de presupuestos -> carpeta compartida central (subcarpeta ARCHIVOS) si está habilitada
+- PEDIDOS DE COMPRA PDF -> carpeta compartida central si está habilitada
+- PDF de CAJA -> carpeta compartida central si está habilitada
+
+Estructura compartida:
+PDFS\TIPO\CLIENTE_O_PROVEEDOR\AÑO\MES-AÑO\archivo.pdf
+ARCHIVOS\PRESUPUESTOS\BORRADORES\archivo.json
+
+Si la carpeta compartida no está habilitada, el sistema sigue usando las rutas locales previas.

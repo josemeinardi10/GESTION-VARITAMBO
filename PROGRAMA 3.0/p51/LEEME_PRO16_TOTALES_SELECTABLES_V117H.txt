@@ -1,0 +1,10 @@
+PRO_16 V117H
+
+Ajustes realizados:
+- En Proveedores, el TOTAL ADEUDADO ahora se ve más grande y en negrita.
+- En Proveedores, el TOTAL ADEUDADO quedó en un campo de solo lectura seleccionable para poder copiarlo con el mouse.
+- En Resúmenes de cuenta, el TOTAL ahora se ve más grande y en negrita.
+- En Resúmenes de cuenta, el TOTAL quedó en un campo de solo lectura seleccionable para poder copiarlo con el mouse.
+
+Base tomada:
+- PRO_16_CLIENTES_OPTIMIZACION_MAXIMA_V117G.zip

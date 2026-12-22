@@ -1,0 +1,26 @@
+PRO_16 PASO 16A FIX V112C - RECIBOS CLIENTE CON CUIT VACIO
+
+Problema corregido:
+- En Recibos, cuando el cliente tenía CUIT vacío, al seleccionarlo el sistema podía interpretar que no había cliente seleccionado.
+
+Causa:
+- Recibos resolvía la selección de cliente de forma más débil que Resúmenes.
+- Si el combo/lista no devolvía un CUIT usable, podía quedar clave vacía aunque el cliente sí estuviera seleccionado.
+
+Ajuste realizado:
+- Se agregó resolución robusta de cliente en Recibos mediante clave interna/UID cuando el CUIT está vacío.
+- Se reforzó el combo filtrado de Recibos para conservar el mapa display -> clave interna.
+- Se ajustó también el historial de Recibos para usar la misma resolución robusta.
+
+Archivos tocados:
+- gv_core_ctacte.py
+- gestorfacturaa_pro03_paso3d.py
+
+Verificación:
+- py_compile OK sobre los archivos modificados.
+
+Prueba sugerida:
+1) Abrir Recibos.
+2) Buscar/seleccionar un cliente con CUIT vacío.
+3) Agregar pago o generar recibo.
+4) Confirmar que ya no muestre "Seleccioná un cliente" por ese caso.

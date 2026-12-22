@@ -1,0 +1,19 @@
+PASO 41 - UBICAR TECNICO DEBAJO DEL ESTADO EN PDF DE ORDEN DE SERVICIO
+
+Base: APPGV_paso40_tecnico_en_pdf_orden_valorizada.zip
+
+Cambio único:
+- En el PDF valorizado de la Orden de Servicio, el nombre del técnico ahora aparece
+  inmediatamente debajo de la línea Estado en el encabezado.
+- Se elimina la fila Técnico de la tabla Datos del cliente / tambo.
+- Se conserva la misma prioridad de lectura: mobile_tecnico, tecnico_nombre y
+  datos_tecnicos.tecnico_nombre.
+- Si no hay técnico registrado, no se agrega una línea vacía.
+
+No se modificaron la app móvil, API, sincronización, estados, importes, cálculos,
+guardado ni otras secciones del PDF.
+
+Verificación:
+- Compilación sintáctica de gv_core_ordenes_servicio.py: correcta.
+- Cambio limitado al armado del encabezado y eliminación de la fila anterior.
+- Pendiente: prueba funcional en Windows con una orden móvil real valorizada.

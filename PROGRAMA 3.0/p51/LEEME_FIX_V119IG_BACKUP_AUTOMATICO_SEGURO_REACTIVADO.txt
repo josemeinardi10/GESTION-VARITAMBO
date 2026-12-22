@@ -1,0 +1,26 @@
+PRO_16 FIX V119IG - BACKUP AUTOMATICO SEGURO REACTIVADO
+
+Base usada: PRO_16_FIX_V119IF_ESTABILIDAD_MODO_SEGURO_SIN_TAREAS_FONDO.zip
+
+Cambio unico:
+- Se reactiva solamente el backup automatico seguro.
+- El backup automatico corre diferido, en un hilo simple, una vez por dia, sin usar Tkinter, sin abrir ventanas y sin refrescar pantallas.
+- Sigue usando el mecanismo de backup V118ZZU y guarda en BACKUPS/SISTEMA.
+- Si ya existe backup automatico correcto del dia, no genera otro.
+- Tiene lock propio para evitar backups automaticos duplicados.
+- Registra en LOGS/CRASH/backup_auto_v119ig.txt y tambien en backup_auto_v118zzu.txt con prefijo V119IG.
+
+Se mantiene apagado por estabilidad:
+- sincronizacion automatica multi-PC;
+- auto-sync automatico de Remitos;
+- actualizacion automatica dolar BNA;
+- monitores/heartbeats repetitivos internos de Tk;
+- barra multi-PC automatica.
+
+Siguen disponibles manualmente:
+- Sistema > Crear backup seguro ahora...
+- Sistema > Forzar sincronizacion ahora...
+- boton Sincronizar ahora;
+- boton Actualizar ahora del dolar BNA.
+
+No modifica datos, PDFs, Remitos, Facturacion, Ordenes de servicio, stock, cuenta corriente, resumenes, productos ni backend. Solo lee el backend para crear el ZIP de backup.

@@ -1,0 +1,6 @@
+PRO_16 FIX V114Y
+- Se eliminó el forzado agresivo de maximización que chocaba con splash/login.
+- La ventana principal ahora intenta maximizarse de forma simple y estable.
+- El maximizado se aplica recién cuando la root ya está visible.
+- No usa pantalla completa real.
+- Mantiene barra de título y barra de tareas.

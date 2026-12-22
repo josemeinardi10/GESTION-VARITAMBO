@@ -1,0 +1,3 @@
+PRO_12 Paso 12D FIX V97F
+Ajuste real de sesión exclusiva por usuario sobre PostgreSQL.
+Cambio: el claim exclusivo en PostgreSQL ya no puede sobreescribir un usuario activo de otra instancia; si no puede reservarlo, deniega el ingreso.

@@ -1,0 +1,16 @@
+PRO_16_FIX_V119JA_RESUMENES_BLOQUEO_PERIODO_ESTRICTO
+
+Base usada:
+PRO_16_FIX_V119J_CIERRE_MENSUAL_BLOQUEO_PERIODO.zip
+
+Cambio único:
+- Resúmenes de cuenta: al modificar, agregar o eliminar un ítem cuya fecha pertenece a un período cerrado, ahora se bloquea antes de modificar el ítem en memoria/pantalla.
+- Si el usuario es Administrador, para guardar igual debe escribir exactamente MODIFICAR.
+- Si cancela o escribe otra cosa, no se modifica nada.
+- Usuarios no administradores quedan bloqueados.
+- Se mantiene el bloqueo general V119J para el resto de módulos.
+
+No modifica datos por sí solo.
+
+Siguiente paso recomendado:
+- Cerrar un mes de prueba, intentar cambiar IVA de un ítem de resumen de ese período y verificar que no cambie salvo autorización explícita.

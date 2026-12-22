@@ -1,0 +1,9 @@
+PRO_16 LISTAS - ajuste visual V117K
+
+Cambios realizados:
+- La barra de submenús de Listas de precios ahora usa botones más grandes, en línea con la barra de Clientes.
+- Se reemplazaron los menubutton chicos por ttk.Menubutton con padding y ancho mayor.
+- El botón "Mostrar todos" ya no se oculta y permanece al lado del buscador, como en la UI original.
+
+Verificación:
+- Compilación OK de gestorfacturaa_pro03_paso3d.py

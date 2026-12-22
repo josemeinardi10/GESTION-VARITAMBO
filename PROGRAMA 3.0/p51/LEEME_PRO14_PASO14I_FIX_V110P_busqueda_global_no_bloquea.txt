@@ -1,0 +1,17 @@
+PRO_14 PASO 14I FIX V110P
+
+AJUSTE REALIZADO
+- Corrección de rendimiento en la búsqueda global de Listas de precios.
+- Se reemplazó el filtrado inmediato por un filtrado programado con debounce.
+- El render de resultados globales ahora se hace por bloques para que la interfaz no se congele.
+- Se cancela el render global pendiente cuando cambia la búsqueda o cuando el usuario vuelve a una lista normal.
+
+OBJETIVO
+- Evitar que el programa deje de responder al buscar en la pestaña de búsqueda global con muchas listas o muchos productos.
+
+COMO PROBAR
+1) Abrir Listas de precios con varias listas cargadas.
+2) Escribir en el buscador global.
+3) Verificar que la interfaz siga respondiendo mientras aparecen los resultados.
+4) Probar búsquedas cortas y largas.
+5) Probar volver a una lista normal y luego regresar a la búsqueda.

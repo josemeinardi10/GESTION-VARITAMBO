@@ -1,0 +1,20 @@
+PRO_15 PASO 15G.1 FIX4 V111O
+
+AJUSTE:
+- corrección real en Resúmenes de cuenta para clientes con CUIT vacío al generar resumen / saldo pendiente.
+- se dejó de forzar solo_digitos(sel_norm) en servicios de resúmenes/recibos, porque eso vaciaba la clave cuando el cliente se identifica por UID_INTERNO.
+- ahora se conserva la clave estable completa del cliente (CUIT o UID_INTERNO) en:
+  - generación de resumen
+  - guardado de saldo pendiente
+  - eliminación / edición / guardado de recibos relacionados
+  - snapshots y persistencia parcial PostgreSQL para recibos/resúmenes
+  - refrescos de UI relacionados
+- también se reforzó la búsqueda de cliente desde servicios para que use la clave estable del cliente.
+
+OBJETIVO:
+- que un cliente sin CUIT pueda:
+  - agregar items al resumen
+  - generar resumen
+  - guardar saldo pendiente
+  - trabajar con recibos y reconstrucciones asociadas
+

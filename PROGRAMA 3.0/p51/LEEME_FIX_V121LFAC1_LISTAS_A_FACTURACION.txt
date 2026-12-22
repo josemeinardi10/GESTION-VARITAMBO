@@ -1,0 +1,15 @@
+PRO_20 FIX V121LFAC1 - LISTAS DE PRECIOS A FACTURACION
+
+Cambios:
+- En Listas de precios, el menu contextual de click secundario agrega la opcion: Enviar a facturación.
+- La opcion agrega el item a Facturación sin borrar los items ya cargados.
+- Envia codigo, descripcion, cantidad 1, unidad UNIDAD y precio unitario neto = PRECIO AL PUBLICO actual (base + margen).
+- Usa el IVA de Listas de precios como IVA del item.
+- Si la lista esta en U$D, convierte a AR$ con la cotizacion BNA venta cargada, para que Facturación trabaje en pesos.
+- No modifica datos guardados, listas, precios base ni calculos existentes.
+
+Verificaciones esperadas:
+- Click secundario sobre un item de lista normal o busqueda global.
+- Seleccionar Enviar a facturación.
+- El item aparece agregado en Facturación > Emisión.
+- Si habia otros items cargados, se conservan y el nuevo se agrega al final.

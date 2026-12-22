@@ -1,0 +1,18 @@
+PASO 12 - Optimización de respuesta durante la emisión de remitos
+
+Base: PASO 11.
+
+Cambios:
+- El worker de preparación ya no hace deepcopy indiscriminado de todas las listas y diccionarios de la aplicación (caja, cheques, facturas, auditoría y cachés incluidos). Solo aísla las colecciones comerciales que este flujo modifica: productos, movimientos de stock, resúmenes, remitos y clientes cuando corresponda.
+- Se elimina una segunda copia completa de productos, movimientos, resúmenes y remitos usada para rollback dentro del worker. El proxy ya está aislado; si falla, el resultado no se publica en la aplicación real.
+- Los errores de preparación en segundo plano se propagan al hilo coordinador en vez de intentar abrir una messagebox desde el worker.
+- El recálculo diferido de costos no intenta programar callbacks de Tk desde el proxy. La necesidad de refresco se devuelve al hilo principal y allí se agenda.
+
+Validación realizada:
+- py_compile del módulo modificado.
+- compileall del proyecto.
+- Verificación de integridad del ZIP.
+
+Límites:
+- No se probó contra la base PostgreSQL real del usuario ni con sus datos en ejecución.
+- Esta optimización reduce copias redundantes y trabajo innecesario, pero no garantiza por sí sola que todos los retardos desaparezcan. Si persiste lentitud, el siguiente paso debe medir por separado el tiempo de recarga del backend, preparación, guardado, PDF y refresco de la interfaz.

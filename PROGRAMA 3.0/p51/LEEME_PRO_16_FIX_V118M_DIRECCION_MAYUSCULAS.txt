@@ -1,0 +1,17 @@
+PRO_16_FIX_V118M_DIRECCION_MAYUSCULAS
+
+Base anterior:
+- PRO_16_FIX_V118L_PRESUPUESTOS_DATOS_EMPRESA.zip
+
+Cambio aplicado:
+- En encabezados PDF y datos de empresa, la direccion oficial queda:
+  Dirección: Mitre 143, Las Varillas; Córdoba
+- Se respeta Mitre 143 con mayuscula inicial y resto en minusculas.
+
+Archivos ajustados:
+- gestorfacturaa_pro03_paso3d.py
+- gv_core_config.py
+- gv_core_facturacion.py
+
+Nota para correccion manual:
+- Si se quiere cambiar a futuro, buscar el texto exacto "Dirección: Mitre 143, Las Varillas; Córdoba" en esos archivos y reemplazarlo por el nuevo texto deseado.

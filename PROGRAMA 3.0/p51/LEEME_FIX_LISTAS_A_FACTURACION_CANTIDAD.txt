@@ -1,0 +1,25 @@
+FIX LISTAS DE PRECIOS -> FACTURACIÓN CON CANTIDAD MODIFICABLE
+
+Base tomada:
+PRO_20_OS_MEMORIA_MULTIPC_POSTGRES_LISTAS_A_FACTURACION_FIX.zip
+
+Cambio implementado:
+- En Listas de precios, al usar click secundario sobre un item y elegir "Enviar a facturación...",
+  ahora se abre una ventana para ingresar la cantidad.
+- La cantidad aparece por defecto en 1.
+- La cantidad se puede modificar antes de agregar el item a Facturación.
+- Acepta cantidades con coma o punto decimal.
+- Si se cancela la ventana, no agrega nada a Facturación.
+- Si la cantidad es inválida o menor/igual a cero, avisa y vuelve a pedirla.
+
+Se mantiene sin cambios:
+- Código del item.
+- Descripción del item.
+- Precio público neto actual tomado desde Listas.
+- IVA tomado desde Listas.
+- Conversión U$D -> AR$ usando cotización BNA cuando corresponde.
+- No borra items ya cargados en Facturación.
+- No modifica datos guardados ni cálculos de listas.
+
+Verificación:
+- Compilación completa de archivos .py: OK.

@@ -1,0 +1,37 @@
+TERMINOS Y CONDICIONES DE USO
+GESTION VARITAMBO
+
+IMPORTANTE: este texto es una base operativa para el instalador. Puede ser revisado o adaptado por un profesional legal si se desea usar como contrato formal definitivo.
+
+1. ACEPTACION
+Al instalar o utilizar Gestion Varitambo, el usuario declara haber leido y aceptado estos terminos y condiciones de uso.
+
+2. OBJETO DEL SISTEMA
+Gestion Varitambo es una herramienta de gestion administrativa y comercial destinada a facilitar tareas como facturacion, remitos, recibos, ordenes de servicio, listas de precios, clientes, proveedores, stock, caja, cheques, reportes y documentacion relacionada.
+
+3. RESPONSABILIDAD DEL USUARIO
+El usuario es responsable de verificar la exactitud de los datos cargados, comprobantes emitidos, importes, condiciones fiscales, certificados digitales, configuraciones de AFIP/ARCA, puntos de venta, backups, conexion de red, usuarios, permisos y cualquier informacion generada por el sistema antes de utilizarla con fines fiscales, contables, comerciales o legales.
+
+4. SERVICIOS EXTERNOS
+El sistema puede interactuar con servicios externos, incluyendo AFIP/ARCA, PostgreSQL, carpetas compartidas de red y otros recursos configurados por el usuario. El correcto funcionamiento de esos servicios depende de terceros, de la conectividad, de permisos y de configuraciones externas. Gestion Varitambo no garantiza disponibilidad permanente de dichos servicios.
+
+5. DATOS, BACKUPS Y SEGURIDAD
+El usuario debe realizar y conservar backups periodicos de su informacion. La instalacion del programa no reemplaza una politica de respaldo. El instalador no incluye datos comerciales reales, certificados AFIP/ARCA, claves privadas, bases PostgreSQL, backups reales ni informacion sensible del usuario.
+
+6. CERTIFICADOS Y CLAVES AFIP/ARCA
+Los certificados digitales, claves privadas, CUIT, puntos de venta y configuraciones fiscales son responsabilidad exclusiva del usuario. Deben almacenarse y protegerse adecuadamente. No deben compartirse con terceros no autorizados.
+
+7. USO ADECUADO
+El usuario se compromete a utilizar el sistema de manera licita, respetando la normativa vigente y verificando que la configuracion fiscal, contable y operativa sea correcta para su actividad.
+
+8. LIMITACION DE RESPONSABILIDAD
+El sistema es una herramienta de apoyo. El usuario debe revisar la informacion antes de emitir comprobantes, tomar decisiones comerciales, presentar informacion fiscal o entregar documentacion a terceros. Ni el software ni su instalador sustituyen el asesoramiento de un contador, asesor fiscal, tecnico informatico o profesional legal.
+
+9. ACTUALIZACIONES
+Las actualizaciones pueden corregir errores, mejorar funciones o modificar comportamientos. Antes de actualizar, el usuario debe realizar backup de sus datos y verificar la compatibilidad de su entorno.
+
+10. INSTALACION Y DESINSTALACION
+El instalador copia los archivos del programa y puede crear accesos directos. La desinstalacion elimina los archivos instalados del programa, pero no debe eliminar automaticamente datos de trabajo, certificados, configuraciones, backups ni bases externas del usuario.
+
+11. ACEPTACION FINAL
+Si no acepta estos terminos, no instale ni utilice el programa. Si continua con la instalacion, se considera que acepta estas condiciones.

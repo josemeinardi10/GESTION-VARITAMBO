@@ -1,0 +1,26 @@
+PRO_16_FIX_V119UW2_CLIENTES_BOTON_ARCA_VISIBLE
+
+Base usada:
+PRO_16_FIX_V119UV2_ARRANQUE_POSTINIT_LIVIANO_SPLASH_78.zip
+
+Cambio unico:
+Corrige Clientes: la optimizacion de la pestaña estaba reconstruyendo la pantalla sin mostrar el boton visible de consulta ARCA/AFIP agregado en V119UR2. Ahora se vuelve a inyectar el boton "Consultar ARCA/AFIP", el menu "Fiscal ARCA" y el estado de consulta, y se vuelve a enganchar el autocompletar al salir del campo CUIT.
+
+No modifica:
+- Facturacion async
+- PDFs compartidos multi-PC
+- PostgreSQL tolerante
+- Sincronizacion liviana
+- Remitos
+- Ordenes
+- Stock
+- Caja
+- Resumenes
+- Cheques
+- Datos guardados
+
+Log nuevo:
+LOGS/CRASH/clientes_arca_boton_v119uw2.txt
+
+Siguiente paso recomendado:
+Probar Clientes: verificar que aparezca el boton "Consultar ARCA/AFIP", cargar un CUIT de 11 digitos, consultar y confirmar si completa los datos. Si queda OK, continuar con EXE con icono.

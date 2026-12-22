@@ -1,0 +1,36 @@
+VARITAMBO PC — PASO 13
+Optimización del recálculo de costos posterior a remitos
+
+Problema identificado en el código:
+El recálculo de costos recorría y ordenaba el historial de movimientos de stock
+una vez por cada producto al calcular el total inmovilizado, mediante llamadas
+repetidas a stock_get_actual(). Esto puede volver muy lento el programa al
+terminar de guardar un remito, especialmente cuando crecen los productos y los
+movimientos.
+
+Cambio realizado:
+- Se acumula el stock actual por producto dentro de la pasada del historial que
+  el recálculo ya necesita realizar.
+- La valorización final consulta ese mapa en memoria y ya no vuelve a ordenar y
+  recorrer el historial completo para cada producto.
+- Se conserva la semántica de stock_get_actual: suma la cantidad de todos los
+  movimientos, incluidos los ajustes.
+
+Validaciones locales:
+- Compilación de los módulos Python.
+- Prueba sintética comparando el stock acumulado con la lógica anterior de
+  stock_get_actual para distintos productos y movimientos.
+- Verificación de integridad del ZIP.
+
+Límite conocido:
+Esta modificación elimina un cuello de botella concreto en la actualización
+posterior, pero no demuestra por sí sola que toda la interfaz vaya a quedar
+fluida. No se ha probado contra la base PostgreSQL real del usuario.
+
+Optimización adicional del procesamiento:
+- En la preparación en segundo plano, el proxy ya parte de copias aisladas. Se
+  eliminó la segunda copia completa de productos, stock, resúmenes y remitos que
+  se usaba solo para rollback; ante un error se descarta el proxy sin publicar
+  cambios.
+- Los errores de esa preparación vuelven al orquestador para mostrarse desde el
+  hilo principal; el worker ya no intenta abrir un messagebox.

@@ -1,0 +1,50 @@
+PRO_14 PASO 14A V107
+
+Base utilizada:
+PRO_13_PASO13F_FIX_V106C_export_txt_no_cierra_app.zip
+
+Objetivo resuelto en este paso:
+- Base común de rutas para archivos compartidos en entorno multi-PC.
+- Configuración persistente de carpeta compartida central.
+- Detección de si la ruta configurada parece local o compartida de red.
+- Validación de lectura y escritura sobre la carpeta central.
+- Preparación de subcarpetas comunes para PDFs, archivos generales y metadatos.
+- Preparación de carpeta fallback local.
+
+Cambios principales:
+1) Nuevo módulo gv_core_shared_files.py
+   - guarda y carga la configuración de carpeta compartida
+   - clasifica la ruta configurada
+   - arma rutas efectivas comunes
+   - valida acceso de lectura/escritura
+   - genera diagnóstico legible
+
+2) En el programa principal se agregó:
+   - panel “Carpeta compartida de archivos…” en menú Datos
+   - opción “Diagnóstico carpeta compartida…”
+   - guardado y reutilización de la configuración
+   - actualización visual de build a PRO_14 Paso 14A V107 en Backend de datos
+
+Cómo probar:
+1. Abrir el programa.
+2. Ir a Datos -> Archivos compartidos -> Carpeta compartida de archivos…
+3. Cargar una ruta central.
+   - si es una carpeta de red UNC o unidad mapeada, mejor
+   - también se puede probar con una carpeta local para ver el diagnóstico
+4. Ajustar subcarpetas si hace falta.
+5. Guardar.
+6. Pulsar “Guardar y validar lectura/escritura”.
+7. Verificar:
+   - que muestre diagnóstico de tipo de ruta
+   - que informe lectura/escritura OK si la carpeta es accesible
+   - que recuerde la configuración al cerrar y volver a abrir
+8. Ir a Datos -> Archivos compartidos -> Diagnóstico carpeta compartida… para ver el reporte completo.
+
+Chequeos realizados en esta entrega:
+- compilación Python OK de todos los .py del paquete
+- prueba funcional del nuevo módulo de rutas compartidas OK
+- verificación textual de presencia de módulos clave en el archivo principal:
+  usuarios, productos, clientes, proveedores, facturación, compras, caja, auditoría, backend, seguridad
+
+Notas:
+- Este paso no mueve todavía la generación real de PDFs/archivos a la carpeta compartida. Eso queda preparado para PRO_14 Paso 14B y siguientes.

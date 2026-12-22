@@ -1,0 +1,12 @@
+PRO_16 FIX V118T - ARRANQUE LOGIN / CHEQUES
+
+Cambio aplicado:
+- Se corrige bloqueo de arranque antes del login observado luego de V118S.
+- La causa probable era carga/lectura de CHEQUES.xlsx y CHEQUES_PROPIOS.xlsx durante la construcción inicial de la pestaña Cheques, antes del login.
+- En Tkinter, los after() programados antes del login también pueden ejecutarse mientras wait_window(login) está activo; por eso también se bloqueó la autocarga inicial de Cheques hasta login OK.
+
+Resultado esperado:
+- El programa debe llegar al login sin cargar grillas de cheques.
+- Después del login correcto, Cheques se refresca automáticamente en diferido.
+- Se mantiene V118S: corrección de cheque_uid en cambios de estado.
+- Se mantiene V118R: corrección de rutas compartidas para operaciones de cheques.

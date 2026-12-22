@@ -1,0 +1,9 @@
+PRO_05 Paso 5H - Fix V12
+
+Cambio aplicado:
+- cuando un servicio interno persiste cambios en caja, la vista de Caja se refresca automaticamente
+- esto cubre movimientos de caja generados por recibos y otros flujos que pasan por gv_core_services.py
+- el refresco se agenda con after_idle(...) para no bloquear la UI
+
+Archivos tocados:
+- gv_core_services.py

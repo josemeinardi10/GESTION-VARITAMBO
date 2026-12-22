@@ -1,0 +1,20 @@
+PRO_08 - PASO 8B - v68
+
+Base usada:
+- PRO_08_PASO8A_impacto_opcional_v67.zip
+
+Cambios realizados:
+1) Compras con impacto total
+- Al marcar una compra como COMPRADO, sigue sumando stock.
+- Sigue recalculando costos.
+- Ahora además registra la deuda automáticamente en Proveedores.
+- El impacto al proveedor se guarda como comprobante automático dentro del proveedor.
+- Si la compra ya tenía impacto automático, no duplica el comprobante.
+- Si se elimina una compra impactada, también revierte el comprobante automático del proveedor.
+
+2) Ajuste visual en Facturación
+- Se reorganizó la barra de acciones en dos líneas para que el botón Emitir no quede cortado.
+
+Notas:
+- La deuda a proveedor se registra por ítem de compra marcado como COMPRADO.
+- El comprobante automático usa referencia interna COMPRA:<id>.

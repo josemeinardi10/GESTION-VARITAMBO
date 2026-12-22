@@ -1,0 +1,89 @@
+PRO_05 PASO 5C
+================
+
+Objetivo
+--------
+Seguir endureciendo la arquitectura profesional con foco en:
+- reglas de negocio más finas sobre los datos persistidos,
+- guardados sensibles realmente atómicos con save_many(...),
+- menos dependencia de guardados sueltos por colección.
+
+Qué quedó hecho
+---------------
+1. Validación de reglas de negocio en el backend
+   - Se agregó validate_business_rules(...) en gv_data_backend.py.
+   - Revisa, entre otras cosas:
+     * recibos con monto_total consistente con la suma de sus items,
+     * duplicados de números / IDs en colecciones sensibles,
+     * movimientos de caja inconsistentes,
+     * compras con cantidad inválida,
+     * facturas duplicadas,
+     * referencias cruzadas sospechosas entre recibos / resúmenes / caja.
+
+2. Nueva herramienta visual en la app
+   - Menú Datos > Validar reglas de negocio…
+   - Muestra errores y advertencias separados, igual que la validación estructural.
+
+3. Guardado atómico en operaciones sensibles de Recibos
+   - _rec_guardar_y_pdf(...)
+     ahora guarda de forma agrupada:
+       * recibos
+       * resúmenes
+       * caja
+   - Si algo falla al persistir, se revierte el estado en memoria y no queda medio guardado.
+
+4. Eliminación atómica de recibos
+   - _rec_eliminar_recibo(...)
+     ahora persiste en bloque:
+       * recibos
+       * resúmenes
+       * caja
+   - Se evita dejar una parte eliminada y otra no.
+
+5. Caja preparada para operaciones agrupadas
+   - _caja_add_mov(...) y _caja_remove_mov(...)
+     ahora aceptan persist=False / refresh=False
+     para permitir mutaciones en memoria antes del save_many(...).
+
+6. Pagos a proveedores endurecidos
+   - _prov_pago_agregar(...)
+   - _prov_pago_eliminar(...)
+   ahora guardan en bloque:
+       * proveedores
+       * caja
+   - También se restauran los datos en memoria si la persistencia falla.
+
+7. Guardado de proveedores alineado al backend
+   - _save_proveedores() ahora usa la capa de repositorios cuando está disponible,
+     en lugar de depender siempre del JSON directo.
+
+8. Eliminación de clientes endurecida
+   - _cli_eliminar(...)
+     ahora persiste en bloque:
+       * clientes
+       * resúmenes
+       * recibos
+   - Así se evita borrar una colección y dejar otra desfasada.
+
+Importante
+----------
+- Este paso no cambia la lógica funcional principal del negocio; la endurece.
+- Las validaciones nuevas no bloquean automáticamente todo: informan errores / advertencias
+  y ayudan a detectar inconsistencias más rápido.
+- Cheques sigue respetando su compatibilidad legacy donde corresponda.
+
+Prueba recomendada
+------------------
+1. Abrir el programa.
+2. Ir a Datos > Validar reglas de negocio…
+3. Crear un recibo con efectivo y verificar que persista correctamente.
+4. Eliminar ese recibo y comprobar que también se revierta caja.
+5. Registrar un pago a proveedor en efectivo y luego eliminarlo.
+6. Eliminar un cliente con recibos/resúmenes y verificar que no queden restos parciales.
+
+Archivos modificados
+--------------------
+- gestorfacturaa_pro03_paso3d.py
+- gv_data_backend.py
+- gv_core_ctacte.py
+- gv_core_operaciones.py

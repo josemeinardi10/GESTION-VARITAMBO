@@ -1,0 +1,5 @@
+pyinstaller
+psycopg[binary]
+reportlab
+openpyxl
+pillow

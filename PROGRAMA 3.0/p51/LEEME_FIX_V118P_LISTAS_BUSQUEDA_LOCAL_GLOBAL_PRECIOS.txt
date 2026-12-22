@@ -1,0 +1,16 @@
+PRO_16 FIX V118P - Listas de precios
+
+Base de entrada:
+PRO_16_FIX_V118O_LISTAS_BUSQUEDA_LOCAL_GLOBAL.zip
+
+Corrección aplicada:
+1) Al seleccionar una lista de precios concreta, la grilla muestra solamente los ítems de esa lista.
+2) El campo Buscar filtra solamente dentro de la lista seleccionada.
+3) La búsqueda global se ejecuta solamente cuando está seleccionada la pestaña "Búsqueda global".
+4) En la búsqueda global se conserva la columna "Lista" para saber de qué lista viene cada ítem.
+5) Se agregó resolución robusta de clave de precio para evitar que los precios queden en 0 cuando selected_key viene vacío, desactualizado o no coincide con la clave real importada.
+
+Notas técnicas:
+- La corrección se instala antes de _ejecutar_main_si_corresponde(), para que aplique cuando el programa se ejecuta como script.
+- Se evita el cambio automático de pestaña al escribir en Buscar.
+- La pestaña seleccionada define el alcance de búsqueda: lista concreta = local, Búsqueda global = todas las listas.

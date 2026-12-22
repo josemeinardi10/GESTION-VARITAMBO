@@ -1,0 +1,19 @@
+AJUSTE EXTRA SOBRE PRO_11 PASO 11D
+
+Base:
+PRO_11_PASO11D_concurrencia_bloqueos_v91.zip
+
+Ajuste aplicado:
+- fix aviso visual en Usuarios y Roles cuando la ventana ya está abierta en la misma instancia
+- ahora no intenta abrir otra ventana duplicada
+- lleva la ventana existente al frente
+- muestra aviso informativo al usuario
+
+Alcance:
+- Usuarios
+- Roles y permisos
+
+No cambia:
+- lógica de bloqueo entre instancias
+- sesiones activas
+- exportaciones de concurrencia

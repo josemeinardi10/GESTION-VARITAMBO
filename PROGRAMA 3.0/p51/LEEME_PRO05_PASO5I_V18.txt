@@ -1,0 +1,24 @@
+PRO_05 Paso 5I - Bloque cheques - v18
+
+Cambios realizados:
+- Se movió a gv_core_services.py la lógica sensible de cheques de terceros:
+  - aplicar estado
+  - modificar cheque
+  - borrar cheque con reversión de impactos
+- Se movió a gv_core_services.py la lógica sensible de cheques propios:
+  - agregar cheque propio
+  - aplicar estado
+  - modificar cheque propio
+  - borrar cheque propio con reversión de impactos
+- gv_core_operaciones.py dejó la UI fina en esos flujos:
+  - selección
+  - apertura de diálogo
+  - validaciones básicas de entrada
+  - confirmaciones y mensajes
+  - llamada a servicios internos
+- Se mantiene el mismo comportamiento visible para el usuario.
+
+Archivos tocados:
+- gv_core_services.py
+- gv_core_operaciones.py
+- LEEME_PRO05_PASO5I_V18.txt

@@ -1,0 +1,17 @@
+PRO_16_FIX_V119H_AUDITORIA_DETALLADA_REGISTRO
+
+Base usada: PRO_16_FIX_V119G_FORZAR_SYNC_MULTIPC.zip
+
+Cambio único:
+Agrega auditoría detallada por registro desde menú Sistema. Nuevas opciones: "Auditoría detallada por registro…" y "Abrir carpeta AUDITORIA_DETALLADA".
+
+La auditoría complementa V118ZZX: además de registrar que se guardó una colección, intenta detectar altas, modificaciones y bajas de registros dentro de las colecciones guardadas. Guarda fecha/hora, usuario del programa, usuario Windows, PC, backend, pestaña, colección, identificador del registro, etiqueta y campos principales modificados.
+
+Archivos generados:
+- BASE_DIR/LOGS/AUDITORIA_DETALLADA/auditoria_detallada_v119h.jsonl
+- BASE_DIR/LOGS/AUDITORIA_DETALLADA/auditoria_detallada_v119h.txt
+- BASE_DIR/LOGS/CRASH/auditoria_detallada_v119h.log
+
+El panel permite ver resumen, actualizar, actualizar línea base, guardar TXT y abrir carpeta. La auditoría es no bloqueante: si falla, no impide el guardado real del programa. Se ocultan valores sensibles habituales como claves, tokens, hashes, salts, keys y certificados.
+
+No modifica datos, PDFs, Remitos, Facturación, Órdenes de servicio, stock, cuenta corriente, resúmenes, productos ni backend; solo registra auditoría en archivos de log.

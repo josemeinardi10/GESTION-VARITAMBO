@@ -1,0 +1,48 @@
+PRO_16_FIX_V119K_REPORTE_GENERAL_GERENCIAL
+
+Base usada:
+PRO_16_FIX_V119JA_RESUMENES_BLOQUEO_PERIODO_ESTRICTO.zip
+
+Cambio único:
+Agrega desde menú Sistema el panel "Reporte general gerencial…" y "Abrir carpeta GERENCIAL".
+
+El reporte es solo lectura y consolida en un solo panel:
+- ventas facturadas del período;
+- IVA facturado;
+- cobranzas/recibos;
+- deuda estimada de clientes;
+- deuda estimada a proveedores;
+- caja: ingresos, egresos y neto;
+- remitos del período y remitos abiertos actuales;
+- órdenes de servicio del período y órdenes pendientes actuales;
+- stock crítico y stock negativo;
+- cheques de terceros pendientes;
+- cheques propios pendientes;
+- top de clientes deudores;
+- detalle resumido de órdenes pendientes, remitos abiertos y productos críticos.
+
+Opciones del panel:
+- filtro Desde/Hasta;
+- Actualizar;
+- Guardar TXT;
+- Generar PDF;
+- Abrir carpeta GERENCIAL;
+- Cerrar.
+
+Dónde guarda reportes:
+BASE_DIR/REPORTES/GERENCIAL
+
+Dónde registra log:
+BASE_DIR/LOGS/CRASH/reporte_gerencial_v119k.txt
+
+No modifica datos, backend, PDFs existentes, Remitos, Facturación, Órdenes de servicio, stock, cuenta corriente, resúmenes, productos ni caja.
+No agrega tareas automáticas de fondo.
+Mantiene V119JA, V119J, V119IN, V119IL, backup automático pre-arranque, tareas automáticas de fondo apagadas por estabilidad y sincronización manual disponible.
+
+Verificación:
+- py_compile de 48 archivos .py sin errores.
+- compile() de 48 archivos .py sin errores.
+- ZIP íntegro con testzip.
+- 48 archivos .py en raíz.
+- Sin carpeta work_* interna.
+- Sin __pycache__.

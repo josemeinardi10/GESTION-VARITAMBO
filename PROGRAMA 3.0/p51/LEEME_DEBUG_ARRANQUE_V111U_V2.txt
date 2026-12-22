@@ -1,0 +1,5 @@
+Ajuste V2 de instrumentación de arranque
+
+- Corrige arranque_debug_trace.txt vacío agregando fileno() al duplicador de stderr.
+- Vuelca al debug_arranque_log.txt los críticos y advertencias del chequeo de despliegue prelogin.
+- Sirve para identificar exactamente por qué aparece la ventana "Despliegue bloqueado".

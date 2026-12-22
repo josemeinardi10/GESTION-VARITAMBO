@@ -1,0 +1,12 @@
+PRO_14 PASO 14H FIX3 V110N
+
+Incluye:
+- corrección de refresco multi-PC de la lista principal de Proveedores
+- borrado robusto de proveedores
+- soporte completo de UID interno en CLIENTES.xlsx y PROVEEDORES.xlsx para registros sin CUIT
+- optimización segura de arranque difiriendo tareas visuales pesadas no críticas
+
+Archivos tocados:
+- gv_data_backend.py
+- gv_core_fiscal.py
+- gestorfacturaa_pro03_paso3d.py

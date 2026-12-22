@@ -1,0 +1,17 @@
+PRO_15 Paso 15J FIX V111W - BASE OFICIAL
+
+Esta base deja integrado en forma permanente el ajuste de arranque para que el chequeo previo de despliegue/backend no bloquee el ingreso al programa.
+
+Cambios activos:
+- prelogin blando: si el diagnóstico de despliegue detecta problemas, no detiene el login
+- generación de diagnóstico rápido en archivos TXT/JSON cuando hay observaciones
+- se conserva el acceso a la pantalla de Backend de datos para corregir configuración
+- se mantiene el comportamiento que permitió volver a entrar al sistema en la PC servidor
+
+Archivos de diagnóstico que pueden aparecer:
+- ULTIMO_DIAGNOSTICO_DESPLIEGUE_RAPIDO.txt
+- ULTIMO_DIAGNOSTICO_DESPLIEGUE_RAPIDO.json
+
+Estado:
+- base apta para seguir trabajando desde aquí
+- compilación del archivo principal verificada sin error de sintaxis

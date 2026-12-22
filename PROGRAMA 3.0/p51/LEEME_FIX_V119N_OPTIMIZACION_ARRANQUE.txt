@@ -1,0 +1,12 @@
+PRO_16_FIX_V119N_OPTIMIZACION_PROFUNDA_ARRANQUE
+
+Cambio único: optimización profunda de arranque sin reactivar tareas automáticas de fondo.
+
+- Filtra de la cola inicial tareas automáticas ya deshabilitadas por estabilidad: auto-refresh, detección remota y baseline remota.
+- Retrasa levemente la cola diferida para evitar ráfagas de callbacks al terminar de construir Tk/login.
+- Deduplica tareas repetidas de refresco inicial cuando aparecen en la cola.
+- Registra mediciones de arranque en LOGS/CRASH/arranque_v119n.txt.
+- Reduce el debug repetitivo de arranque: faulthandler queda activo, pero sin dumps repetitivos salvo PG4_DEBUG_ARRANQUE=1.
+
+No modifica datos, backend, PDFs, Remitos, Facturación, Órdenes de servicio, stock, cuenta corriente, resúmenes, productos ni caja.
+Mantiene V119M, V119L, V119K, V119JA, V119IN, V119IL, backup automático pre-arranque y sincronización manual disponible.

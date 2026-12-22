@@ -1,0 +1,12 @@
+PRO_16 FIX FACTURACION CLIENTE NO CF V116F
+
+Ajuste realizado:
+- se reforzó la resolución del cliente al emitir usando el valor visible del combo
+- si el combo muestra un cliente distinto de CONSUMIDOR FINAL, se fuerza nombre y CUIT desde esa selección
+- para facturas a cliente real, la emisión usa DocTipo 80 y DocNro desde el CUIT visible
+- se guarda snapshot del cliente emitido dentro de los datos de la factura
+- el PDF, la carpeta destino y el registro del archivo priorizan ese snapshot aunque algún paso interno intente caer en CF
+- también quedó corregido un error interno de la versión anterior en la variable sel_raw
+
+Chequeo hecho:
+- py_compile OK en gv_core_facturacion.py, gv_core_services.py y gestorfacturaa_pro03_paso3d.py

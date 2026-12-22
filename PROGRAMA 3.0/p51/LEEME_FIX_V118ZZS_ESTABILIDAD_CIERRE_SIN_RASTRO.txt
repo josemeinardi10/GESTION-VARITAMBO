@@ -1,0 +1,20 @@
+PRO_16 FIX V118ZZS - ESTABILIDAD CIERRE SIN RASTRO
+
+Base usada:
+PRO_16_FIX_V118ZZR_REMITOS_FACTURA_NO_BORRA_ORDENES.zip
+
+Cambio único:
+Refuerzo de estabilidad ante cierre/ocultamiento inesperado sin traceback claro.
+
+Agrega:
+- LOGS/CRASH/estabilidad_v118zzs.txt
+- LOGS/CRASH/salida_consola_v118zzs.log
+- LOGS/CRASH/errores_consola_v118zzs.log
+- Hook global de excepciones no capturadas.
+- Bloqueo de destroy() directo sobre ventana principal con sesión operativa.
+- Bloqueo de withdraw() directo que oculte ventana principal con sesión operativa.
+- Envoltorio seguro para callbacks after/after_idle.
+- Registro atexit reforzado.
+
+No modifica:
+Remitos, Facturación, Órdenes de servicio, stock, cuenta corriente, resúmenes, productos ni datos guardados.

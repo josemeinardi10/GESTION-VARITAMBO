@@ -1,0 +1,47 @@
+PRO_04 Paso 4C — Panel de backend dentro de la app
+
+Objetivo
+- Dejar la administración del backend desde la interfaz, sin depender de comandos manuales.
+
+Qué se agregó
+- Menú nuevo: Datos
+  - Backend de datos…
+  - Recargar datos desde backend activo
+- Panel visual de backend con:
+  - edición de mode / host / port / dbname / user / password / schema / sslmode
+  - botón Guardar configuración
+  - botón Probar conexión
+  - botón Guardar + probar
+  - botón Recargar backend y datos
+  - botón Migrar selección JSON -> PostgreSQL
+  - botón Copiar estado
+- Resumen de estado dentro de la ventana:
+  - modo configurado / modo activo
+  - archivo data_backend_config.json usado realmente
+  - driver PostgreSQL detectado
+  - runtime_error
+  - conteo por colección
+- Recarga de datos en memoria desde el backend activo para:
+  - listas
+  - clientes
+  - proveedores
+  - facturas
+  - recibos
+  - resumenes
+  - compras
+  - caja
+
+Notas
+- Cheques sigue en Excel, no se migra desde este panel.
+- Si se cambia a mode=postgres y la base está vacía, al recargar la app mostrará los datos vacíos hasta migrar.
+- La migración desde el panel usa la misma capa de backend ya implementada.
+
+Archivo principal tocado
+- gestorfacturaa_pro03_paso3d.py
+
+Estado esperado
+- Ya no hace falta usar comandos por consola para:
+  - guardar config
+  - probar conexión
+  - migrar colecciones
+  - ver estado del backend

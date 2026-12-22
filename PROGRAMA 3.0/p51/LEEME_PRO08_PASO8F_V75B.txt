@@ -1,0 +1,18 @@
+PRO_08 Paso 8F - ajuste de interfaz v75b
+
+Base usada:
+- PRO_08_PASO8F_cierre_circuito_comercial_v75.zip
+
+Ajustes realizados:
+- el historial de facturación se movió a una subpestaña propia dentro de Facturación
+- quedó la misma pestaña principal Facturación, con subpestañas:
+  - Emisión
+  - Historial
+  - Reportes
+- el bloque superior de Emisión se reordenó en dos filas para evitar cortes
+- los botones del historial se separaron en secciones para que no se pisen ni queden cortados
+- el filtro y selector de cliente del historial quedaron sincronizados con Emisión
+
+Objetivo:
+- mantener la lógica ya aprobada de PRO_08 Paso 8F
+- corregir solo presentación y orden de la interfaz

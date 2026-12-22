@@ -1,0 +1,3 @@
+PRO_06 Paso 6B V44
+- Corregido error TclError en ventana de movimientos de stock por uso inválido de pady en tk.Frame.
+- La ventana vuelve a abrir con los movimientos, y quedan accesibles los botones de editar y borrar y el doble clic.

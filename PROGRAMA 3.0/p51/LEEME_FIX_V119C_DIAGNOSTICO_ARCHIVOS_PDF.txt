@@ -1,0 +1,23 @@
+PRO_16_FIX_V119C_DIAGNOSTICO_ARCHIVOS_PDF
+
+Base usada:
+PRO_16_FIX_V119B_DIAGNOSTICO_INTEGRAL_DATOS.zip
+
+Cambio único:
+Agrega desde menú Sistema un diagnóstico solo lectura de PDFs y archivos generados.
+
+Nuevas opciones:
+- Sistema > Diagnóstico de PDFs y archivos…
+- Sistema > Abrir carpeta DIAGNOSTICO_ARCHIVOS
+
+Qué revisa:
+- Rutas de archivos/PDFs referenciadas en archivos_generados, facturas, remitos, órdenes de servicio, recibos, resúmenes, compras/pedidos y caja.
+- Existencia física de esas rutas.
+- Resumen de rutas OK, faltantes, avisos, PDFs referenciados y PDFs faltantes.
+- Detalle por área, referencia y campo de origen.
+
+Dónde guarda reportes:
+BASE_DIR/REPORTES/DIAGNOSTICO_ARCHIVOS
+
+Seguridad:
+Es solo lectura. No borra, mueve, regenera ni modifica archivos, datos, backend, PDFs, Remitos, Facturación, Órdenes de servicio, stock, cuenta corriente, resúmenes ni productos.

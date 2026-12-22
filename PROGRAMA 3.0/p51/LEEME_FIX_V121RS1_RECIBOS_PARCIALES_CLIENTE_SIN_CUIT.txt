@@ -1,0 +1,26 @@
+PRO_20 - FIX V121RS1
+
+Correcciones incluidas:
+
+1) Recibos parciales aplicados a comprobantes del Resumen de Cuenta
+- Si un comprobante pendiente es de $1.000.000 y se emite un recibo aplicado de $500.000, el comprobante NO se marca como totalmente pagado.
+- El saldo de cuenta corriente queda en $500.000.
+- El ítem queda como pago parcial y puede volver a seleccionarse para cobrar el saldo restante.
+- Si luego se cobra el saldo restante, recién ahí queda pagado.
+
+2) Clientes sin CUIT
+- Para clientes con CUIT vacío se usa la clave interna estable (_uid) para que Recibos y Resúmenes apunten al mismo cliente.
+- Si existía información vieja bajo una clave anterior, se migra en memoria al identificador correcto al guardar el recibo.
+- Esto evita que el recibo se registre pero no recalculen los saldos del Resumen de Cuenta.
+
+3) Reversión
+- Al eliminar un recibo aplicado parcialmente, se quita el pago parcial del ítem y el saldo vuelve al valor correcto.
+
+Verificación realizada:
+- Compilación de los archivos Python principales sin errores.
+- Pruebas internas sobre:
+  * comprobante abierto $1.000.000 + recibo aplicado $500.000 => saldo $500.000;
+  * segundo recibo $500.000 => saldo $0 y comprobante pagado;
+  * recibo parcial sobre resumen ya generado;
+  * eliminación de recibo parcial;
+  * cliente sin CUIT con migración a clave interna.

@@ -1,0 +1,18 @@
+PRO_16 FIX V118ZM - Órdenes de servicio: impacto automático en resumen de cuenta
+
+Base origen:
+PRO_16_FIX_V118ZL_ORDENES_STOCK_INSUFICIENTE.zip
+
+Cambio realizado:
+- Al guardar/generar una Orden de servicio, se crea o actualiza automáticamente un ítem pendiente en Resúmenes de cuenta del cliente.
+- El ítem se carga en la columna ORDEN/REMITO como "Orden de servicio OS-xxxxxx".
+- Usa el importe neto de la orden como monto base y el IVA de la orden como IVA del ítem, para que Resúmenes calcule el total igual que la orden.
+- Si la orden se edita, no duplica el cargo: actualiza el ítem automático vinculado por UID de la orden.
+- Si la orden cambia de cliente, elimina el cargo pendiente del cliente anterior cuando todavía no fue incluido en un resumen/pago y lo mueve al cliente nuevo.
+- Si la orden se elimina, también elimina el cargo pendiente del resumen, siempre que todavía no esté incluido en un resumen/pago.
+- Si el cargo ya está incluido en un resumen o pago, no se borra automáticamente y queda aviso para revisión manual, evitando romper resúmenes ya cerrados.
+- El historial/preview de Órdenes muestra el bloque CUENTA CORRIENTE / RESUMEN con estado del impacto.
+- Regenerar PDF actualiza también la referencia del PDF dentro del ítem automático de cuenta corriente.
+
+Verificación:
+- py_compile de gv_core_ordenes_servicio.py sin errores.

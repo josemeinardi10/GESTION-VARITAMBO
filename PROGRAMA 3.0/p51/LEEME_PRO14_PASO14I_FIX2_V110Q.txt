@@ -1,0 +1,10 @@
+PRO_14 PASO 14I FIX2 V110Q
+
+Incluye:
+- corrección del aislamiento de ítems desde Búsqueda global en Listas de precios
+- al aislar desde Búsqueda global ahora se abre la lista real de origen y se aísla ahí el producto
+- evita repintar toda la búsqueda global al hacer doble clic
+- habilita correctamente la opción "Ver en AR$" cuando el ítem aislado pertenece a una lista en U$D
+
+Archivo principal modificado:
+- gestorfacturaa_pro03_paso3d.py

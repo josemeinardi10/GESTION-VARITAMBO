@@ -1,0 +1,14 @@
+PRO_06 - Ajuste sobre base v55
+Versión: v56
+
+Cambio realizado:
+- En Productos se agregó la columna "Precio lista $".
+- Si el producto viene de una lista en dólares (U$D), ese precio ahora se muestra en pesos.
+- La conversión usa la cotización de dólar BNA venta que muestra el programa.
+- Cuando la cotización se actualiza, la grilla de Productos se refresca automáticamente.
+- También se muestra el precio lista en pesos dentro del editor de Producto.
+
+Detalle técnico:
+- La referencia de lista ahora calcula precio_pesos a partir de selected_key.
+- Si la lista está en AR$, usa el valor base directo.
+- Si la lista está en U$D, multiplica el precio base por la cotización BNA venta vigente.

@@ -1,0 +1,22 @@
+PRO_06 Paso 6A - base inicial de productos
+
+Se agrega la colección productos al backend activo y una pestaña Productos dentro de la app.
+
+Incluye:
+- modelo base de productos
+- código interno
+- rubro
+- unidad
+- activo/inactivo
+- alta, edición, eliminación y activación/inactivación
+- catálogos simples de rubros y unidades
+
+Colección:
+- productos
+  - _meta.next_id
+  - _meta.next_codigo
+  - items[]
+  - rubros[]
+  - unidades[]
+
+La implementación está pensada como base para PRO_06 Paso 6B y 6C, sin mezclar todavía stock automático ni costos.

@@ -1,0 +1,10 @@
+PRO_11 PASO 11A - FIX V88E
+
+Correcciones:
+- cambio de usuario: ya no falla si la ventana de Usuarios fue cerrada o si la grilla ya no existe
+- limpieza segura de referencias UI del panel de usuarios al cerrar la ventana
+- refresco defensivo de la grilla de usuarios
+- acceso directo adicional en Datos > Nuevo usuario…
+
+Base utilizada:
+- PRO_11_PASO11A_usuarios_v88d_fix_panel_visible.zip

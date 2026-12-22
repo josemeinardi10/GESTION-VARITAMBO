@@ -1,0 +1,15 @@
+V19 - App movil: buscador de clientes y datos tecnicos de orden de servicio
+
+Cambios app Android/tablet:
+- Nuevo buscador de clientes en Nueva orden/Nuevo remito.
+- Permite buscar por nombre, CUIT, localidad, domicilio, tambo, usina, tipo de bomba y tipo de pulsado.
+- En orden de servicio se muestran y editan datos tecnicos usados por el programa de PC:
+  domicilio, CP, localidad, telefono, provincia, ubicacion del tambo, usina remitente,
+  tambo N°, caracteristicas del equipo/marca, unidades de ordeño, tipo de bomba,
+  tipo de pulsado, caracteristicas de unidades y dia/hora.
+- Al seleccionar cliente, esos datos se autocompletan con lo existente en el sistema.
+- Al guardar una orden desde la app, esos datos quedan guardados localmente para la proxima orden.
+- Al sincronizar, la API guarda esos datos en la memoria de ordenes del cliente (_os_memoria), para que luego bajen a otros celulares/tablets y queden disponibles en el sistema.
+- En Ultimos documentos, tocar una orden/remito con PDF abre directamente el PDF local.
+
+No se cambió el comportamiento del programa de PC. Solo se ajusta la app y la API para transportar los datos tecnicos.

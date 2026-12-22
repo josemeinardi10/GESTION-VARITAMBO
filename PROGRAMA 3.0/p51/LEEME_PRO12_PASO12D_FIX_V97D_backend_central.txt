@@ -1,0 +1,19 @@
+PRO_12 Paso 12D FIX V97D
+
+Qué corrige:
+- La sesión exclusiva del mismo usuario deja de depender solo del estado local.
+- Si el backend activo está en PostgreSQL, la reserva de usuario se guarda y valida en la base central.
+- Esto bloquea el mismo usuario aunque abras desde distintos CMD, distintas carpetas o distintas PC, siempre que apunten al mismo PostgreSQL.
+
+Qué mantiene:
+- Si el backend no está en PostgreSQL, sigue funcionando el control local ya existente.
+- No cambia el flujo visible del login ni de cambiar usuario.
+
+Cómo probar:
+1) Verificá que el backend activo esté en PostgreSQL y que ambas instancias apunten a la misma base.
+2) Abrí una primera instancia e iniciá sesión con un usuario.
+3) Abrí otra instancia, incluso desde otro CMD o desde otra copia del programa.
+4) Intentá entrar con el mismo usuario.
+5) Ahora debe denegar el ingreso por sesión ya reservada/activa.
+6) Cerrá la primera instancia y volvé a intentar.
+7) Debe dejar entrar nuevamente.

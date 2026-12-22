@@ -1,0 +1,9 @@
+PRO_11 Paso 11C - auditoría por usuario
+
+Incluye:
+- colección auditoria_usuarios
+- ventana Datos > Auditoría por usuario…
+- exportación TXT / JSON / ZIP
+- registro automático de altas, ediciones, cambios de estado, reseteo de clave y eliminación de usuarios
+- registro automático de altas, ediciones, cambios de estado y eliminación de roles
+- registro de cambio de usuario e inicio de app

@@ -1,0 +1,12 @@
+PRO_16 REMITOS FIX BLOQUEO MULTI-PC V114O
+
+Ajuste realizado:
+- El bloqueo de edición de remitos abiertos dejó de depender solo de bloqueos locales por PC.
+- Ahora también se persiste un lock dentro del propio registro del remito para que todas las PCs vean que está en edición.
+- Si otra PC intenta abrir el mismo remito abierto, ahora avisa que está en edición y muestra usuario/equipo.
+- Al soltar el formulario o limpiar remitos, libera ese lock persistente.
+- Antes de guardar también valida que el remito siga bloqueado por esta misma instancia.
+
+Motivo:
+- El bloqueo anterior usaba archivos locales en BASE_DIR/CONCURRENCIA, que no se compartían entre PCs.
+- Por eso una PC no veía el bloqueo tomado por otra.

@@ -1,0 +1,16 @@
+PRO_05 PASO 5I - FIX V30
+
+Objetivo:
+- corregir arranque congelado / ventana en blanco / No responde
+
+Cambios aplicados:
+- se diferio el post_init de PRO_05F para que no cargue backend/listas antes de que arranque mainloop
+- la recarga de listas desde backend ahora corre en segundo plano y aplica en la UI con after(...)
+- se saco del arranque sincronico la aplicacion recursiva de estilos modernos
+- se difirio la instalacion de scrolls horizontales locales
+- se suspenden temporalmente eventos de la pestaña Listas mientras se reconstruyen sus tabs
+- al cambiar de pestaña ya no se reaplica estilo completo en forma sincronica
+- la reconstruccion/render de listas durante startup solo se habilita cuando la UI ya esta lista
+
+Archivo principal tocado:
+- gestorfacturaa_pro03_paso3d.py

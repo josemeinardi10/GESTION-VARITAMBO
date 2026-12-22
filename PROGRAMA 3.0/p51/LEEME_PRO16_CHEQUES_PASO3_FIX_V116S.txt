@@ -1,0 +1,12 @@
+PRO_16 CHEQUES PASO 3 FIX V116S
+
+Ajuste realizado:
+- Corrección de sincronización remota Cheques servidor -> cliente.
+- El monitor de cambios de Cheques ahora lee la colección sincronizacion_operativa con carga fresca (sin reutilizar caché persistente del repositorio PostgreSQL).
+- Esto evita que la PC cliente quede viendo una línea base vieja hasta que el usuario haga refresco manual.
+
+Resultado esperado:
+- Si se hace un cambio en la PC servidor, la PC cliente debe detectarlo sola en el siguiente ciclo del monitor y refrescar Cheques automáticamente.
+
+Archivos tocados:
+- gv_core_cheques_sync.py

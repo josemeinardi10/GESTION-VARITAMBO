@@ -1,0 +1,78 @@
+PRO_05 PASO 5A
+================
+
+Objetivo
+--------
+Endurecer la arquitectura de persistencia para trabajar con una base más profesional:
+- guardados agrupados con rollback en PostgreSQL
+- validación de integridad estructural
+- copias de seguridad del backend
+- utilidades de mantenimiento PostgreSQL
+- preparación para seguir separando UI, lógica y persistencia
+
+Estado logrado
+--------------
+1. Se reordenó y limpió la capa de repositorios:
+   - JsonRepository más robusto
+   - PostgresRepository con save/load/count/delete/descriptor
+   - sanitización automática de NaN / Infinity antes de grabar JSON / JSONB
+
+2. RepositoryRegistry ahora maneja mejor ambos modos:
+   - local_json
+   - postgres
+   y expone inventario consistente por colección.
+
+3. DataBackend ahora incorpora operaciones profesionales:
+   - save_many(payloads):
+     * en postgres guarda varias colecciones en una sola transacción
+     * si algo falla, hace rollback completo
+     * en local_json usa escritura agrupada por temporales y reemplazo seguro
+   - validate_integrity(...)
+   - create_backup_zip(...)
+   - run_postgres_maintenance()
+   - reload_app_data()
+
+4. Se agregaron bindings nuevos a la app:
+   - _repo_save_many(...)
+   - _data_backend_validate_integrity(...)
+   - _data_backend_create_backup(...)
+   - _data_backend_run_maintenance()
+   - _data_backend_reload_app_data()
+   - soporte repo para listas / cheques / cheques_propios
+
+5. El programa principal quedó preparado para usar estas herramientas desde interfaz:
+   Menú nuevo: Datos
+   - Estado del backend…
+   - Validar integridad…
+   - Crear copia de seguridad…
+   - Recargar datos desde backend activo
+   - Mantenimiento PostgreSQL…
+
+6. Se aplicó guardado agrupado transaccional en una operación sensible:
+   - reversión conjunta de recibos + resúmenes
+
+7. Listas ya cargan y guardan por repositorio:
+   - carga inicial: self._repo_load_listas()
+   - guardado: self._repo_save_listas(...)
+
+Importante
+----------
+- El backup nuevo genera un ZIP con snapshot del backend activo y metadatos de estado.
+- La validación actual es estructural; no reemplaza controles de negocio más finos.
+- VACUUM ANALYZE solo se ejecuta si el backend activo es PostgreSQL.
+- En local_json no hay transacción real de base de datos, pero sí escritura agrupada más segura.
+
+Prueba recomendada
+------------------
+1. Abrir el programa.
+2. Ir a Datos > Estado del backend… y verificar el modo activo.
+3. Ir a Datos > Validar integridad… y confirmar que no haya errores estructurales.
+4. Ir a Datos > Crear copia de seguridad… y generar un ZIP.
+5. Si el modo activo es postgres, ir a Datos > Mantenimiento PostgreSQL…
+6. Probar una operación sensible que afecte recibos/resúmenes y verificar que persista correctamente.
+
+Archivos modificados
+--------------------
+- gestorfacturaa_pro03_paso3d.py
+- gv_data_backend.py
+- gv_data_repositories.py

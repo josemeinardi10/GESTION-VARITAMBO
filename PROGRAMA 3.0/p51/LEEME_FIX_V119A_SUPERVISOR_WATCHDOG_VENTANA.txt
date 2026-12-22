@@ -1,0 +1,14 @@
+PRO_16_FIX_V119A_SUPERVISOR_WATCHDOG_VENTANA
+
+Cambio único:
+Refuerza el supervisor externo para detectar cuando el proceso hijo sigue vivo pero la ventana principal desaparece o queda sin ventanas visibles en Windows.
+
+Agrega:
+- LOGS/CRASH/supervisor_v119a.txt
+- LOGS/CRASH/estado_ventana_v119a.txt
+- LOGS/CRASH/proceso_hijo_v119a.txt
+- LOGS/CRASH/estabilidad_v119a.txt
+
+Si el programa se oculta/cierra sin cierre solicitado y el proceso queda vivo, sistema.py termina el hijo y lo reinicia hasta 3 veces.
+
+No modifica datos, PDFs, Remitos, Facturación, Órdenes de servicio, stock, cuenta corriente, resúmenes ni productos.

@@ -1,0 +1,15 @@
+V05 APP MOVIL PANEL - AUTOREFRESH REAL
+
+Cambio principal:
+- El panel "Móvil" del programa de PC ahora ejecuta automáticamente el mismo refresco que el botón "Refrescar ahora" cada pocos segundos.
+- Ya no depende exclusivamente de un marcador de PostgreSQL para decidir si refrescar.
+- Objetivo: cuando el celular/tablet sincroniza manualmente una orden o remito, el documento aparece solo en el programa de PC sin cerrar/abrir y sin presionar "Refrescar ahora".
+
+Prueba recomendada:
+1) Abrir API V05 en servidor.
+2) Abrir programa PC V05.
+3) Entrar a pestaña Móvil.
+4) Crear y sincronizar una orden/remito desde el celular.
+5) Esperar 3 a 6 segundos; debe aparecer solo.
+
+No requiere recompilar la app Android.

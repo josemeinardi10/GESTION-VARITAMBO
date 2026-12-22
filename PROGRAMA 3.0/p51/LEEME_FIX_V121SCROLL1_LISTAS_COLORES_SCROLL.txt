@@ -1,0 +1,21 @@
+PRO_20 FIX V121SCROLL1 — LISTAS DE PRECIOS / COLORES SIGUEN EL SCROLL
+
+Base:
+PRO_20_OS_MEMORIA_MULTIPC_POSTGRES_VENTANAS_SIN_PATALEO_FIX.zip
+
+Problema corregido:
+En Listas de precios, al hacer scroll vertical, las columnas pintadas de PRECIO AL PÚBLICO y c/IVA quedaban quietas mientras el Treeview se movía. Recién se acomodaban cuando se dejaba de scrollear.
+
+Causa:
+La optimización de navegación había dejado un debounce alto para no sobrecargar la interfaz. Eso alivianó el programa, pero era demasiado lento para eventos de scroll.
+
+Corrección:
+- El repintado amarillo/verde ahora se actualiza casi inmediato durante scroll vertical.
+- Para renders normales, cambios de pestaña y cargas, se conserva el debounce más liviano.
+- No se tocaron cálculos, importación, datos guardados, PostgreSQL, clientes, cheques, órdenes, remitos, recibos ni facturación.
+- Se mantiene Mostrar precio base desactivado por defecto.
+- Se mantiene el autoancho de columnas de precios.
+
+Verificación:
+- py_compile del archivo principal: OK.
+- compileall de todos los .py: OK.

@@ -1,0 +1,55 @@
+PRO_06 - PASOS 6D / 6E / 6F - V53
+
+Base usada:
+- PRO_06_PASO6C_base_usuario_stock_fact_emit_fix_v52.zip
+
+Cambios principales:
+1) Costos por producto
+- Se agregaron campos de costo en Productos:
+  - costo_compra
+  - costo_promedio
+  - costo_reposicion
+  - costo_manual
+  - usar_costo_manual
+- En el editor de producto ahora se puede cargar costo manual y activar/desactivar su uso.
+- Se muestran costos en la grilla de Productos.
+
+2) Compras con costo
+- En Compras manuales ahora se puede cargar costo unitario.
+- Se calcula y muestra costo total de la compra.
+- La grilla de Compras ahora muestra costo unitario y costo total.
+- La exportación Excel de compras también incluye esos dos campos.
+
+3) Recalculo de costos
+- Cuando una compra se marca como COMPRADO, el sistema recalcula:
+  - costo de compra
+  - costo promedio
+  - costo de reposición
+- Si se elimina una compra ya impactada, también se recalculan costos.
+- Los movimientos manuales de stock también fuerzan recálculo de costos para mantener consistencia.
+- La facturación también fuerza recálculo para dejar stock/costos consistentes.
+
+4) Valorización y márgenes estimados
+- En la pestaña Productos se agregó botón "Valorización…".
+- Muestra:
+  - stock actual
+  - costo unitario efectivo
+  - valor del stock
+  - precio estimado desde listas
+  - margen unitario estimado
+  - margen total estimado sobre stock
+- En la barra superior de Productos ahora se informa stock visible e inmovilizado visible.
+
+5) Margen estimado por operación
+- Al guardar una factura se calcula costo estimado y margen estimado por ítem y por comprobante.
+- Al terminar de emitir una factura se informa:
+  - costo estimado total
+  - margen estimado total
+  - porcentaje estimado
+  - avisos de stock si existieran
+
+Notas:
+- costo_promedio usa promedio móvil a partir de compras impactadas en stock.
+- costo_reposicion toma el último costo de compra válido.
+- costo_manual, si está activado, pasa a ser la referencia principal para valorización y márgenes.
+- El precio estimado se intenta buscar en las listas cargadas por coincidencia de código y, si no hay código, por descripción.

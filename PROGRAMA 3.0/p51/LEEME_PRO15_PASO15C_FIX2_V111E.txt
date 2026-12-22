@@ -1,0 +1,13 @@
+PRO_15 Paso 15C FIX2 V111E
+
+Incluye:
+- reconstrucción visual real de la pantalla de carga con fondo integrado
+- uso del logo oficial exacto sin deformación
+- barra de progreso dibujada sobre canvas
+- cierre temprano de la splash para no dejarla pegada arriba del sistema
+- eliminación del bloqueo de ventanas secundarias por topmost prolongado
+
+Archivos:
+- gestorfacturaa_pro03_paso3d.py
+- logo_varitambo_splash_exacto.png
+- pro15c_splash_bg_v111e.png

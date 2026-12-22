@@ -1,0 +1,22 @@
+PRO_16 CHEQUES PASO 1A - Blindaje de lectura segura
+
+Base: PRO_16_REMITOS_OPTIMIZACION_LIMITE_V115C.zip
+Salida: PRO_16_CHEQUES_PASO1A_BLINDAJE_LECTURA_V115D.zip
+
+Objetivo:
+- evitar que una falla momentánea al leer CHEQUES.xlsx o CHEQUES_PROPIOS.xlsx vacíe la grilla en una PC cliente
+- mantener la última lectura válida mientras la lectura nueva sea sospechosa o falle
+- dejar trazas técnicas de ruta, motivo y uso de snapshot
+
+Implementado:
+- nuevo módulo gv_core_cheques_blindaje.py
+- wrappers blindados para _load_cheques_rows y _load_cheques_propios_rows
+- reintentos cortos de lectura
+- cache en memoria de última lectura válida
+- confirmación doble antes de aceptar un vacío y limpiar la vista
+- diagnóstico técnico en BASE_DIR/DIAGNOSTICO_TECNICO/PRO16_CHEQUES_BLINDAJE_LECTURA.jsonl
+
+No cambia:
+- comportamiento visible funcional de Cheques
+- estados, pagos, lógica de proveedor, caja o cuenta corriente
+- este paso solo blinda la lectura y evita falsos vaciados visuales

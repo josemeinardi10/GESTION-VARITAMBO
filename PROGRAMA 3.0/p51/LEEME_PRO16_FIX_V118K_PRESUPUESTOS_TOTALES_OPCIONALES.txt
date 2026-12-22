@@ -1,0 +1,29 @@
+PRO_16 FIX V118K - Presupuestos: totales opcionales en tabla profesional
+
+Base tomada:
+- PRO_16_FIX_V118J_PRESUPUESTOS_TABLA_NO_PARTIR.zip
+
+Cambio realizado:
+- En Presupuestos > Tabla profesional, el bloque de resumen debajo de la tabla ya no es obligatorio.
+- Ahora cada tabla puede guardar si muestra u oculta la parte de:
+  - MONEDA
+  - SUBTOTAL
+  - DESCUENTO
+  - IVA
+  - TOTAL
+
+Uso:
+- Al insertar una tabla nueva, por defecto queda activado "Totales".
+- En el editor de tabla profesional se agregó la opción:
+  "Mostrar Subtotal / IVA / TOTAL".
+- Si se desmarca esa opción y se acepta, la tabla queda sin el resumen de totales, tanto en el editor como en el PDF.
+- Si se vuelve a editar la tabla y se marca nuevamente, los totales vuelven a aparecer.
+
+Detalles técnicos:
+- Se agregó el flag mostrar_totales en el DATA:JSON interno de cada tabla.
+- Las tablas viejas mantienen compatibilidad: si no tienen ese dato, muestran totales como antes.
+- El PDF respeta ese flag: si mostrar_totales=false, no dibuja la caja de Subtotal/IVA/TOTAL.
+- Se mantiene la corrección anterior: tablas múltiples, descripciones multi-renglón y tabla que no se parte si puede saltar completa a hoja siguiente.
+
+Verificación:
+- Compilación Python OK con py_compile.

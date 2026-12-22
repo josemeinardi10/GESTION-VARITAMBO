@@ -1,0 +1,28 @@
+PASO 40 - MOSTRAR TECNICO EN PDF DE ORDEN DE SERVICIO VALORIZADA
+
+Base de trabajo: APPGV_paso39_margen_foco_windows.zip
+
+Cambio único:
+- El PDF generado por el programa de PC para una Orden de Servicio valorizada
+  ahora muestra el nombre del técnico cuando el registro lo trae.
+- Se toma primero el campo mobile_tecnico, que el servidor asigna a la orden
+  móvil desde el técnico configurado para el dispositivo.
+- Se aceptan también los campos tecnico_nombre y datos_tecnicos.tecnico_nombre
+  como compatibilidad con registros que ya usen esos nombres.
+- El dato se muestra en la sección Datos del cliente / tambo, en una fila
+  independiente debajo de los datos habituales.
+- Si una orden no tiene técnico guardado, no se inventa ni se agrega una fila
+  vacía.
+
+No se modificaron la app móvil, la API, la sincronización, los importes,
+los cálculos, el guardado ni el PDF de constancia móvil sin precios.
+
+Validaciones realizadas:
+- Compilación sintáctica del módulo gv_core_ordenes_servicio.py.
+- Generación de un PDF de prueba con mobile_tecnico.
+- Extracción del texto del PDF de prueba y comprobación de que contiene
+  "Técnico de prueba".
+
+Pendiente:
+- Prueba funcional del usuario en Windows con una orden móvil real,
+  sincronizada y luego valorizada en la PC.

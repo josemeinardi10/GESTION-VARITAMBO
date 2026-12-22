@@ -1,0 +1,15 @@
+PRO_16 CLIENTES MENU CONTEXTUAL FIX V117D
+
+Base usada:
+- PRO_16_CLIENTES_OPTIMIZACION_MENU_CONTEXTUAL_V117C.zip
+
+Ajuste aplicado:
+- postproceso robusto sobre la UI real de Clientes
+- elimina botones visibles viejos si todavía aparecen
+- crea barra con submenús tipo Productos
+- agrega menú contextual real con click secundario sobre la grilla
+- agrega opción Modificar cliente... y Eliminar cliente
+- mantiene doble click para modificar
+
+Objetivo:
+- asegurar que el menú contextual y la barra se apliquen aunque la pestaña Clientes haya sido creada por una versión anterior del constructor

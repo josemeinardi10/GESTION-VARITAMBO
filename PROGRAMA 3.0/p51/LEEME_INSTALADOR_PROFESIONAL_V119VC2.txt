@@ -1,0 +1,47 @@
+LEEME - INSTALADOR PROFESIONAL GESTION VARITAMBO V119VC2
+
+Base usada:
+PRO_16_FIX_V119VB2_INSTALADOR_PROFESIONAL_TERMINOS.zip
+
+Objetivo:
+Agregar instalador profesional tipo "Siguiente, siguiente" con terminos y condiciones, icono, accesos directos y desinstalador.
+
+IMPORTANTE:
+El instalador NO incluye datos reales, certificados AFIP/ARCA, claves privadas, backups, bases PostgreSQL ni configuraciones sensibles del usuario. Eso debe seguir fuera del instalador, normalmente en AppData o en el servidor correspondiente.
+
+ORDEN DE USO:
+
+1) Si todavia no generaste el EXE, ejecutar:
+   02_GENERAR_EXE_CON_ICONO.bat
+
+2) Probar el EXE:
+   03_PROBAR_EXE_GENERADO.bat
+
+3) Instalar Inno Setup 6 en Windows si no esta instalado.
+
+4) Generar el instalador profesional:
+   05_GENERAR_INSTALADOR_PROFESIONAL.bat
+
+5) El instalador queda en:
+   INSTALADOR_GENERADO\Instalador_GestionVaritambo_V119VC2.exe
+
+6) Para abrir la carpeta del instalador:
+   06_ABRIR_CARPETA_INSTALADOR.bat
+
+ARCHIVOS NUEVOS:
+- GestionVaritambo_Instalador.iss
+- TERMINOS_Y_CONDICIONES_GESTION_VARITAMBO.txt
+- 05_GENERAR_INSTALADOR_PROFESIONAL.bat
+- 06_ABRIR_CARPETA_INSTALADOR.bat
+- LEEME_INSTALADOR_PROFESIONAL_V119VC2.txt
+
+NOTA SOBRE TERMINOS Y CONDICIONES:
+El archivo de terminos incluido es una base operativa editable. Si se quiere usar como contrato legal definitivo, conviene revisarlo con un profesional.
+
+CAMBIO TECNICO DEL PROGRAMA:
+Se corrigio el script de Inno Setup para usar VersionInfoProductVersion numerico y se actualizo el marcador interno de version en sistema.py a V119VC2 para trazabilidad. No se modifico Facturacion, ARCA/CUIT, PDFs compartidos, PostgreSQL, sincronizacion, Remitos, Ordenes, Stock, Caja, Resumenes, Cheques ni datos guardados.
+
+
+FIX V119VC2:
+Corrige el error de Inno Setup: Value of [Setup] section directive "VersionInfoProductVersion" is invalid.
+Ahora VersionInfoProductVersion usa 1.0.119.3, mientras el nombre visible del instalador sigue usando V119VC2.

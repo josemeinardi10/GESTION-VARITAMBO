@@ -1,0 +1,74 @@
+PRO_16 FIX V118Z - ÓRDENES DE SERVICIO
+
+Base usada:
+- PRO_16_FIX_V118Y_FACTURA_PDF_QR_IZQUIERDA_TOTALES_DERECHA.zip
+
+Cambio principal:
+- Se agregó una nueva sección del programa: "Órdenes de servicio".
+
+Contenido de la sección:
+- Subpestaña "Nueva orden" con formulario completo:
+  - Fecha
+  - Cliente
+  - Domicilio
+  - Código postal
+  - Localidad
+  - Teléfono
+  - Provincia
+  - Ubicación del tambo
+  - Usina remitente
+  - Tambo N°
+  - Características del equipo y marca
+  - Unidades de ordeño
+  - Tipo de bomba
+  - Tipo de pulsado
+  - Características de unidades de ordeño
+  - Día y hora
+
+- Detalle de repuestos:
+  - Código
+  - Descripción
+  - Cantidad
+  - Precio
+  - Total calculado
+
+- Detalle de mano de obra:
+  - Campo grande para redactar el trabajo realizado.
+  - Precio de mano de obra.
+
+- Observaciones:
+  - Campo grande separado para redactar observaciones.
+
+- Totales:
+  - Total repuestos
+  - Mano de obra
+  - Importe
+  - IVA seleccionable: 0%, 10.5%, 21%, 27% o editable
+  - IVA $
+  - Total
+
+- Guardado y PDF:
+  - Botón "Guardar y generar PDF".
+  - Botón "Guardar, generar y abrir PDF".
+  - PDF con datos de VARITAMBO, datos del cliente/tambo, características del equipo, repuestos, mano de obra, observaciones y totales.
+  - Archivos guardados en BASE_DIR/ORDENES DE SERVICIO/Cliente/Año/Mes.
+  - Registro en archivos_generados cuando el módulo compartido está disponible.
+
+- Subpestaña "Historial":
+  - Buscador por cliente, número, fecha, localidad, tambo o usina.
+  - Grilla con fecha, número, cliente, localidad, tambo, importe, IVA y total.
+  - Vista interna completa de la orden seleccionada sin tener que abrir el PDF.
+  - Acciones: Ver en formulario, Abrir PDF, Abrir carpeta, Regenerar PDF, Actualizar historial.
+
+Persistencia:
+- Se agregó colección ordenes_servicio en gv_data_backend/gv_data_repositories/gv_core_config.
+- Archivo local: ordenes_servicio.json.
+- Compatible con backend PostgreSQL al migrar/usar la colección.
+
+Compatibilidad de arranque:
+- Se mantiene gestorfacturaa_pro03_paso3d.py.
+- Se agregó sistema.py como lanzador simple para poder ejecutar: python sistema.py.
+
+Verificación:
+- Compilación sintáctica completa de todos los .py realizada sin errores.
+- Generación de PDF de prueba de Órdenes de servicio verificada.

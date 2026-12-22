@@ -1,0 +1,37 @@
+PRO_16_FIX_V119UN2_ORDENES_SIN_GARANTIA
+
+Base usada:
+PRO_16_FIX_V119UM2_ORDENES_HISTORIAL_BUILDER_REAL.zip
+
+Cambio único:
+Se retiró la funcionalidad visible de Garantía / reclamo de Órdenes de servicio.
+
+Detalle:
+- Se quitó la sección Garantía / reclamo del formulario Nueva orden.
+- Se quitó el filtro Garantía del historial de órdenes.
+- Se quitó la columna Garantía del historial.
+- Se quitó el menú contextual Cambiar garantía.
+- Se quitó Garantía de la vista previa de la orden.
+- Se quitó Garantía del encabezado y del bloque extra del PDF de la orden.
+- Se quitó Garantía de filtros, resumen y detalle de Reportes de órdenes.
+- Se dejó compatibilidad interna con campos viejos garantia_* para no romper órdenes ya guardadas, pero no se muestran ni se usan en la interfaz.
+
+No se modifica:
+- Sincronización automática V119UJ2.
+- PDFs compartidos multi-PC V119UI2.
+- PostgreSQL tolerante V119UH2.
+- Facturación.
+- Remitos.
+- Stock.
+- Caja.
+- Resúmenes.
+- Cheques.
+- Datos existentes.
+
+Verificación:
+- py_compile de 48 archivos .py: OK.
+- compile() de 48 archivos .py: OK.
+- ZIP íntegro: OK.
+- 48 .py en raíz.
+- Sin carpeta work_* interna.
+- Sin __pycache__.

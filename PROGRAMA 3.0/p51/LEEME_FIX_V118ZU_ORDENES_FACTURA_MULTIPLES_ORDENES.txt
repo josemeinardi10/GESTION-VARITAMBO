@@ -1,0 +1,21 @@
+PRO_16_FIX_V118ZU_ORDENES_FACTURA_MULTIPLES_ORDENES
+
+Base usada:
+- PRO_16_FIX_V118ZT_ORDENES_FACTURA_MANO_OBRA_SIMPLE.zip
+
+Cambio implementado:
+- En Órdenes de servicio > Historial > clic derecho > Generar / enviar desde orden, la opción de preparar factura ahora permite sumar varias órdenes de servicio del mismo cliente en una única factura.
+- Al preparar una segunda, tercera o más órdenes, los ítems existentes en Facturación no se reinician: se agregan al final.
+- Se evita duplicar una misma orden si ya estaba cargada en la factura en preparación.
+- Se valida que todas las órdenes vinculadas sean del mismo cliente.
+- El vínculo de Facturación ahora muestra la cantidad de órdenes activas y permite quitar el vínculo desde el botón existente.
+- La grilla del historial permite selección múltiple, y el clic derecho conserva la selección múltiple cuando se hace sobre una fila ya seleccionada.
+- Los ítems manuales agregados desde Facturación se conservan al sumar nuevas órdenes.
+- Los ítems originados en órdenes quedan marcados internamente para no volver a descontar stock.
+- Los ítems manuales agregados en Facturación no se marcan como originados en orden de servicio, por lo que pueden mantener el comportamiento normal de facturación/stock si corresponden a productos.
+- Se mantienen desactivados los impactos automáticos de cuenta corriente para no duplicar los cargos de órdenes, porque cada orden ya impacta automáticamente en Resumen de cuenta.
+
+Verificación técnica:
+- ast.parse y compile() correctos sobre gv_core_ordenes_servicio.py.
+- ast.parse y compile() correctos sobre gv_core_services.py.
+- Prueba lógica por lectura: primera orden reinicia/prepara factura; órdenes siguientes se suman; misma orden no duplica; clientes distintos se bloquean.

@@ -1,0 +1,8 @@
+PRO_14 PASO 14H FIX2 V110M
+
+Incluye:
+- ajuste más fuerte del refresco multi-PC de Proveedores: la lista ahora se reconstruye recargando la colección activa antes de repintar la grilla, y conserva la selección si corresponde
+- soporte para alta/edición/eliminación de Proveedores con CUIT vacío
+- soporte para alta/edición/eliminación de Clientes con CUIT vacío
+- para registros sin CUIT se usa una clave interna estable para que igual puedan seleccionarse, modificarse, eliminarse y mantener su detalle
+- se conserva la validación fiscal estricta para facturación; el cambio de CUIT vacío aplica al ABM de clientes/proveedores

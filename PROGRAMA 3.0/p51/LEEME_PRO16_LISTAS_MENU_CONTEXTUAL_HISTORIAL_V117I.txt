@@ -1,0 +1,40 @@
+PRO_16 LISTAS - menú contextual + barra con submenús + historial de productos
+
+Base tomada:
+- PRO_16_TOTALES_SELECTABLES_V117H.zip
+
+Qué se hizo:
+- Se ocultaron los botones visibles de Listas de precios para:
+  * Agregar Excel
+  * Agregar PDF
+  * Nueva lista
+  * Renombrar lista
+  * Eliminar lista
+  * Mostrar todos
+  * Limpiar
+  * Agregar producto
+  * Editar producto
+  * Eliminar producto
+  * Guardar cambios
+
+- Se agregó una barra superior con submenús:
+  * Lista
+  * Productos
+  * Importación
+  * Precios
+  * Vista
+
+- En el clic secundario sobre un item de lista ahora aparece menú contextual con:
+  * Editar producto
+  * Eliminar producto
+  * Historial del producto
+  * Enviar a compras
+
+- Se creó historial de productos de listas.
+  * Guarda eventos de alta, edición y eliminación.
+  * También registra importación, renombrado y eliminación de listas.
+  * El historial se persiste en la colección/lista técnica "listas_historial".
+
+Archivos tocados:
+- gestorfacturaa_pro03_paso3d.py
+- gv_core_services.py

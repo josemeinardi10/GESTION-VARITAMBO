@@ -1,0 +1,23 @@
+PRO_16 FIX V118L - PRESUPUESTOS DATOS EMPRESA PDF
+
+Base usada:
+- PRO_16_FIX_V118K_PRESUPUESTOS_TOTALES_OPCIONALES.zip
+
+Cambio realizado:
+- En los PDFs generados, los datos de la empresa ya no duplican el CUIT.
+- En Presupuestos, el encabezado toma las líneas de empresa normalizadas y evita agregar una segunda línea de CUIT cuando ya existe una línea CUIT en los datos base.
+- Se actualizó la dirección oficial de la empresa a:
+  Dirección: Mitre 143, Las Varillas; Córdoba
+
+Correcciones preventivas relacionadas:
+- Se aplicó normalización también en encabezados PDF comunes y facturación para evitar duplicación de CUIT si el dato viene desde EMPRESA_LINEAS o desde snapshot del emisor.
+- Si un snapshot viejo trae la dirección anterior, la generación del PDF fuerza la dirección oficial actualizada.
+
+Validación técnica:
+- Se verificó compilación completa de todos los archivos .py con py_compile.
+
+Prueba recomendada:
+1) Abrir Presupuestos.
+2) Generar un PDF.
+3) Verificar que en los datos de VARITAMBO el CUIT aparezca una sola vez.
+4) Verificar que la dirección figure como: MITRE 143, Las Varillas; Córdoba.

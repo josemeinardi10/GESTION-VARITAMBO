@@ -1,0 +1,9 @@
+PRO_16_FIX_V118ZZZ_SUPERVISOR_VENTANA_VIVA
+
+Cambio único de estabilidad:
+- sistema.py ahora funciona como supervisor externo del programa.
+- Si el proceso hijo se cae por cierre duro/salida anormal, registra en LOGS/CRASH/supervisor_v118zzz.txt y lo reinicia automáticamente hasta 3 veces.
+- Dentro del programa se agrega monitor de ventana viva para detectar/restaurar ventana principal en estado withdrawn y registrar estado en estado_ventana_v118zzz.txt.
+- Si la ventana raíz desaparece sin cierre solicitado y el programa fue abierto desde sistema.py, fuerza salida controlada del hijo para que el supervisor lo reinicie.
+
+No modifica datos, PDFs, Remitos, Facturación, Órdenes de servicio, stock, cuenta corriente, resúmenes ni productos.

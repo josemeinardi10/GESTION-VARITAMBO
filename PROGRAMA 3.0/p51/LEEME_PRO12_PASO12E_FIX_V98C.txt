@@ -1,0 +1,15 @@
+PRO_12 Paso 12E FIX V98C
+
+Ajuste realizado:
+- Corrección del bloqueo/aparente congelamiento al abrir "Backend de datos" desde la ventana de "Despliegue bloqueado".
+- La ventana de despliegue ya no retiene el grab mientras se abre un diálogo hijo.
+- "Backend de datos" y "Diagnóstico de despliegue" ahora se abren como diálogos hijos utilizables y al cerrarlos se restaura el control al bloqueo de despliegue.
+- El panel de backend devuelve su ventana para poder manejarlo correctamente desde el prelogin.
+
+Cómo probar:
+1. Apagar PostgreSQL.
+2. Abrir el programa.
+3. En "Despliegue bloqueado", abrir "Backend de datos...".
+4. Verificar que ya no se congele la interfaz y que la ventana se pueda usar normalmente.
+5. Cerrar "Backend de datos..." y confirmar que vuelve al bloqueo de despliegue.
+6. Corregir conexión / reintentar.

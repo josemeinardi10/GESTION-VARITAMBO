@@ -1,0 +1,12 @@
+AJUSTE EXTRA SOBRE BASE PRO_10_PASO10D_recuperacion_backup_rollback_v85.zip
+
+Cambio aplicado:
+- Orden de cheques del ultimo ingresado al primero.
+
+Detalle:
+- Cheques de terceros: la grilla ahora muestra primero el ultimo cheque cargado en CHEQUES.xlsx.
+- Cheques propios: la grilla ahora muestra primero el ultimo cheque propio cargado en CHEQUES_PROPIOS.xlsx.
+
+Criterio:
+- Se usa el orden real de ingreso en la planilla (fila mas nueva primero).
+- No se modifica la logica de estados, impactos ni eliminaciones.

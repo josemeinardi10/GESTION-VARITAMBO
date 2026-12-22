@@ -1,0 +1,49 @@
+PRO_15 Paso 15A V111A - Instrumentación y diagnóstico profundo de rendimiento
+
+QUE SE HIZO
+- Se agregó una capa de medición de rendimiento segura y sin cambiar la lógica del sistema.
+- Se creó gv_core_perf.py para acumular métricas de tiempos, eventos lentos y picos máximos.
+- Se agregó un nuevo grupo en menú Datos > Rendimiento y optimización con:
+  - Diagnóstico de rendimiento…
+  - Exportar diagnóstico de rendimiento…
+  - Reiniciar métricas de rendimiento
+
+QUE MIDE
+- Arranque general de la app
+- Primer idle (momento en que la ventana ya queda lista para usarse)
+- Inicialización de Excel / datos base
+- Creación de pestañas principales
+- Render inicial de listas y refrescos importantes
+- Cargas y guardados del repositorio
+- Refresco multi-PC
+- Búsqueda global / render global de listas de precios
+- Apertura de paneles técnicos y administrativos pesados
+
+COMO PROBARLO
+1) Abrir el programa normalmente.
+2) Usar varios módulos como siempre.
+3) Ir a:
+   Datos > Rendimiento y optimización > Diagnóstico de rendimiento…
+4) Revisar:
+   - TOP por tiempo acumulado
+   - TOP por pico máximo
+   - Eventos lentos / errores recientes
+5) Si querés guardar el resultado:
+   Datos > Rendimiento y optimización > Exportar diagnóstico de rendimiento…
+
+PARA QUE SIRVE ESTE PASO
+- Este paso NO reescribe módulos todavía.
+- Este paso deja una base real y medible para optimizar después:
+  - arranque
+  - UI / repintado
+  - backend / repo
+  - sincronización multi-PC
+  - listas de precios
+  - módulos pesados
+
+ARCHIVOS TOCADOS
+- gestorfacturaa_pro03_paso3d.py
+- gv_core_perf.py
+
+VALIDACION
+- Compilación de sintaxis verificada con py_compile.

@@ -1,0 +1,35 @@
+PRO_07 - PASO 7E - SINCRONIZACION Y CONTINGENCIA - V64
+
+Cambios principales:
+- se agrega modo contingencia manual en Facturacion
+- al activar modo contingencia, el boton principal guarda el comprobante en cola sin pedir CAE
+- se agrega cola de pendientes AFIP en facturas._meta.afip_pendientes
+- si falla la emision online, el sistema ofrece guardar el comprobante en la cola de pendientes
+- se agregan botones en historial:
+  - Ver pendientes
+  - Reintentar selec.
+  - Reintentar cola
+  - Reconciliar AFIP
+- se guardan metadatos de sincronizacion por comprobante:
+  - sync_mode
+  - afip_sync_pending
+  - afip_sync_estado
+  - afip_sync_error
+  - afip_sync_intentos
+  - afip_sync_ultimo_intento
+  - afip_sync_historial
+  - afip_reconciliacion_estado
+  - afip_reconciliacion_detalle
+  - afip_reconciliacion_fecha
+- al reintentar un pendiente y obtener CAE, el comprobante se actualiza y el PDF se regenera
+- se agrega reconciliacion AFIP por comprobante desde historial
+- afip_config.template.json suma:
+  - modo_contingencia
+  - cola_pendientes_activa
+  - reintentos_afip
+
+Pruebas sugeridas:
+1) activar modo contingencia y guardar una factura -> debe quedar en historial como CONTINGENCIA / pendiente
+2) emitir online con AFIP caido -> aceptar guardar en cola -> debe quedar PENDIENTE_AFIP
+3) usar Reintentar selec. o Reintentar cola -> si AFIP responde, debe pasar a AUTORIZADO y completar CAE
+4) usar Reconciliar AFIP sobre un comprobante autorizado o pendiente

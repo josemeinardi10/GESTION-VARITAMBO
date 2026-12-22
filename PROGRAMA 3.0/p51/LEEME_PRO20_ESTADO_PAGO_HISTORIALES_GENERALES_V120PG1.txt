@@ -1,0 +1,35 @@
+PRO_20 - Estado de pago en historiales generales V120PG1
+
+Base tomada:
+PRO_20_OS_MEMORIA_MULTIPC_POSTGRES_CONFLICTOS_FANTASMA_REMITOS_OS_FIX.zip
+
+Cambio aplicado:
+- En Historial general de Remitos se agrega columna Pago.
+- En Historial general de Órdenes de servicio se agrega columna Pago.
+- En Historial de Facturación se agrega columna Pago.
+
+Estados visibles:
+- PAGADO / PAGADA
+- PARCIAL
+- PENDIENTE DE PAGO
+- FACTURADO / PENDIENTE DE PAGO
+- ABIERTO
+- ANULADO
+- SIN IMPACTO
+
+Regla importante:
+No se modifica el dato original del comprobante. El estado se calcula al mostrar el historial usando:
+- Resúmenes de cuenta
+- ítems pagados por recibos/resúmenes
+- facturas vinculadas a remitos
+- facturas vinculadas a órdenes de servicio
+- impacto a caja / contado en facturación
+
+Prueba recomendada:
+1. Abrir desde 01_PROBAR_DESDE_CODIGO.bat.
+2. Ir a Remitos > Historial por clientes.
+3. Verificar columna Pago.
+4. Ir a Órdenes de servicio > Historial.
+5. Verificar columna Pago.
+6. Ir a Facturación > Historial.
+7. Verificar columna Pago.

@@ -1,0 +1,14 @@
+PRO_16 FIX V118U
+
+Cambio:
+- Presupuestos > tabla profesional > PDF.
+- Cuando un monto grande no entraba en la celda, el número podía salirse del recuadro.
+
+Corrección aplicada:
+- Las celdas numéricas ahora ajustan el tamaño de fuente automáticamente para intentar que el monto entre en una sola línea.
+- Si aun así no entra, el contenido hace wrap dentro de la misma celda.
+- La altura de la fila ahora se calcula teniendo en cuenta todas las columnas, no solo la descripción.
+- También se ajustaron los valores del cuadro de Subtotal / IVA / TOTAL para que no se salgan de la caja cuando el monto es grande.
+
+Base usada:
+- PRO_16_FIX_V118T_ARRANQUE_LOGIN_CHEQUES.zip

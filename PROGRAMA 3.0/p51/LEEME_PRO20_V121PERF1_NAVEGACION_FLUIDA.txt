@@ -1,0 +1,22 @@
+PRO_20 - V121PERF1 - NAVEGACION FLUIDA
+
+Base:
+PRO_20_OS_MEMORIA_MULTIPC_POSTGRES_LISTAS_BASE_OCULTO_AUTOANCHO_FIX.zip
+
+Correccion aplicada:
+- Se aliviano el repintado visual del modulo Listas de precios.
+- Los colores amarillo/verde se mantienen, pero ahora solo se repinta la lista activa.
+- Al salir de Listas de precios, se cancelan los repintados pendientes de esas grillas.
+- Se elimino la cadena de varios after() por cada render de listas.
+- El ajuste automatico de columnas ya no se recalcula en cada scroll.
+- La pestaña activa no recalcula estilo completo si se navega repetidamente muy rapido.
+
+Se mantiene:
+- Mostrar precio base desactivado por defecto.
+- Mostrar/ocultar Base solo visual, sin tocar datos.
+- Autoancho de columnas de precios cuando se muestra Base.
+- Precio al publico amarillo.
+- c/IVA verde.
+
+Verificacion:
+- Compilacion completa de archivos .py: OK.

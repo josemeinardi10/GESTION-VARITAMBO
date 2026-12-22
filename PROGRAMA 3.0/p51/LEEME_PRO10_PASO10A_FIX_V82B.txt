@@ -1,0 +1,18 @@
+PROGRAMA GESTION 4
+Ajuste puntual sobre base PRO_10_PASO10A_pruebas_automaticas_backend_v82.zip
+
+Corrección aplicada:
+- PDF de resumen de cuenta: cuando un ítem proviene de una factura que impactó automáticamente en cuenta corriente,
+  el número de factura ya no se sale de la celda ni se pisa con otras columnas.
+
+Criterio técnico:
+- la columna FACTURA ahora renderiza con Paragraph y ajuste de línea
+- se mejoró el estilo de celdas para permitir salto de línea dentro de la tabla
+- se redistribuyó levemente el ancho de columnas sin cambiar la lógica del resumen
+
+Archivo tocado:
+- gestorfacturaa_pro03_paso3d.py
+
+Control realizado:
+- compilación Python OK
+- prueba técnica simple de generación PDF OK

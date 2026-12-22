@@ -1,0 +1,74 @@
+PRO_05 PASO 5F - Reportes técnicos, diagnóstico y depuración
+
+Base tomada:
+- PRO_05 Paso 5E
+
+Qué se agregó en esta etapa:
+1) gv_data_repositories.py
+- RepositoryRegistry consistente con selector real por modo:
+  - local_json
+  - postgres
+- PostgresRepository real sobre tabla app_collections JSONB
+- sanitización automática de NaN/Infinity para payload JSON/JSONB
+- inventory() con modo, path lógico y count por colección
+
+2) gv_data_backend.py
+- fallback automático a local_json si PostgreSQL falla al iniciar
+- status() ampliado:
+  - configured_mode
+  - mode activo
+  - runtime_error
+  - collections
+- save_many(...) con guardado agrupado y rollback de respaldo
+- validate_integrity(...)
+- diagnose_backend()
+- export_diagnostic_json(...)
+- export_technical_report(...)
+- create_backup_zip(...)
+- run_postgres_maintenance()
+- reload_app_data(app)
+- helpers bind_data_backend_methods(...) ampliados
+- listas incorporadas a la capa repo con _repo_load_listas / _repo_save_listas
+
+3) gv_core_logs.py
+- log_event(..., level=...)
+- list_recent_logs(...)
+- read_log_tail(...)
+- recent_logs_snapshot(...)
+
+4) gestorfacturaa_pro03_paso3d.py
+- _save_listas ahora usa repositorio/backend
+- menú nuevo Datos agregado al iniciar la app:
+  - Backend de datos…
+  - Estado del backend…
+  - Validar integridad…
+  - Diagnóstico backend…
+  - Exportar diagnóstico…
+  - Reporte técnico…
+  - Logs recientes…
+  - Crear copia de seguridad…
+  - Recargar datos desde backend activo
+  - Mantenimiento PostgreSQL…
+- panel Backend de datos con:
+  - guardar config
+  - guardar y probar
+  - migrar JSON a PostgreSQL
+  - recargar datos
+
+Pruebas hechas acá:
+- compilación Python OK
+- create_data_backend() OK
+- validate_integrity() OK
+- diagnose_backend() OK
+
+Prueba recomendada en tu máquina:
+1. abrir la app
+2. revisar Datos > Estado del backend…
+3. revisar Datos > Diagnóstico backend…
+4. exportar Datos > Reporte técnico…
+5. exportar Datos > Exportar diagnóstico…
+6. probar Datos > Logs recientes…
+7. si usás postgres, correr Datos > Mantenimiento PostgreSQL…
+
+Observación:
+- esta etapa deja una base mejor para soporte, diagnóstico y auditoría técnica.

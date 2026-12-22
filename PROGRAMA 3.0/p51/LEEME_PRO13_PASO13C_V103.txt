@@ -1,0 +1,17 @@
+PRO_13 Paso 13C V103 - detección de cambios remotos
+
+Incluye:
+- lectura de marcadores updated_at por colección desde PostgreSQL
+- detección de cambios remotos reales sin recargar toda la app en cada ciclo
+- sincronización de línea base tras guardados locales y recargas exitosas
+- ventana dedicada: Datos > Backend y pruebas > Detección de cambios remotos…
+- integración con refresco automático controlado para refrescar solo cuando hay cambios remotos detectados y es seguro hacerlo
+
+Cómo probar:
+1) usar PostgreSQL central en dos PCs
+2) abrir la misma base en ambas
+3) en la PC A entrar a Datos > Backend y pruebas > Detección de cambios remotos…
+4) dejar habilitada la detección remota
+5) en la PC B guardar un cliente/producto o cambiar algún dato
+6) en la PC A esperar el intervalo de chequeo o usar “Detectar ahora”
+7) verificar que la ventana informe las colecciones cambiadas y, si la app está en reposo, refresque automáticamente sin recarga completa permanente

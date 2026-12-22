@@ -1,0 +1,27 @@
+PROGRAMA GESTION 4 - APP MOVIL / TABLET V12
+Base: V11_STOCK_CC_AUTOREFRESH_FIX
+
+Cambios de V12:
+- Panel Móvil agrega flujo de documento definitivo.
+- Botón "Convertir definitivo": asigna número real del sistema:
+  * Órdenes: OS-000001, OS-000002, etc. usando next_num de ordenes_servicio.
+  * Remitos: R-00000001, R-00000002, etc. usando next_num de remitos.
+  Conserva el número móvil/provisorio en mobile_numero_original.
+- Regenera el PDF de constancia sin precios con el número definitivo.
+- Panel Móvil agrega columnas "Definitivo" y "Facturación".
+- Botón "Enviar a Facturación": carga el documento móvil valorizado en la pestaña Facturación sin borrar ítems existentes.
+- Si stock/CC ya se aplicó desde Panel Móvil, la factura queda protegida para no duplicar stock ni cuenta corriente.
+- Valorización ahora guarda aliases de precio (precio/precio_unit/precio_unitario) para compatibilidad con Facturación.
+
+Notas:
+- No hace falta recompilar la app Android para esta versión.
+- Mantener la API levantada en la PC servidor con el .env que ya funcionaba.
+- Probar primero con documentos de prueba antes de usarlo en trabajos reales.
+
+Prueba recomendada:
+1) Sincronizar una orden/remito de prueba desde la app.
+2) En PC > Móvil: Valorizar.
+3) Aplicar stock/CC.
+4) Convertir definitivo.
+5) Enviar a Facturación.
+6) Revisar que en Facturación se agreguen los ítems sin borrar lo que ya estaba cargado.

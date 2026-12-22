@@ -1,0 +1,66 @@
+PROGRAMA GESTION 4
+PRO_09 Paso 9C - caja y bancos más completos
+Versión: V78
+
+Base usada:
+- PRO_09_PASO9B_compras_proveedor_periodo_rubro_v77.zip
+
+Qué incluye este paso:
+- Mejora de la pestaña Caja sin romper la lógica existente.
+- Reordenamiento de botones en Caja para evitar cortes o superposiciones.
+- Botón nuevo: "Reportes caja/bancos...".
+- Botón visible de "Imprimir" dentro de Caja.
+- Ventana nueva de reportes con 4 vistas:
+  1) Resumen caja
+  2) Caja por período
+  3) Bancos movimientos
+  4) Bancos por contraparte
+
+Criterio aplicado:
+- Caja resumen:
+  - saldo inicial
+  - ingresos
+  - egresos
+  - saldo final
+  - saldo actual
+  - desglose por categoría
+- Caja por período:
+  - mensual / semestral / anual
+  - movimientos
+  - ingresos
+  - egresos
+  - neto
+  - saldo de cierre
+- Bancos movimientos:
+  - toma cobros no efectivos desde Recibos
+  - toma pagos no efectivos desde Proveedores
+  - permite filtrar por fechas, sentido, forma y texto
+- Bancos por contraparte:
+  - agrupa por cliente / proveedor
+  - muestra formas usadas, ingresos, egresos, neto y última fecha
+
+Exportación:
+- Exportar Excel desde la ventana nueva
+- carpeta destino: REPORTES/CAJA_BANCOS
+
+Ajustes técnicos:
+- servicios nuevos internos para reportes de caja y bancos
+- import calendar agregado en gv_core_operaciones.py para evitar fallo en filtros por mes/año de Caja
+
+Chequeo realizado:
+- compilación Python OK
+- import de módulos OK
+- prueba técnica básica de servicios de caja y bancos OK
+
+Cómo probar:
+1. Abrir Caja.
+2. Verificar que los botones no queden cortados.
+3. Probar Agregar / Eliminar / Refrescar / Imprimir.
+4. Abrir "Reportes caja/bancos...".
+5. Probar:
+   - Resumen caja
+   - Caja por período
+   - Bancos movimientos
+   - Bancos por contraparte
+6. Probar filtros por fecha, sentido, forma y búsqueda.
+7. Probar Exportar Excel.

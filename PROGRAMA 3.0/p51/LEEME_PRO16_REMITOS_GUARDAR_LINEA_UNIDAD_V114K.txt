@@ -1,0 +1,12 @@
+PRO_16 REMITOS V114K
+
+Cambios:
+- Se agregó botón independiente "Guardar cambios línea" en Remitos.
+- "Modificar línea" ahora solo carga la línea seleccionada para edición.
+- Se agregó unidad de medida por ítem en Remitos.
+- La unidad se autocompleta desde Productos cuando existe.
+- La unidad se muestra en la grilla y en el PDF del remito.
+
+Notas:
+- En líneas ya guardadas se puede editar descripción, unidad, precio e IVA.
+- En líneas ya guardadas no se cambia cantidad desde esta edición para no descalzar stock.

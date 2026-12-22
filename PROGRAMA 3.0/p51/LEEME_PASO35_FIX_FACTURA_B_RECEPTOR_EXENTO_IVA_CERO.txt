@@ -1,0 +1,10 @@
+PASO 35 - FIX FACTURA B A RECEPTOR EXENTO CON ALICUOTA 0%
+
+Se corrige la construcción del XML WSFEv1 de AFIP/ARCA.
+Cuando ImpNeto es mayor que cero y la alícuota seleccionada es 0%, ahora se incluye el bloque <Iva> con AlicIva Id=3, BaseImp e Importe=0.00. Antes se omitía ese bloque cuando el IVA calculado era cero, provocando el rechazo 10070: "Si ImpNeto es mayor a 0 el objeto IVA es obligatorio".
+
+También se incluye el detalle <Iva> cuando hay alícuotas en iva_detalle, aunque el importe de IVA sea cero.
+
+No se modifica la condición fiscal del receptor, los importes calculados, la numeración ni el flujo de emisión. La condición "Exento" del cliente y la alícuota de la operación son datos distintos.
+
+IMPORTANTE: este ajuste corresponde a operaciones cargadas con IVA 0% (alícuota WSFE Id=3). Si la operación comercial es legalmente exenta de IVA, el tratamiento fiscal es distinto y debe registrarse como importe exento (ImpOpEx), no como neto gravado con alícuota 0%. Confirmar con el contador el encuadre tributario de la operación.

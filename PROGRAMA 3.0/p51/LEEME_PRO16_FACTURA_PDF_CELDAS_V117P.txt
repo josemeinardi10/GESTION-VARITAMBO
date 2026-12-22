@@ -1,0 +1,20 @@
+PRO_16 AJUSTE FACTURA PDF CELDAS V117P
+
+Se corrigió la tabla de ítems del PDF de Factura para evitar que un código largo o un precio largo se salga de su celda y pise columnas vecinas.
+
+Ajustes realizados:
+- el código ahora se renderiza como Paragraph con corte de palabra largo
+- precio unitario, IVA y total ahora se renderizan como Paragraph alineados a la derecha
+- se ampliaron las columnas de Código, Precio Unitario y Total
+- se redujo levemente la columna de Descripción para equilibrar el ancho total
+- se ajustaron paddings y tamaño visual de cabecera de tabla
+
+Archivos tocados:
+- gv_core_facturacion.py
+
+Verificación:
+- compilación OK de gv_core_facturacion.py
+- compilación OK de gestorfacturaa_pro03_paso3d.py
+- compilación OK de gv_core_services.py
+- compilación OK de gv_core_operaciones.py
+- compilación OK de gv_core_ctacte.py

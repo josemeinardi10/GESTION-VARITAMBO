@@ -1,0 +1,49 @@
+PRO_16 CHEQUES PASO 4 - IDs estables y salida progresiva de _ROW
+
+Base de trabajo:
+- PRO_16_SCROLL_COMBOS_FIX_V116T.zip
+
+Objetivo de este paso:
+- agregar identidad persistente a cheques de terceros y propios
+- usar ese ID en UI y operaciones críticas
+- mantener _ROW solo como soporte temporal/fallback
+
+Qué quedó hecho:
+1) Nuevo campo persistente CHEQUE_UID en:
+   - CHEQUES.xlsx
+   - CHEQUES_PROPIOS.xlsx
+
+2) Migración automática:
+   - si un cheque viejo no tiene CHEQUE_UID, se genera automáticamente al leer la planilla
+   - terceros usan prefijo CHT-
+   - propios usan prefijo CHP-
+
+3) UI de Cheques:
+   - la grilla de terceros usa CHEQUE_UID como iid principal
+   - la grilla de propios usa CHEQUE_UID como iid principal
+   - si por algún motivo faltara el UID, sigue existiendo fallback a _ROW
+
+4) Operaciones adaptadas a ID estable:
+   - aplicar estado cheque tercero
+   - modificar cheque tercero
+   - borrar cheque tercero
+   - usar cheque pendiente con proveedor
+   - aplicar estado cheque propio
+   - modificar cheque propio
+   - borrar cheque propio
+   - usar cheque propio como pago a proveedor
+
+5) Proveedores / reversas:
+   - el pago generado desde cheque de terceros ahora guarda cheque_uid además de rownum
+   - al revertir pagos, si existe cheque_uid se intenta ubicar primero por ID estable
+
+6) Blindaje de lectura:
+   - la lectura segura de Cheques también incorpora CHEQUE_UID en runtime
+   - conserva compatibilidad con la capa de snapshot del Paso 1A
+
+Resultado esperado:
+- si cambian filas, orden o inserciones en Excel, el programa sigue apuntando al cheque correcto en muchos más casos
+- no rompe lo ya cerrado porque _ROW sigue existiendo como soporte temporal
+
+Nota:
+- este paso no elimina del todo _ROW todavía; lo deja como respaldo mientras se completa la transición en pasos siguientes.

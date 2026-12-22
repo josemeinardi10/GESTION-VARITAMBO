@@ -1,0 +1,17 @@
+PASO 22 - Auditoría de remitos en segundo plano
+
+Motivo:
+El diagnóstico del remito R-00000019 mostró que REGISTRAR_AUDITORIA_REMITO tardó 0,330 s y el callback Tk correspondiente 0,341 s. Esa operación podía pausar la interfaz durante la emisión.
+
+Cambio:
+- La persistencia de cada evento de auditoría generado durante el guardado del remito se ejecuta en un worker.
+- El hilo Tk consulta el resultado periódicamente y publica la colección de auditoría cuando el worker termina.
+- Se evita consultar o refrescar widgets desde el worker mediante un proxy sin ventana de auditoría.
+- Se agregaron métricas REGISTRAR_AUDITORIA_REMITO_WORKER y ERROR_AUDITORIA_REMITO_WORKER.
+
+Validaciones realizadas:
+- Compilación de todos los archivos Python: correcta.
+- Integridad del ZIP: comprobada.
+
+Importante:
+Este paso aún requiere prueba funcional en la PC del usuario con su configuración real de PostgreSQL. El log también registra un intervalo BLOQUEO_BUCLE_TK de 1,589 s; esta modificación elimina una causa medida de bloqueo, pero no demuestra por sí sola que se hayan eliminado todas las pausas. Si persiste, revisar el nuevo diagnóstico.

@@ -1,0 +1,16 @@
+PRO_16 FIX V118ZH
+
+Cambio:
+- Órdenes de servicio.
+- Se agregó campo editable "N° orden" en el formulario.
+- Sirve para cargar órdenes de servicio ya hechas en papel y hacer coincidir el número del papel con el sistema.
+
+Comportamiento:
+- Si el campo N° orden queda vacío en una orden nueva, el sistema genera el número automático como antes.
+- Si se escribe un número manual, se guarda ese número y sale en historial/PDF/carpeta compartida.
+- En modo edición también se puede modificar el número.
+- Se valida que no haya dos órdenes con el mismo número.
+- Si se carga un número manual alto, se actualiza el próximo número automático para evitar volver atrás.
+
+Base usada:
+- PRO_16_FIX_V118ZG_ORDENES_SERVICIO_MODO_EDICION.zip

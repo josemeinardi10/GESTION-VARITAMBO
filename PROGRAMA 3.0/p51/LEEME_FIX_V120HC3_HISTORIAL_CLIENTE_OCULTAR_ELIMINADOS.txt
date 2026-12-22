@@ -1,0 +1,16 @@
+PRO_20 FIX V120HC3 - HISTORIAL CLIENTE OCULTA COMPROBANTES ELIMINADOS
+
+Base: PRO_20_OS_MEMORIA_MULTIPC_POSTGRES_HISTORIAL_CLIENTE_APERTURA_SUAVE_FIX.zip
+
+Corrección:
+- La ventana "Historial completo del cliente" ya no muestra remitos, órdenes, facturas, recibos o resúmenes eliminados si quedó metadata vieja en archivos_generados.
+- Los registros eliminados del pasado quedan ocultos automáticamente al abrir/actualizar el historial.
+- Los registros que se eliminen en el futuro tampoco deberían reaparecer por el respaldo de PDFs.
+- Se conserva la visualización de comprobantes activos y de presupuestos registrados solo como PDF.
+- No se ocultan documentos anulados: ANULADO sigue siendo un estado válido visible.
+
+Causa corregida:
+La ventana CRM usaba archivos_generados como respaldo de PDFs. Si un comprobante se eliminaba del registro operativo, podía quedar la metadata/PDF en archivos_generados y se mostraba como pendiente de pago en rojo. Ahora se cruza la metadata contra la colección operativa activa; si no existe comprobante activo coincidente, no se muestra.
+
+Verificación:
+- Compilación completa de 48 archivos .py OK.

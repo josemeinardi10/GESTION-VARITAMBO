@@ -1,0 +1,22 @@
+PRO_16_FIX_V118ZZJ_REMITOS_FACTURA_ACUMULABLE
+
+Base usada:
+PRO_16_FIX_V118ZZI_LISTAS_BUSCADOR_CURSOR.zip
+
+Cambio:
+- Remitos > Historial > clic derecho > Traer a Facturación ahora permite sumar remitos a una factura ya en preparación.
+- No reinicia la factura ni borra ítems existentes.
+- Permite convivir con ítems manuales, otros remitos y órdenes de servicio ya cargadas.
+- Los ítems originados en remito quedan marcados para no volver a descontar stock.
+- Los ítems manuales siguen con comportamiento normal de stock.
+- Se evita duplicar el mismo remito en la misma factura.
+- Se valida que no se mezclen remitos/órdenes de clientes distintos.
+- Al guardar/emitir la factura, quedan vinculados todos los remitos incluidos.
+
+Notas:
+- Si un remito ya impactó cuenta corriente, se mantiene la protección para no duplicar cuenta corriente desde la factura.
+- La parte de Órdenes de servicio ya no limpia el vínculo de remitos, así se pueden combinar remitos + órdenes en una sola factura.
+
+Verificación:
+- py_compile de 48 archivos .py sin errores.
+- ZIP generado con archivos directos en raíz, sin carpeta work_* interna.

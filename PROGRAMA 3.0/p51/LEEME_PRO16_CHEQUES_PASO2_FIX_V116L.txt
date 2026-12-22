@@ -1,0 +1,11 @@
+PRO_16 CHEQUES PASO 2 - FIX V116L
+
+Ajuste realizado:
+- refuerzo del flujo "Usar cheque pendiente" para actualizar también el cache runtime de Cheques terceros
+- segundo refresco automático diferido tras usar el cheque, para evitar que una lectura inmediata quede pegada al snapshot viejo si el archivo todavía está liberándose
+
+Problema atacado:
+- el servicio podía escribir bien el estado en CHEQUES.xlsx, pero la grilla seguir mostrando el estado anterior por blindaje/caché temporal
+
+Resultado esperado:
+- al usar un cheque pendiente con proveedor, el pago queda en Proveedores y el cheque pasa visualmente a CEDIDO A sin necesitar cerrar/reabrir

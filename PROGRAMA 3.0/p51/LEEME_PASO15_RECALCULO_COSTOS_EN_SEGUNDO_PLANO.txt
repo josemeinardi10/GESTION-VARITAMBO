@@ -1,0 +1,39 @@
+PASO 15 - RECALCULO DE COSTOS DE REMITOS EN SEGUNDO PLANO
+
+Motivo
+------
+El registro de diagnóstico recibido mostró:
+- Preparación del remito en worker: 0,119 s.
+- Publicación/limpieza del formulario: 0,443 s.
+- Guardado de backend en worker: 1,289 s.
+- Generación del PDF en worker: 1,859 s.
+- Dos intervalos sin atender eventos Tk: 2,757 s y 6,016 s.
+
+La preparación, el guardado y el PDF ya se estaban ejecutando fuera del hilo Tk.
+El punto pendiente era el recálculo diferido de costos: se ejecutaba como callback
+Tk y hacía cálculo de historial, persistencia y refresco de Productos en ese mismo
+hilo, pudiendo dejar la interfaz sin responder.
+
+Cambios
+-------
+- El recálculo de costos y las copias de trabajo se hacen en un worker independiente.
+- Los resultados se publican en Tk actualizando solamente los campos de costo de
+  los productos existentes, sin reemplazar el resto de sus datos.
+- La persistencia de productos recalculados también se ejecuta en un worker.
+- El refresco de Productos se mantiene en el hilo Tk, pero se mide por separado.
+- Se agregaron mediciones: RECALCULO_COSTOS_WORKER, PUBLICAR_COSTOS_TK,
+  PERSISTIR_COSTOS_WORKER y REFRESH_PRODUCTOS_COSTOS_UI.
+- El recálculo espera a que termine el guardado/PDF del remito para no competir
+  con la escritura inicial de sus colecciones.
+
+Validación realizada
+--------------------
+- Compilación de gv_core_remitos.py y compileall del proyecto.
+- Verificación de integridad del ZIP.
+
+Limitaciones
+------------
+Esta versión no fue probada contra el PostgreSQL real del usuario ni en su PC.
+El refresco visual de Productos todavía ocurre en el hilo Tk; si el nuevo registro
+muestra que esa etapa es lenta, deberá optimizarse de forma específica.
+Mantener una copia de seguridad y probar primero en una carpeta separada.

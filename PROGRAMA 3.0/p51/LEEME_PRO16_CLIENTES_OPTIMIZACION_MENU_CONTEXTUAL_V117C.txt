@@ -1,0 +1,24 @@
+PRO_16 CLIENTES - Optimización máxima + menú contextual + barra con submenús
+
+Base tomada:
+- PRO_16_PRODUCTOS_MENU_CONTEXTUAL_V117B.zip
+
+Qué se hizo:
+- Optimización de Clientes con debounce de búsqueda.
+- Cache de búsqueda por cliente para no recalcular textos todo el tiempo.
+- Render inteligente de la grilla: si no cambió, no repinta; si cambió poco, actualiza en sitio.
+- Barra superior con submenús estilo Productos:
+  - Cliente: Nuevo cliente, Guardar cambios, Limpiar formulario.
+  - Listado: Mostrar todos, Limpiar búsqueda, Modificar cliente seleccionado.
+- Eliminado el botón visible Eliminar.
+- Menú contextual con clic secundario sobre el cliente:
+  - Modificar cliente...
+  - Eliminar cliente
+- Doble clic sobre el cliente abre la modificación.
+- Corrección adicional: al guardar cliente ahora también persiste localidad, provincia, condición IVA y email.
+
+Archivo principal modificado:
+- gestorfacturaa_pro03_paso3d.py
+
+Verificación:
+- Compilación OK con py_compile.

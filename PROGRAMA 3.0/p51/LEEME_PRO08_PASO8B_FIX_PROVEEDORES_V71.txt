@@ -1,0 +1,12 @@
+PRO_08 PASO 8B - FIX PROVEEDORES V71
+
+Se corrigio la lista de proveedores dentro de la pestana Proveedores.
+
+Ajustes:
+- se rehizo el panel izquierdo con un contenedor redimensionable para que la grilla no desaparezca visualmente
+- se agrego scroll horizontal y vertical a la grilla de proveedores
+- la recarga de la lista ahora toma proveedores desde self.proveedores, provdb y como respaldo vuelve a leer el repositorio
+- al refrescar, sincroniza nuevamente provdb['proveedores'] para evitar que la pestana quede vacia aunque los combos sigan mostrando proveedores
+
+Base utilizada:
+- PRO_08_PASO8B_iva_proveedor_v70.zip

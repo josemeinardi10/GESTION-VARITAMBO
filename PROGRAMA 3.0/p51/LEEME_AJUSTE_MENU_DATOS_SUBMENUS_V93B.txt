@@ -1,0 +1,14 @@
+AJUSTE EXTRA SOBRE BASE PRO_11_PASO11F_escalabilidad_v93.zip
+
+Cambio realizado:
+- el menú Datos quedó reorganizado en submenús
+- se separó en grupos para evitar una lista larga única
+
+Submenús nuevos:
+- Backend y pruebas
+- Versionado y recuperación
+- Seguridad y control
+- Administración
+- Mantenimiento
+
+No se modificó la lógica interna de las funciones, solo la organización visual del menú.

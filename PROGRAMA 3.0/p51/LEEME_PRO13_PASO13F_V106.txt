@@ -1,0 +1,5 @@
+PRO_13 Paso 13F V106
+
+Cierra el tramo multiusuario distribuido con un panel integral de verificación y exportación de informe.
+Menú: Datos -> Backend y pruebas -> Cierre multiusuario distribuido…
+Chequea conexión central, host multi-PC, refresco, detección remota, sesiones y recuperación.

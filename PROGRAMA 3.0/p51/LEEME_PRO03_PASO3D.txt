@@ -1,0 +1,18 @@
+PRO_03 - PASO 3D
+
+Esta versión mueve COMPRAS y CAJA a la capa de repositorios.
+
+Cambios hechos:
+- Caja ahora se carga desde gv_data_backend / gv_data_repositories.
+- Caja ahora se guarda por repositorio, no con save_json directo.
+- Compras ahora se cargan desde gv_data_backend / gv_data_repositories.
+- Compras ahora se guardan por repositorio, no con save_json directo.
+- Se agregaron helpers de repositorio para defaults y persistencia de caja y compras.
+
+Qué probar:
+- abrir el programa
+- agregar y borrar un movimiento de caja
+- cerrar y volver a abrir para verificar persistencia
+- agregar, borrar y marcar comprado un item de compras
+- cerrar y volver a abrir para verificar persistencia
+- revisar que facturación, recibos y resúmenes sigan igual

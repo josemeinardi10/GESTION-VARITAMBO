@@ -1,0 +1,17 @@
+PASO 43 - FECHA PERSONALIZABLE AL APLICAR ESTADO A CHEQUES
+
+Base: APPGV_paso42_historial_os_sin_cliente_vacio_y_cronologico.zip
+
+Cambios:
+- Al aplicar un estado a cheques de terceros o cheques propios se solicita la fecha efectiva.
+- La fecha aparece inicialmente con la fecha actual.
+- Se puede escribir manualmente en formato DD/MM/AAAA.
+- El botón de calendario abre el selector estándar de fechas de VARITAMBO.
+- Se guarda en una nueva columna FECHA ESTADO de la planilla correspondiente.
+- Para cheques seleccionados en lote se aplica la misma fecha a todos.
+- Cancelar cierra el diálogo sin aplicar cambios.
+
+No se modificó la fecha de emisión ni vencimiento del cheque.
+
+Validación realizada: compilación sintáctica de gv_core_operaciones.py y gv_core_services.py.
+Pendiente: prueba funcional en Windows con planillas reales y sincronización.

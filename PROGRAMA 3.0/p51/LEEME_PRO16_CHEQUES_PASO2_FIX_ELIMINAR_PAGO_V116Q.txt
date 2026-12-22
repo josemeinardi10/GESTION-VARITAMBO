@@ -1,0 +1,34 @@
+PRO_16 CHEQUES PASO 2 - FIX ELIMINAR PAGO PROVEEDOR V116Q
+
+Problema corregido
+- al eliminar un pago de proveedor hecho con cheque de terceros, el sistema podía decir que no encontraba el cheque aunque el cheque estuviera en CHEQUES.xlsx con estado CEDIDO A.
+
+Causa detectada
+- la búsqueda del cheque asociado era demasiado frágil:
+  - leía el Excel directo en vez de usar la misma lectura normalizada que usa la UI
+  - si había empates entre cheques muy parecidos, devolvía 0 y frenaba la reversa
+  - no guardaba metadatos suficientes del cheque dentro del pago del proveedor
+
+Ajuste aplicado
+- el pago generado por "Usar cheque pendiente" ahora guarda metadatos extra del cheque:
+  - fila origen
+  - número
+  - banco
+  - fecha cedido
+  - proveedor / cuit proveedor
+- al eliminar el pago, la búsqueda del cheque asociado ahora:
+  - primero intenta por fila origen si existe
+  - después usa la misma lectura normalizada de Cheques (_load_cheques_rows)
+  - puntúa por número, banco, monto, proveedor, cuit y fecha cedido
+  - si hay empate entre candidatos equivalentes, toma el más reciente en vez de bloquear la reversa
+
+Archivos tocados
+- gv_core_services.py
+- gv_core_operaciones.py
+
+Verificación
+- compilación OK:
+  - gv_core_services.py
+  - gv_core_operaciones.py
+  - gv_core_ctacte.py
+  - gestorfacturaa_pro03_paso3d.py

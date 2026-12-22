@@ -1,0 +1,11 @@
+V65 - PDFs firmados de app móvil como constancia
+
+Esta versión guarda la constancia PDF firmada que llega desde la app móvil en la carpeta compartida del programa, separada de las órdenes valorizadas normales.
+
+Estructura prevista si hay carpeta compartida central habilitada:
+PDFS / CONSTANCIAS ORDENES DE SERVICIO APP MOVIL / CLIENTE / AÑO / MES / CONSTANCIA_OS_MOVIL_NUMERO_CLIENTE_FECHA.pdf
+
+Luego, cuando la orden se valoriza desde el programa de PC, el PDF normal de Orden de Servicio se sigue generando como siempre en:
+PDFS / ORDENES DE SERVICIO / CLIENTE / AÑO / MES / OrdenServicio_NUMERO_CLIENTE_FECHA.pdf
+
+La ruta de la constancia original queda preservada en los campos mobile_pdf_constancia_path / mobile_constancia_pdf_path.

@@ -1,0 +1,29 @@
+PRO_16 FIX V118ZZR - REMITOS A FACTURACIÓN SIN BORRAR ÓRDENES
+
+Base usada:
+PRO_16_FIX_V118ZZQ_REMITOS_ITEMS_SIN_PRODUCTO.zip
+
+Problema corregido:
+Cuando ya había una factura en preparación con ítems provenientes de Órdenes de servicio y luego se usaba Remitos > Historial > clic derecho > Traer a Facturación, la pestaña Facturación podía reconstruirse y reiniciar fac_items, eliminando los ítems de la orden.
+
+Cambio aplicado:
+- Remitos > Historial > Traer a Facturación ahora asegura la pestaña Facturación sin reconstruirla cuando ya está armada.
+- Si por cualquier motivo se reconstruye la pestaña, se preservan y restauran:
+  - fac_items existentes;
+  - contexto/vínculos activos de Órdenes de servicio;
+  - contexto/vínculos activos de Remitos;
+  - datos principales de la factura en preparación.
+- Los ítems del remito se agregan al final de la factura en preparación.
+- Se mantiene la validación para no duplicar el mismo remito.
+- Se mantiene la validación para no mezclar clientes distintos.
+- Los ítems originados en remito conservan la marca stock_ya_impactado_por_remito para no descontar stock dos veces.
+- Los ítems originados en orden conservan su marca stock_ya_impactado_por_orden_servicio.
+- Los ítems manuales agregados desde Facturación siguen funcionando normalmente.
+- Si había servicios/mano de obra de una orden y se suma un remito con productos, el concepto de factura se conserva o pasa a Productos y Servicios cuando corresponde.
+
+Archivos modificados:
+- gv_core_remitos.py
+
+Verificación:
+- Compilación sintáctica de los 48 archivos .py sin errores.
+- ZIP generado sin carpeta work_* interna y sin __pycache__.

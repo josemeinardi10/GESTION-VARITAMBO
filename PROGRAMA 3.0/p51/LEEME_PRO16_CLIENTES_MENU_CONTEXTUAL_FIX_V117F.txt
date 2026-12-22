@@ -1,0 +1,6 @@
+PRO_16 CLIENTES MENU CONTEXTUAL FIX V117F
+Se corrigió sobre gv_core_fiscal.py, que era la fuente real que seguía armando la pestaña Clientes.
+- Se eliminó la fila de botones clásicos Agregar / Guardar cambios / Eliminar / Limpiar form.
+- Se agregó barra con submenús: Cliente, Fiscal y Listado.
+- Se agregó menú contextual real con click secundario sobre la grilla: Modificar cliente..., Eliminar cliente.
+- Se dejó doble click para modificar.

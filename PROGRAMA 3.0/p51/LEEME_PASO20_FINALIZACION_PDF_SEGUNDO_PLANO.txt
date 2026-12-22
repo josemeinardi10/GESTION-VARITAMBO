@@ -1,0 +1,17 @@
+VARITAMBO PC - PASO 20
+Corrección dirigida por diagnóstico de callbacks Tk
+
+Hallazgo del diagnóstico anterior:
+- TK_CALLBACK_LENTO en _rem_pdf_en_segundo_plano.<locals>._poll: 1.126 s.
+- BLOQUEO_BUCLE_TK: 1.195 s.
+- Preparación del remito y generación de PDF eran rápidas frente al bloqueo observado.
+
+Cambio:
+- El registro del PDF generado (metadatos, archivos auxiliares y registro de archivos generados) se ejecuta ahora en el mismo worker que guarda y genera el PDF.
+- Se elimina esa operación del callback de finalización Tk, que debe limitarse a actualizar la interfaz.
+- Se añade la medición REGISTRAR_PDF_GENERADO_WORKER para comprobar el tiempo real de esa etapa.
+
+Validación realizada:
+- compileall del proyecto: correcto.
+- No se ejecutó el programa contra la base PostgreSQL real ni se validó en la PC del usuario.
+- Este cambio apunta a una operación concreta identificada por el profiler; no se garantiza que elimine todos los bloqueos hasta probarlo.

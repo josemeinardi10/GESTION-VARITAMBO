@@ -1,0 +1,32 @@
+PRO_16_FIX_V119O_OPTIMIZACION_LISTAS_PRECIOS
+
+Base usada:
+PRO_16_FIX_V119N_OPTIMIZACION_PROFUNDA_ARRANQUE.zip
+
+Cambio unico:
+Optimizacion profunda de Listas de precios sin reactivar tareas automaticas de fondo.
+
+Mejoras:
+- La vista local de Listas ya no carga miles de renglones automaticamente al entrar a una lista grande.
+- La vista inicial muestra una cantidad liviana de filas y avisa que se puede buscar o usar Mostrar todos.
+- El boton Mostrar todos permite cargar la lista completa de forma manual.
+- La busqueda local queda con debounce mas conservador para evitar renders repetidos mientras se escribe.
+- El cambio de margen/IVA/precio base evita renders duplicados inmediatos.
+- El warmup de Listas queda liviano: prepara indices de la lista visible, sin construir busqueda global completa ni filas formateadas masivas.
+- La busqueda global ahora construye/filtra fuera del hilo de UI y solo aplica al Treeview un resultado limitado, manteniendo la pantalla mas sensible.
+- Registra mediciones y avisos en LOGS/CRASH/listas_opt_v119o.txt.
+
+No modifica datos, backend, PDFs, Remitos, Facturacion, Ordenes de servicio, stock, cuenta corriente, resumenes, productos ni caja.
+No reactiva sincronizacion automatica, BNA automatico ni tareas automaticas de fondo.
+Mantiene V119M, V119L, V119K, V119JA, V119IN, V119IL, backup automatico pre-arranque, tareas automaticas de fondo apagadas por estabilidad y sincronizacion manual disponible.
+
+Verificacion:
+- py_compile de 48 archivos .py sin errores.
+- compile() de 48 archivos .py sin errores.
+- ZIP integro con testzip.
+- 48 archivos .py en raiz.
+- Sin carpeta work_* interna.
+- Sin __pycache__.
+
+Siguiente paso recomendado:
+Probar Listas de precios con una lista grande, busqueda local, busqueda global, Mostrar todos y cambio de margen/IVA. Si queda OK y estable, seguir con V119P optimizacion profunda de Remitos o V119Q optimizacion profunda de Facturacion.

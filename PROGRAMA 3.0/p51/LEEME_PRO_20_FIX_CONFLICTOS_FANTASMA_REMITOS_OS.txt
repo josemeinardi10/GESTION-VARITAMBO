@@ -1,0 +1,20 @@
+PRO_20 - FIX CONFLICTOS FANTASMA REMITOS / ORDENES DE SERVICIO
+
+Base: PRO_20_OS_MEMORIA_MULTIPC_POSTGRES_ESTADO_PAGO_ORIGENES_HISTORIAL_FIX.zip
+
+Corrección:
+- Se ajustó el control de conflictos multi-PC para remitos y órdenes de servicio.
+- Si el sistema detecta un supuesto conflicto, pero el registro local y el registro actual de PostgreSQL tienen el mismo estado final, se considera falso positivo y no bloquea el guardado.
+- El aviso queda registrado en LOGS/CONFLICTOS_MULTIPC/conflictos_fantasma_v120cf1.log.
+- Los conflictos reales siguen activos: si el registro final local y el remoto son distintos, el programa seguirá avisando antes de pisar datos.
+
+Validación técnica:
+- Compilación completa OK de los 48 archivos .py del paquete.
+- gestorfacturaa_pro03_paso3d.py OK.
+- sistema.py OK.
+- debug_arranque.py OK.
+
+Prueba recomendada:
+1. Ejecutar 01_PROBAR_DESDE_CODIGO.bat desde carpeta limpia.
+2. Probar guardar remito/factura/resumen con los mismos casos que disparaban conflicto fantasma.
+3. Si el estado final es el mismo, ya no debería aparecer la ventana de conflicto.

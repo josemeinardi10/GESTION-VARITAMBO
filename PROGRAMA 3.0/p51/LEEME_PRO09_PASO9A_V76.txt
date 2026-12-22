@@ -1,0 +1,28 @@
+PRO_09 Paso 9A - ventas por cliente, producto y período
+Versión: V76
+Base usada: PRO_08_PASO8F_cierre_circuito_comercial_v75b_historial_ui.zip
+
+Cambios incluidos:
+- Extensión de Facturación > Reportes.
+- Nuevas vistas:
+  - Ventas por cliente
+  - Ventas por producto
+  - Ventas por período
+- Se mantiene la lógica ya aprobada de facturación, historial, AFIP, cierres y rentabilidad.
+- Exportación Excel separada para las nuevas vistas.
+
+Criterio de cálculo:
+- Ventas por cliente: agrupa comprobantes por cliente y resume unidades, neto, IVA y total.
+- Ventas por producto: agrupa items facturados por producto/código/descripción y resume unidades, neto, IVA y total.
+- Ventas por período: agrupa ventas por período usando Mensual / Semestral / Anual.
+- Las notas de crédito restan importes y unidades en las nuevas vistas de ventas.
+
+Cómo probar:
+1) Abrir Facturación > Reportes.
+2) Probar la vista "Ventas por cliente" con Cliente=Todos y luego con un cliente puntual.
+3) Probar la vista "Ventas por producto" y verificar acumulación de unidades e importes.
+4) Probar la vista "Ventas por período" usando Mensual, Semestral y Anual.
+5) Probar Exportar Excel en cada una de las nuevas vistas.
+
+Control técnico realizado:
+- Compilación Python OK.

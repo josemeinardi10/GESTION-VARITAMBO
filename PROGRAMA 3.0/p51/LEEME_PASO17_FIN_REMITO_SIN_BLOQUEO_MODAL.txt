@@ -1,0 +1,23 @@
+PASO 17 - Finalización no modal de emisión de remitos
+
+Base: PASO 16.
+
+Hallazgo a partir de DIAGNOSTICO_REMITOS_TIEMPOS(2).log:
+- La preparación, guardado y PDF terminan en tiempos inferiores a 1 segundo en la prueba registrada.
+- El registro muestra una demora larga al final, después de completar las operaciones de fondo.
+- El flujo anterior cerraba la ventana de progreso y mostraba messagebox.showinfo y después messagebox.askyesno para ofrecer abrir el PDF. Esos diálogos son modales y bloquean el bucle de eventos hasta que se contestan; si quedan detrás de otras ventanas, pueden parecer un congelamiento.
+
+Cambio de este paso:
+- En una emisión exitosa, se mantiene la ventana de progreso como confirmación no modal.
+- Se muestra el resultado y número de remito en esa ventana.
+- Se agregan botones Cerrar y Abrir PDF, sin messagebox modal de éxito.
+- La ventana se cierra al pulsar Cerrar o Abrir PDF.
+- Los errores siguen teniendo mensajes explicativos; no se cambia la lógica comercial de guardado, stock o cuenta corriente.
+
+Validación realizada:
+- py_compile del módulo modificado.
+- compileall del proyecto.
+- Verificación de integridad del ZIP.
+
+Limitación:
+- No se ejecutó contra la base PostgreSQL real ni en el PC del usuario. Debe probarse una emisión y revisarse el nuevo registro. Este paso apunta al bloqueo de finalización modal identificado por el flujo de código; no garantiza que no haya otros bloqueos en otras etapas.

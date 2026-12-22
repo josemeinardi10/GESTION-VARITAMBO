@@ -1,0 +1,23 @@
+PRO_14 PASO 14E - V110H
+
+Base trabajada:
+PRO_14_PASO14D_FIX_V110G_sync_facturacion_multi_pc.zip
+
+Objetivo de este paso:
+corregir Proveedores para que las altas, modificaciones, eliminaciones y movimientos asociados usen el repositorio activo y se reflejen entre PCs cuando el backend está en PostgreSQL.
+
+Cambio aplicado:
+- _save_proveedores() ahora guarda por _repo_save_proveedores(...) si el backend/repositorio está disponible.
+- se mantiene el fallback a JSON local si no hay repositorio activo.
+- se mantiene la sincronización de PROVEEDORES.xlsx.
+- se dejó el ajuste también en la copia equivalente de operaciones para evitar regresiones por orden de bind.
+
+Impacto esperado:
+- los cambios de Proveedores vuelven a escribir en la colección central del backend.
+- otra PC debería detectar el cambio remoto y refrescar la vista como ya ocurre con las demás colecciones multi-PC.
+
+Prueba sugerida:
+1) abrir dos PCs contra la misma base PostgreSQL.
+2) en PC A agregar o modificar un proveedor.
+3) verificar en PC B que aparezca luego del refresco multi-PC.
+4) repetir con eliminación o con un pago al proveedor.

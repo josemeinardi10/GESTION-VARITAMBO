@@ -1,0 +1,13 @@
+PASO 42 - HISTORIAL DE ORDENES DE SERVICIO
+
+Base: APPGV_paso41_tecnico_debajo_estado_pdf_os.zip
+
+Cambios exclusivos en el historial de Ordenes de Servicio:
+1. Si no hay cliente indicado en el filtro de cliente, la grilla queda vacia.
+2. Al filtrar por un cliente, se muestran solamente sus ordenes.
+3. Las ordenes se ordenan de mas nueva a mas antigua usando la fecha real (admite dd/mm/aaaa e ISO). Si coinciden las fechas, desempata por numero de orden.
+
+No se modificaron guardado, numeracion, PDF, estados, sincronizacion ni otros modulos.
+
+Validacion realizada: compilacion sintactica de gv_core_ordenes_servicio.py.
+Pendiente: prueba funcional en Windows con clientes y ordenes reales.

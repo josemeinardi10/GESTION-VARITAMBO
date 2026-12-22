@@ -1,0 +1,39 @@
+PRO_11 Paso 11B - roles y permisos
+
+Base utilizada:
+- PRO_11_PASO11A_usuarios_v88e_fix_cambio_usuario.zip
+
+Incluye:
+- nueva colección roles.json integrada al backend
+- roles por defecto: Administrador, Operador, Ventas, Compras y Caja
+- ventana nueva Datos > Roles y permisos…
+- permisos por módulos principales:
+  * Listas de precios
+  * Productos
+  * Clientes
+  * Proveedores
+  * Compras
+  * Resúmenes de cuenta
+  * Recibos
+  * Cheques
+  * Caja
+  * Presupuestos
+  * Facturación
+- permisos sobre menú Datos:
+  * backend / integridad / pruebas
+  * empaquetado / actualización / rollback
+  * logs / backup / mantenimiento
+  * administración de usuarios
+  * administración de roles
+  * cambio de usuario
+- edición de usuarios usando roles dinámicos
+- aplicación automática de permisos al iniciar y al cambiar usuario
+
+Notas:
+- el rol Administrador conserva acceso total
+- si existen usuarios con roles previos o no definidos, el sistema crea el rol faltante automáticamente para no bloquear el acceso
+- en esta etapa los permisos se aplican sobre pestañas principales y menú Datos
+
+Pruebas realizadas:
+- compilación Python OK
+- smoke de gv_core_roles OK

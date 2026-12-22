@@ -1,0 +1,31 @@
+PRO_10 Paso 10F - cierre técnico de versión madura
+===================================================
+
+Base exacta usada:
+- PRO_10_PASO10E_endurecimiento_errores_v86.zip
+
+Objetivo:
+- Consolidar un "cierre técnico" que reúna:
+  - pruebas automáticas backend (10A)
+  - pruebas de regresión (10B)
+  - chequeos de endurecimiento de errores (10E)
+  - estado de recuperación/backup/rollback (10D)
+
+Qué agrega:
+- Menú Datos:
+  - Cierre técnico de versión…
+  - Exportar cierre técnico…
+
+- Módulo:
+  - gv_core_release_closure.py
+
+- Script:
+  - ejecutar_cierre_tecnico.py
+
+Salida:
+- REPORTES/CIERRE_TECNICO
+  - TXT + JSON + ZIP (incluye ambos)
+
+Notas:
+- No cambia lógica comercial.
+- No modifica datos; sólo genera reportes.

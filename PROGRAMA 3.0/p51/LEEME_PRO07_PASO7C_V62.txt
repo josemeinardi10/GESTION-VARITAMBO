@@ -1,0 +1,28 @@
+PRO_07 - Paso 7C - numeración y puntos de venta
+
+Base:
+- PRO_07_PASO7B_comprobantes_electronicos_v61.zip
+
+Cambios aplicados en esta versión:
+- se agregó soporte de talonarios lógicos en facturación
+- cada talonario puede apuntar a un punto de venta distinto
+- si afip_config.json no tiene talonarios, el sistema arma uno automáticamente con el pto_vta actual
+- en la pantalla de Facturación ahora aparece selector de Talonario
+- al cambiar tipo de comprobante, el combo de talonarios se refresca
+- se muestra una vista previa del próximo número local por PV/tipo
+- al guardar PDF sin CAE, ahora numera automáticamente por PV y tipo
+- al guardar comprobantes se controla duplicado por tipo + punto de venta + número
+- si se detecta un salto en la numeración local, el sistema lo informa como aviso
+- se guarda meta de numeradores en facturas._meta.numeradores
+- afip_config.template.json ahora incluye un ejemplo de talonarios
+
+Notas:
+- para CAE, la numeración oficial la sigue devolviendo AFIP por cada punto de venta y tipo
+- el control local sirve para evitar duplicados en la base y para advertir saltos
+- si querés varios talonarios, podés cargar en afip_config.json una lista talonarios
+
+Ejemplo:
+"talonarios": [
+  {"id": "PV0001", "nombre": "Talonario principal", "pto_vta": 1, "tipos": [], "habilitado": true},
+  {"id": "PV0002", "nombre": "Mostrador", "pto_vta": 2, "tipos": ["Factura B", "Nota de Crédito B", "Nota de Débito B"], "habilitado": true}
+]

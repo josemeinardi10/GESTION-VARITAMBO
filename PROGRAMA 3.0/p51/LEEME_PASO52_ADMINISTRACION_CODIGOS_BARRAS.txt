@@ -1,0 +1,53 @@
+PASO 52 - ADMINISTRACION DE CODIGOS DE BARRAS EN PRODUCTOS
+===========================================================
+
+BASE
+----
+Continuacion directa de APPGV_paso51_lector_codigos_barras_ventas.zip.
+Se conserva el PASO 51 y se agrega la administracion de codigos en la ficha
+existente de Productos.
+
+CAMBIOS
+-------
+1. En Productos > Nuevo producto / Editar producto se agrega el campo
+   "Codigos de barras (separados por coma)".
+2. Se pueden asociar varios codigos al mismo producto. Se admite coma,
+   punto y coma o salto de linea al guardar desde el servicio.
+3. Se conserva codigo_barras como campo principal por compatibilidad con
+   modulos que ya consultaban ese campo; codigos_barras guarda la lista.
+4. Se conservan ceros iniciales. Los codigos se comparan literalmente.
+5. Se rechaza un codigo que ya este asignado a otro producto o que coincida
+   exactamente con el codigo interno de otro producto.
+6. Los formularios antiguos que actualizan productos sin enviar campos de
+   codigos de barras no borran los codigos que ya estaban guardados.
+7. El lector del PASO 51 sigue pudiendo resolver codigo_barras y codigos_barras.
+
+USO
+---
+- Abrir la pestaña Productos.
+- Crear o editar un producto.
+- En "Codigos de barras", ingresar uno o varios codigos separados por coma.
+- Guardar.
+- En Ventas, escanear cualquiera de esos codigos: el PASO 51 lo resolvera
+  mediante el codigo interno del producto y la lista de precios vinculada.
+
+IMPORTANTE
+----------
+El codigo de barras no reemplaza el codigo interno ni modifica precios,
+IVA, stock o facturacion. La lectura en Ventas sigue dependiendo de que
+el codigo interno/codigo del producto este vinculado a una fila de la lista
+de precios, segun el comportamiento del PASO 51.
+
+PRUEBAS
+-------
+- ejecutar_pruebas_codigos_producto.py: OK.
+- ejecutar_pruebas_lector_codigos.py: 5 comprobaciones OK.
+- ejecutar_pruebas_ventas_facturar.py: 26/26 OK.
+- ejecutar_pruebas_pestanas.py: 21/21 OK.
+- Compilacion Python (compileall): OK.
+
+INSTALACION SEGURA
+------------------
+Probar primero en una copia de la instalacion. No sobrescribir la version
+operativa sin backup. Esta version aun debe validarse en la PC real con la
+base de datos de trabajo y, cuando llegue, con el lector fisico.

@@ -1,0 +1,32 @@
+PRO_09 Paso 9E - reportes fiscales y técnicos
+
+Base usada:
+- PRO_09_PASO9D_stock_costos_gerenciales_v79b_fix_estado.zip
+
+Cambios incluidos:
+- En Facturación > Reportes se agregó el botón "Fiscales / técnicos…"
+- Nueva ventana de reportes con 4 vistas:
+  1) Resumen fiscal
+  2) IVA por alícuota
+  3) Estado AFIP
+  4) Resumen técnico
+- Filtros por cliente y rango de fechas para los reportes fiscales
+- Exportar Excel del reporte activo
+
+Criterio aplicado:
+- Resumen fiscal: agrupa por tipo de comprobante y muestra neto, IVA, total y estados
+- IVA por alícuota: consolida base imponible, IVA y total por porcentaje
+- Estado AFIP: lista comprobantes con estado, sync AFIP, resultado, CAE y reconciliación
+- Resumen técnico: muestra estado del backend, integridad, comparación legacy, logs y configuración AFIP
+
+Cómo probar:
+- Abrir Facturación > Reportes
+- Tocar "Fiscales / técnicos…"
+- Probar cliente = Todos y un cliente puntual
+- Probar fechas en blanco y también "Este mes"
+- Cambiar entre las 4 pestañas
+- Probar Exportar Excel en cada vista
+
+Control técnico realizado:
+- Compilación Python OK
+- Import de gv_core_facturacion OK

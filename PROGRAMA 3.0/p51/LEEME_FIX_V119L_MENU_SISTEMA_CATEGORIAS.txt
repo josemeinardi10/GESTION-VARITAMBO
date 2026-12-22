@@ -1,0 +1,16 @@
+PRO_16_FIX_V119L_MENU_SISTEMA_CATEGORIAS
+
+Cambio único:
+- Organiza el menú Sistema en submenús por categorías para que no quede tan largo.
+
+Categorías:
+- Estado, diagnóstico y soporte
+- Backups y actualizaciones
+- Sincronización multi-PC
+- Auditoría y cierres
+- Archivos y reparación
+- Reportes gerenciales
+
+No modifica datos, backend, PDFs, Remitos, Facturación, Órdenes de servicio, stock, cuenta corriente, resúmenes, productos ni caja.
+No agrega tareas automáticas de fondo.
+Mantiene V119K, V119JA, V119J, V119IN, V119IL, backup automático pre-arranque, tareas automáticas de fondo apagadas por estabilidad y sincronización manual disponible.

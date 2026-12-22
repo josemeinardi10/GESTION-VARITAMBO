@@ -1,0 +1,26 @@
+VARITAMBO - PASO 46 - VENTAS Y COBROS INTEGRADOS
+
+Base: APPGV_paso45_ventas_resumen_lateral.zip
+
+Cambios:
+- Pestaña Ventas con grilla a la izquierda y resumen de subtotal, IVA y total grande/negrita a la derecha.
+- Cliente y acciones de modificar cantidad, quitar artículo y limpiar venta en la franja superior.
+- Botones Generar remito y Finalizar venta.
+- Finalizar venta permite combinar efectivo, transferencia, cheque y ECHEQ, incluyendo varios cheques.
+- La venta se registra como conceptos pendientes en Resúmenes de Cuenta, con IVA individual por artículo.
+- Si hay pagos, se genera recibo por el importe efectivamente cobrado y se imputa a los conceptos de la venta; el saldo restante queda pendiente.
+- Se reutiliza svc_recibo_guardar del sistema: efectivo impacta Caja, cheques se exportan a CHEQUES.xlsx y transferencias quedan detalladas en el recibo sin crear movimientos en Caja.
+- Si no se cargan pagos, se registra la venta pendiente sin emitir recibo.
+- Para finalizar se debe seleccionar un cliente existente. El campo de cliente al preparar la venta sigue siendo opcional.
+
+IMPORTANTE PARA LA PRUEBA:
+1. Hacer copia de seguridad de la carpeta/datos antes de probar.
+2. Probar primero con un cliente de prueba y una venta pequeña.
+3. Verificar Resumen de Cuenta, recibo PDF, Caja y CHEQUES.xlsx.
+4. Si aparece un error después de confirmar, NO repetir inmediatamente la operación: revisar Resúmenes de Cuenta para evitar duplicar la venta.
+
+Verificaciones realizadas en este paquete:
+- Compilación Python de todos los .py incluidos.
+- Integridad ZIP (testzip).
+
+No se ejecutó una prueba funcional conectada a la base PostgreSQL real ni a Excel en Windows; validar primero con una operación de prueba.

@@ -1,0 +1,23 @@
+V27 - Órdenes móviles integradas en Órdenes de servicio
+
+Base: V26 numeración real reservada.
+
+Cambios principales:
+- Ya no se crea pestaña superior "Móvil" en el programa principal.
+- Las órdenes recibidas desde la app aparecen dentro de Órdenes de servicio, subpestaña "Recibidas desde app".
+- La subpestaña agrupa las órdenes por cliente.
+- Doble clic sobre una orden móvil: carga la orden en "Nueva orden" para revisar y cargar precios con el flujo normal de PC.
+- Clic derecho sobre una orden móvil: menú contextual con acciones adicionales.
+- PDFs firmados de campo de órdenes móviles se guardan separados en carpeta compartida: "COMPROBANTES ORDENES DE SERVICIO".
+- Las órdenes normales generadas desde PC siguen guardando sus PDFs como antes, en "ORDENES DE SERVICIO".
+- Al guardar desde Nueva orden se preserva la constancia firmada original y se genera el PDF valorizado/normal por el flujo de PC.
+- Se mantiene auto-refresco de órdenes recibidas desde app.
+
+Prueba recomendada:
+1) Actualizar programa PC y API desde esta versión.
+2) Copiar el .env funcionando a varitambo_mobile_base/sync_api/.env.
+3) Levantar run_server.bat.
+4) Sincronizar una orden desde la app.
+5) Abrir Órdenes de servicio > Recibidas desde app.
+6) Doble clic sobre la orden.
+7) Completar precios en Nueva orden y guardar.

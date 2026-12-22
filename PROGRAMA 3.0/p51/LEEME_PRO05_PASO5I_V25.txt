@@ -1,0 +1,10 @@
+PRO_05 PASO 5I - AJUSTE V25
+
+Cambios:
+- Listas: la columna c/IVA ahora se muestra en una grilla separada con resaltado amarillo más oscuro.
+- Listas: se mantuvo el orden visual de columnas solicitado previamente.
+- Listas: se reforzó el doble clic para aislar un producto evitando refresco inmediato dentro del evento y sincronizando selección entre grillas.
+- Listas: scroll y selección sincronizados entre Código/Descripción/Base, Precio al público, IVA y c/IVA.
+
+Archivos tocados:
+- gestorfacturaa_pro03_paso3d.py

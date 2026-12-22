@@ -1,0 +1,45 @@
+PRO_16_FIX_V118ZZT_PANEL_SALUD_SISTEMA
+
+Base usada:
+PRO_16_FIX_V118ZZS_ESTABILIDAD_CIERRE_SIN_RASTRO_DESCARGA.zip
+
+Cambio único:
+Se agrega un panel de lectura "Sistema > Estado del sistema" para revisar rápidamente el estado operativo del programa sin modificar datos.
+
+El panel muestra:
+- versión del programa;
+- usuario actual;
+- pestaña activa;
+- estado de la ventana principal;
+- carpetas principales;
+- carpeta LOGS/CRASH;
+- configuración del backend;
+- prueba rápida TCP de PostgreSQL cuando está en modo postgres;
+- carpeta compartida de archivos;
+- conteo de datos cargados en memoria;
+- último error/mensaje de sincronización multi-PC;
+- estado de pausa preventiva multi-PC;
+- archivos de logs importantes y últimas líneas.
+
+Botones agregados:
+- Actualizar;
+- Guardar TXT;
+- Abrir LOGS/CRASH;
+- Estado del backend;
+- Diagnóstico carpeta compartida;
+- Cerrar.
+
+No modifica:
+- Remitos;
+- Facturación;
+- Órdenes de servicio;
+- Stock;
+- Cuenta corriente;
+- Resúmenes;
+- Productos;
+- datos guardados.
+
+Verificación:
+- py_compile sobre los 48 archivos .py sin errores.
+- compile() sobre los 48 archivos .py sin errores.
+- ZIP generado sin carpeta interna work_* y sin __pycache__.

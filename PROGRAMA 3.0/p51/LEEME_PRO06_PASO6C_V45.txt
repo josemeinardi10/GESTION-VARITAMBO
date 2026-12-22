@@ -1,0 +1,56 @@
+PRO_06 - Paso 6C - v45
+
+Base de trabajo:
+- PRO_06_PASO6B_movimientos_stock_fix_v44.zip
+
+Objetivo de este bloque:
+- stock por operación
+- compras suman stock
+- ventas/facturación descuentan stock
+- anulaciones/reversiones básicas revierten stock cuando aplica
+
+Cambios aplicados:
+1) Compras -> stock
+- Al marcar una compra como COMPRADO, ahora intenta impactar stock automáticamente.
+- Busca el producto por:
+  - código interno exacto, o
+  - descripción exacta si hay una sola coincidencia.
+- Si encuentra producto, genera un movimiento automático de ENTRADA.
+- Si no encuentra producto, deja aviso y la compra igual queda marcada como COMPRADO.
+- Si se elimina una compra que ya había impactado stock, se revierte su movimiento automático.
+- Si un pedido tiene varios ítems, se genera un movimiento por cada ítem aplicable.
+- No duplica movimientos si se vuelve a marcar como COMPRADO el mismo ítem/pedido.
+
+2) Facturación -> stock
+- Al guardar una factura/comprobante, ahora intenta impactar stock por cada ítem.
+- Regla actual:
+  - Factura / Nota de Débito / Recibo -> SALIDA de stock
+  - Nota de Crédito -> ENTRADA de stock
+- Busca el producto por:
+  - código interno exacto, o
+  - descripción exacta si hay una sola coincidencia.
+- Si encuentra producto, genera movimiento automático por ítem.
+- Si no encuentra producto, guarda la factura igual y muestra avisos de stock.
+- La factura ahora guarda también los items y el detalle interno del impacto de stock.
+
+3) Persistencia
+- Se guarda de forma atómica junto con la operación principal usando _repo_save_many(...)
+  cuando corresponde.
+- Si falla la persistencia, se restauran facturas/compras y stock en memoria.
+
+Archivos tocados:
+- gv_core_services.py
+- gv_core_facturacion.py
+- gv_core_operaciones.py
+- LEEME_PRO06_PASO6C_V45.txt
+
+Chequeo realizado:
+- compilación Python OK
+- prueba básica de servicios:
+  - compra comprada suma stock
+  - factura descuenta stock
+  - borrar compra revierte su entrada automática
+
+Importante en esta versión:
+- El vínculo automático usa coincidencia exacta por código interno o descripción exacta.
+- Si querés máxima estabilidad, conviene usar en compras/facturación el mismo código interno del producto.

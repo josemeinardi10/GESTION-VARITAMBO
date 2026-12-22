@@ -1,0 +1,27 @@
+PRO_16 REMITOS OPTIMIZACION LIMITE V115C
+
+Base: PRO_16_REMITOS_OPTIMIZACION_MAX_V115B.zip
+
+Ajustes aplicados:
+- render asincrónico por bloques para historial de remitos, entregas y auditoría cuando hay muchas filas
+- render asincrónico por bloques para lista de clientes del historial
+- caché expandida del índice de remitos:
+  - filas ya preparadas para historial
+  - filas por cliente
+  - versiones por cliente
+  - combos de remitos abiertos ya resueltos
+- reducción de firmas pesadas en entregas y auditoría usando versiones livianas
+- reutilización del índice para evitar filtrados y reconstrucciones repetidas en cada refresco
+- devolución de cache de entregas sin deep copy repetitivo
+- recálculo de costos diferido y coalescente luego de guardar/anular/eliminar movimientos de remitos
+  para sacar peso del click principal y liberar antes la UI
+
+Impacto esperado:
+- menos congelamiento al abrir Remitos
+- menos tirones al pasar a Historial
+- mejor respuesta al seleccionar remitos con muchas entregas/auditoría
+- mejor tiempo percibido al guardar, anular o eliminar remitos
+
+Validación:
+- py_compile OK
+- compileall OK

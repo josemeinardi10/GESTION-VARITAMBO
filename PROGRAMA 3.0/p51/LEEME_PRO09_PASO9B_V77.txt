@@ -1,0 +1,36 @@
+PRO_09 Paso 9B - Compras por proveedor, período y rubro
+
+Base usada:
+- PRO_09_PASO9A_ventas_cliente_producto_periodo_v76.zip
+
+Cambios incluidos:
+- Nueva acción "Reportes compras…" dentro de la pestaña Compras.
+- Reordenamiento superior de la pestaña Compras en dos filas para evitar botones cortados o pisados.
+- Nueva ventana de reportes con tres vistas:
+  1) Por proveedor
+  2) Por período
+  3) Por rubro
+- Filtros compartidos por:
+  - fecha desde / hasta
+  - proveedor
+  - rubro
+  - agrupación de período (mensual / semestral / anual)
+- Exportación Excel del reporte visible.
+
+Criterio aplicado:
+- Los reportes toman compras en estado COMPRADO.
+- Los importes salen de costo base + IVA + total proveedor ya guardado en compras.
+- El rubro se toma del catálogo de productos vinculado al ítem de compra.
+- La vista por período agrupa según el selector mensual / semestral / anual.
+
+Prueba sugerida:
+1. Abrir Compras.
+2. Verificar que arriba no quede ningún botón cortado.
+3. Entrar en "Reportes compras…".
+4. Probar las pestañas:
+   - Por proveedor
+   - Por período
+   - Por rubro
+5. Cambiar filtros de fechas, proveedor y rubro.
+6. En Por período, probar mensual / semestral / anual.
+7. Probar "Exportar Excel".

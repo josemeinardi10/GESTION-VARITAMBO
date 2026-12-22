@@ -1,0 +1,16 @@
+PRO_16 CHEQUES PASO 6 - Validación de origen de datos y defensa contra ruta local equivocada
+
+Qué se hizo:
+- se agregó diagnóstico visible en la UI de Cheques terceros y Cheques propios
+- ahora muestra: origen actual (LOCAL/COMPARTIDA), ruta efectiva usada, estado de acceso y última lectura correcta
+- si la ruta parece local, si no responde, o si existe un archivo local “sombra”, lo avisa en la propia pestaña
+- se preserva en estado la última lectura correcta para poder verla aunque después falle la ruta
+- se amplió el diagnóstico interno de rutas de Cheques para diferenciar:
+  - configuración compartida activa
+  - ruta efectiva actual
+  - carpeta general calculada
+
+Resultado esperado:
+- se ve claramente qué archivo está usando Cheques
+- se detecta más fácil si una PC cliente está mirando una ruta local en vez de la compartida
+- si la ruta compartida falla, queda visible el estado de acceso y la última lectura correcta

@@ -1,0 +1,25 @@
+PRO_09 Paso 9D - stock y costos gerenciales
+
+Base utilizada:
+- PRO_09_PASO9C_caja_bancos_completos_v78.zip
+
+Incluye:
+- Nuevo botón "Gerencial stock/costos…" en Productos.
+- Reordenamiento de acciones de Productos en dos filas para evitar botones cortados o pisados.
+- Nueva ventana de análisis gerencial con 4 vistas:
+  1) Resumen ejecutivo
+  2) Por producto
+  3) Por rubro
+  4) Variación de costos
+- Filtros por fecha, rubro y estado (activos / todos).
+- Exportación Excel del reporte activo.
+
+Criterio aplicado:
+- Resumen ejecutivo: indicadores consolidados de stock, valorización, margen estimado, ventas/compras del período, cobertura/rotación aproximadas y alertas.
+- Por producto: stock actual, valor de stock, costo, precio, ventas/compras del período, rotación, cobertura y alertas.
+- Por rubro: agregación gerencial de stock, valor, margen, ventas/compras, rotación y alertas.
+- Variación de costos: compara costo promedio del período con costo promedio actual y costo de reposición actual.
+
+Notas:
+- La rotación y la cobertura son aproximadas, calculadas sobre movimientos del período y stock promedio aproximado.
+- Se respeta la lógica aprobada existente de productos, stock, compras, facturación y reportes previos.

@@ -1,0 +1,20 @@
+PRO_11 Paso 11E - seguridad operativa
+
+Incluye:
+- Seguridad operativa en menú Datos.
+- Política configurable:
+  * máximos intentos fallidos
+  * minutos de bloqueo
+  * minutos de inactividad para revalidación
+  * confirmación de clave en operaciones sensibles
+- Bloqueo temporal por intentos fallidos al cambiar usuario / revalidar usuario.
+- Confirmación de clave actual para operaciones sensibles.
+- Exportación TXT / JSON / ZIP del estado de seguridad.
+- Nueva colección seguridad_operativa.json integrada al backend.
+
+Pruebas sugeridas:
+1) Ir a Datos > Seguridad operativa…
+2) Cambiar política y guardar.
+3) Crear o cambiar usuario con una clave errónea repetidas veces para probar bloqueo temporal.
+4) Probar reset de clave / eliminar usuario / eliminar rol y confirmar clave del usuario actual.
+5) Exportar seguridad operativa.

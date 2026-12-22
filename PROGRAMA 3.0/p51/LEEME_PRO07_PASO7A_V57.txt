@@ -1,0 +1,14 @@
+PRO_07 - PASO 7A - PADRON Y DATOS FISCALES
+
+Hecho en esta versión:
+- validación local de CUIT con dígito verificador
+- formateo automático de CUIT en clientes y proveedores
+- condición fiscal ampliada y visible en clientes y proveedores
+- botón de validación fiscal en clientes y proveedores
+- preserva email y condición fiscal al seleccionar/guardar
+- al cambiar el CUIT de un cliente, migra resúmenes, recibos y facturas al nuevo CUIT
+- al cambiar el CUIT de un proveedor, migra su detalle interno al nuevo CUIT
+- facturación ahora bloquea la emisión si el cliente seleccionado tiene datos fiscales inválidos
+- PROVEEDORES.xlsx ahora incluye columna CONDICION IVA
+
+Base usada: PRO_06_PASO6D_precio_usd_en_pesos_v56.zip

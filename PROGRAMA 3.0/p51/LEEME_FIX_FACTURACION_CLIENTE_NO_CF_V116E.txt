@@ -1,0 +1,17 @@
+Ajuste V116E - Facturación cliente seleccionado no debe caer en Consumidor Final
+
+Causa encontrada:
+- Si el combo mostraba un cliente real pero en ese momento la lista de clientes no resolvía la fila,
+  la resolución usaba como fallback el snapshot anterior.
+- Si ese snapshot anterior era CONSUMIDOR FINAL, el sistema podía conservar ese fallback viejo y
+  terminar emitiendo/guardando la factura como consumidor final.
+
+Corrección aplicada:
+- En la resolución del cliente desde el texto del combo, si el fallback viejo era Consumidor Final,
+  ahora se reemplaza por el nombre y CUIT visibles del combo seleccionado.
+- Se fortalece la validación antes de emitir: si el texto elegido no coincide con el cliente resuelto,
+  la emisión se frena en vez de facturar mal.
+
+Objetivo:
+- Que al seleccionar un cliente real como "RIBONE MARIA CAROLINA | CUIT: 27-22186437-4"
+  no vuelva a caer silenciosamente en CONSUMIDOR FINAL.

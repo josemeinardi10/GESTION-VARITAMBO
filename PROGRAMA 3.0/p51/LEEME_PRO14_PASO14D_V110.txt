@@ -1,0 +1,15 @@
+PRO_14 Paso 14D V110
+
+Incluye visualización común de archivos generados desde cualquier PC.
+
+Nuevo menú:
+Datos -> Archivos compartidos -> Visualización común de archivos…
+
+Permite:
+- ver archivos registrados en backend
+- filtrar por tipo, entidad y texto
+- limitar a compartidos o existentes
+- abrir archivo seleccionado
+- abrir carpeta contenedora
+- abrir metadato JSON
+- ver PC origen, estado y rutas

@@ -1,0 +1,8 @@
+PRO_05 Paso 5I - Ajuste V16
+
+Cambio aplicado:
+- En el PDF de pedidos de compras, las columnas Descripción y Obs ahora usan Paragraph de ReportLab con salto de línea y ajuste automático dentro de la celda.
+- Se ajustaron anchos y paddings para evitar que textos largos se salgan de la celda y pisen columnas vecinas.
+
+Archivo tocado:
+- gv_core_services.py

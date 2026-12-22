@@ -1,0 +1,5 @@
+PRO_06 Paso 6B V40
+
+- Centrada la ventana de movimientos de stock sobre el programa principal.
+- Boton visible y explicito: "Confirmar y guardar".
+- Sin cambios en logica de stock.

@@ -1,0 +1,30 @@
+PRO_16 FIX V118X - SPLASH / LOGO EN PC CLIENTE
+
+Base usada:
+- PRO_16_FIX_V118W_LISTAS_SIN_RECURSION_LOGIN.zip
+
+Problema observado:
+- En la PC cliente la pantalla de carga aparecia con el degradado azul generico, sin el logo/imagen de VARITAMBO que si aparecia en la PC servidor.
+
+Causa probable:
+- El splash exacto depende de archivos PNG externos, especialmente:
+  - pro15c_splash_bg_v111g.png
+  - pro15c_splash_bg_v111f.png
+  - pro15c_splash_bg_v111e.png
+  - logo_varitambo_splash_exacto.png
+- En la PC cliente esos archivos podian no encontrarse en la misma ruta donde se ejecutaba el programa o no estar incluidos al armar/copiar el paquete.
+
+Correccion aplicada:
+- ruta_recurso() ahora busca recursos de forma mas robusta en:
+  - carpeta de datos BASE_DIR
+  - carpeta del programa APP_DIR
+  - carpeta temporal de PyInstaller sys._MEIPASS
+  - carpeta actual
+  - carpeta del archivo .py
+  - subcarpetas assets, imagenes, img, recursos, resources
+- El splash ahora prueba fondos anteriores por compatibilidad.
+- Si no encuentra el fondo exacto, intenta dibujar el logo_varitambo_splash_exacto.png sobre el degradado.
+- Si tampoco encuentra el logo, al menos dibuja el texto VARITAMBO / Gestor Comercial para que no quede vacio sin marca.
+
+Verificacion:
+- Compilacion sintactica completa de todos los .py sin errores.

@@ -1,0 +1,19 @@
+PRO_16 - CLIENTES OPTIMIZACION MAXIMA V117G
+
+Base usada:
+- PRO_16_CLIENTES_MENU_CONTEXTUAL_FIX_V117F.zip
+
+Ajustes principales:
+- debounce de búsqueda en Clientes
+- cache de blobs de búsqueda por cliente
+- cache de resultados filtrados por firma de datos + texto + modo
+- warmup de cache al abrir la pestaña y al volver a entrar a Clientes
+- refresco diferido al escribir, para no repintar la grilla en cada tecla
+- invalidación de cache al agregar / guardar / eliminar
+- mantenimiento del render incremental ya existente
+- indicador de cantidad visible / total
+- se mantiene barra con submenús y menú contextual con clic secundario
+
+Objetivo:
+- que Clientes responda más liviano y estable con muchos registros
+- reducir repintados y trabajo repetido al filtrar

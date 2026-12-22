@@ -1,0 +1,9 @@
+PRO_16 CHEQUES PASO 1A AUTOREFRESH V116J
+
+Corrección aplicada:
+- Se corrigió el error UnboundLocalError en _on_notebook_tab_changed_pro15d.
+- La variable active ahora se inicializa siempre antes de evaluar la pestaña activa.
+- Esto evita que falle el cambio de pestañas cuando aún no existe _date_picker_windows o cuando la UI está en arranque.
+
+Objetivo mantenido:
+- Seguir con la autocarga automática de Cheques terceros y propios al abrir y al entrar a la pestaña, sin requerir "Mostrar todos" ni "Refrescar".

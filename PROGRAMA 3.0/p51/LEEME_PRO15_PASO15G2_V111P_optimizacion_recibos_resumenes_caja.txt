@@ -1,0 +1,22 @@
+PRO_15 Paso 15G.2 - Optimización profunda de Recibos / Resúmenes / Caja
+Build: V111P
+
+Incluye:
+- cache seguro del cálculo de resúmenes por cliente
+- render por bloques en:
+  * items de Resúmenes de cuenta
+  * historial PDF de Resúmenes de cuenta
+  * historial de Recibos
+  * pagos actuales de Recibos
+  * grilla principal de Caja
+- refresco de comprobantes disponibles en Recibos con carga masiva en Listbox
+- mantenimiento de selección en las grillas al refrescar
+- eliminación de items de Resúmenes por ID real del item
+- invalidación automática de cache al guardar Resúmenes, Recibos y Caja
+- medición de rendimiento de los nuevos puntos optimizados
+
+Objetivo:
+- menos microcuelgues en historiales y grillas grandes
+- menos recálculo repetido de saldos y resúmenes
+- mejor fluidez al operar Recibos / Resúmenes / Caja
+- mantener la lógica funcional existente sin cambios visibles de comportamiento

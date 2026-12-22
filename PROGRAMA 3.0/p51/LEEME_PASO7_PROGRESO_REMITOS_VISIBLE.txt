@@ -1,0 +1,22 @@
+VARITAMBO PC - PASO 7: VENTANA DE PROGRESO TEMPRANA PARA REMITOS
+
+CAMBIO
+- La ventana de progreso de remitos se crea y dibuja antes de iniciar las validaciones y el cálculo del remito.
+- La misma ventana se reutiliza durante el guardado del backend y la generación del PDF en segundo plano.
+- Se registran errores si no se puede abrir la ventana.
+- La barra es indeterminada: no muestra porcentajes inventados.
+
+IMPORTANTE / ALCANCE
+- Este paso afecta al flujo de guardar remitos. No modifica todavía el flujo completo de órdenes de servicio, recibos ni todas las etapas de facturación.
+- Las validaciones y algunos cálculos previos siguen ejecutándose en el hilo principal; si esos cálculos o una consulta de validación tardan, la ventana quedará visible pero puede dejar de animarse temporalmente. Este paso mejora que la ventana aparezca desde el inicio, pero no constituye aún la refactorización completa de todas las operaciones a segundo plano.
+- No se validó contra PostgreSQL real ni en una PC Windows de usuario. Se recomienda probar en copia de datos.
+
+CÓMO APLICAR / PROBAR
+1. Extraer el ZIP en una carpeta nueva.
+2. Para ejecutar desde código, usar el procedimiento habitual del proyecto (01_PROBAR_DESDE_CODIGO.bat).
+3. Si se usa un EXE, hay que reconstruirlo desde esta copia con 02_GENERAR_EXE_CON_ICONO.bat y probar el EXE recién generado. Un EXE anterior no incorpora cambios del código fuente.
+4. Probar con un remito de prueba y comprobar que la ventana aparezca antes de iniciar la operación.
+5. No probar primero con datos reales importantes.
+
+BASE
+Se conserva el contenido del ZIP de paso 6, incluida la corrección previa de facturación desde resumen que estaba en la base.

@@ -1,0 +1,5 @@
+PRO_05 Paso 5H - Fix V8
+
+- Corregido error al editar recibo: en svc_recibo_editar() la traza usaba la variable num, que no existia en ese contexto.
+- Ahora registra el numero correcto del recibo editado usando recibo_num.
+- No cambia el comportamiento visible del usuario; solo evita el NameError al guardar la edicion.

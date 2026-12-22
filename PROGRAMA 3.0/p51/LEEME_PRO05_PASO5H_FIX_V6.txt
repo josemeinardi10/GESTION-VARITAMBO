@@ -1,0 +1,11 @@
+PRO_05 Paso 5H - FIX V6
+
+Cambios:
+- En PostgreSQL, recibos y resumenes se persisten como patch por cliente usando jsonb_set(...) dentro de save_many(...).
+- Se agrega lock_timeout local de 3s y statement_timeout local de 15s para evitar cuelgues indefinidos por locks.
+- _repo_save_many ya no pisa self.recibos/self.resumenes con el patch liviano despues de persistir.
+
+Objetivo:
+- evitar que Guardar recibo reescriba toda la coleccion resumenes al tocar un solo cliente
+- mantener save_many(...) atomico
+- sostener UI fina y la misma conducta visible

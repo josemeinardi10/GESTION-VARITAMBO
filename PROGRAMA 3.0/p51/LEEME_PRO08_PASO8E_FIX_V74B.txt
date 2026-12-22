@@ -1,0 +1,16 @@
+PRO_08 Paso 8E - FIX V74B
+
+Corrección aplicada sobre la entrega anterior del Paso 8E.
+
+Problema corregido:
+- la ventana "Reportes de costos y stock" fallaba al abrir por uso inválido de pady=(0, 10) en constructores tk.Frame
+- en Tkinter ese formato no es válido para Frame y generaba:
+  TclError: bad screen distance "0 10"
+
+Ajuste realizado:
+- se corrigieron los tk.Frame afectados
+- el espaciado quedó movido a pack(..., pady=(0,10)) donde correspondía
+- no se cambió la lógica funcional de los reportes
+
+Base de trabajo:
+- misma base del Paso 8E anterior, corrigiendo solo esta falla de UI

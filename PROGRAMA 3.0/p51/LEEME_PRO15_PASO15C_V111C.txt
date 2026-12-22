@@ -1,0 +1,18 @@
+PRO_15 PASO 15C V111C
+
+Incluye:
+- pantalla de carga estilo comercial premium
+- uso del logo oficial exacto de VARITAMBO, sin deformar
+- barra de progreso y textos de estado de carga
+- integración con la cola de arranque diferido
+- cierre automático de la pantalla de carga al quedar listo el sistema
+- corrección estructural: la ejecución principal del programa ahora queda al final del archivo para que también apliquen los parches agregados al final, incluyendo PRO_15 Paso 15B y este Paso 15C
+- nuevo recurso: logo_varitambo_splash_exacto.png
+
+Cómo probar:
+1) Ejecutar el programa.
+2) Verificar que primero aparezca la pantalla de carga azul premium.
+3) Verificar que el logo mantenga la proporción correcta.
+4) Verificar que avance la barra y cambien los textos.
+5) Verificar que luego se abra la ventana principal sin romper módulos.
+6) Probar listas, clientes, proveedores, facturación, productos y multi-PC.

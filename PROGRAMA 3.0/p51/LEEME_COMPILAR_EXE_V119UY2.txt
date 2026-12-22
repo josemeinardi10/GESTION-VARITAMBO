@@ -1,0 +1,42 @@
+GESTION VARITAMBO - COMPILACION EXE CON ICONO - V119UY2
+
+Base funcional usada:
+PRO_16_FIX_V119UX2_CLIENTES_ARCA_ENDPOINT_FALLBACK.zip
+
+Cambio incluido para empaquetado:
+V119UY2 agrega compatibilidad del lanzador sistema.py con PyInstaller.
+Cuando el programa esta congelado como EXE, sistema.py ya no intenta lanzar:
+    GestionVaritambo.exe gestorfacturaa_pro03_paso3d.py
+porque un EXE de PyInstaller no es un interprete Python normal.
+En EXE ejecuta el programa principal de forma embebida y mantiene el backup pre-arranque.
+
+ORDEN RECOMENDADO:
+
+1) Descomprimir este ZIP en una carpeta simple, por ejemplo:
+   C:\GestionVaritambo_EXE_V119UY2
+
+2) Ejecutar:
+   00_CREAR_VENV_E_INSTALAR_DEPENDENCIAS.bat
+
+3) Probar desde codigo:
+   01_PROBAR_DESDE_CODIGO.bat
+
+4) Si desde codigo abre bien, generar EXE:
+   02_GENERAR_EXE_CON_ICONO.bat
+
+5) Probar EXE:
+   03_PROBAR_EXE_GENERADO.bat
+
+El EXE queda en:
+   dist\GestionVaritambo\GestionVaritambo.exe
+
+IMPORTANTE:
+- No poner certificados AFIP dentro de la carpeta del programa.
+- afip_config.json, data_backend_config.json, backups y datos siguen en:
+  %AppData%\GestionVaritambo
+- Para PC cliente y servidor, mantener data_backend_config.json apuntando al mismo PostgreSQL.
+- Si el EXE no abre, revisar:
+  %AppData%\GestionVaritambo\LOGS\CRASH
+
+SIGUIENTE PASO DESPUES DE VALIDAR EL EXE:
+Armar instalador profesional con Inno Setup: asistente siguiente/siguiente, licencia, acceso directo, icono y desinstalador.

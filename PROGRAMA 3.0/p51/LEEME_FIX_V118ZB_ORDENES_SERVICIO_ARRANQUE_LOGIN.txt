@@ -1,0 +1,20 @@
+PRO_16 FIX V118ZB
+
+Cambio:
+- Corrige bloqueo antes del login introducido por la pestaña nueva de Órdenes de servicio.
+
+Causa:
+- La versión V118ZA instalaba Órdenes de servicio al engancharse en la creación de Facturación.
+- Durante el arranque inicial, Facturación está diferida por PRO15B, pero Órdenes de servicio se creaba igual y podía cargar datos/grillas antes de mostrar usuario y contraseña.
+
+Corrección:
+- Órdenes de servicio ya no se crea ni carga datos durante pre-login.
+- Se marca como pendiente y se crea automáticamente después de login correcto.
+- También se evita refrescar combos de clientes de Órdenes antes del login.
+
+Mantiene:
+- Nueva sección Órdenes de servicio.
+- Campo Observaciones.
+- PDF.
+- Historial con vista interna.
+- Autocompletado de descripción de repuesto desde Productos cuando el código existe.

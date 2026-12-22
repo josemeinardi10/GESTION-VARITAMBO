@@ -1,0 +1,12 @@
+PRO_12 Paso 12D FIX V97H
+
+Se corrige el aviso de permisos que aparecía antes del login inicial.
+
+Causa:
+- algunos módulos disparaban acciones automáticas al iniciar
+- los permisos finos ya estaban activos
+- eso mostraba advertencias antes de autenticar
+
+Ajuste aplicado:
+- los permisos finos no se evalúan ni muestran avisos hasta que el login inicial quede validado
+- después del login, la lógica de permisos sigue funcionando normal

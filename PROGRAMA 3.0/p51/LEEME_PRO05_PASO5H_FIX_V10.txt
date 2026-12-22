@@ -1,0 +1,12 @@
+PRO_05 Paso 5H - Fix V10
+
+Cambio realizado:
+- Al eliminar un resumen de cuenta (aunque no sea el último):
+  - se eliminan automáticamente todos los ítems relacionados a ese resumen
+  - los recibos vinculados al resumen eliminado se reasignan como impacto directo de cuenta corriente
+  - se recalcula la cadena de resúmenes posteriores para que el saldo actual quede actualizado siempre
+- La UI ahora informa este comportamiento al confirmar la eliminación.
+
+Archivos tocados:
+- gv_core_services.py
+- gv_core_ctacte.py

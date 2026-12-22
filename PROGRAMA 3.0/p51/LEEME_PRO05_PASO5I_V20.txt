@@ -1,0 +1,14 @@
+PRO_05 Paso 5I - ajuste V20
+
+Cambio aplicado:
+- cuando se modifica el monto de un cheque de terceros vinculado a un recibo de cliente,
+  ahora el cambio impacta también en el resumen de cuenta del cliente.
+
+Detalle técnico:
+- si el recibo afectado estaba aplicado como RECIBO directo, se ajusta saldo_base
+- si el recibo afectado ya estaba aplicado dentro de un RESUMEN, se reconstruye la cadena
+  de resúmenes desde el primer resumen afectado para actualizar totales y saldo actual
+- se reaprovecha la misma lógica también al editar un recibo ya aplicado a resumen
+
+Archivos tocados:
+- gv_core_services.py

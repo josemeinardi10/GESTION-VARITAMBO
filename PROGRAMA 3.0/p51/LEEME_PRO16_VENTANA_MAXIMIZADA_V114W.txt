@@ -1,0 +1,10 @@
+PRO_16 - FIX V114W
+
+Ajuste realizado:
+- corrección del arranque para que la ventana principal se fuerce a estado maximizado real
+- se reaplica al cerrar splash, al abrir login y al finalizar login
+- mantiene barra de título y barra de tareas visibles
+- no usa pantalla completa total
+
+Archivo principal tocado:
+- gestorfacturaa_pro03_paso3d.py

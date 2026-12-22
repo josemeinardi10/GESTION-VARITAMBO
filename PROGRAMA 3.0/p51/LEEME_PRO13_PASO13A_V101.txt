@@ -1,0 +1,16 @@
+PRO_13 Paso 13A - conexión multi-PC a base central
+
+Incluye:
+- diagnóstico de conexión multi-PC para PostgreSQL central
+- advertencia explícita si el host configurado es localhost, 127.0.0.1 o nombre local de la misma PC
+- exportación de perfil de conexión a JSON
+- importación de perfil de conexión desde JSON
+- backend de datos mejorado con validación multi-PC y reporte de despliegue ampliado
+- panel Backend de datos ampliado sin tocar ni recortar módulos existentes
+
+Uso básico:
+1. Abrir Datos > Backend y pruebas > Backend de datos…
+2. Configurar PostgreSQL central
+3. Ejecutar Diagnóstico multi-PC
+4. Exportar perfil de conexión para copiarlo a otra instalación
+5. En la otra PC usar Importar perfil de conexión

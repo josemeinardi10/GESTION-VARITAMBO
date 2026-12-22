@@ -1,0 +1,36 @@
+PROGRAMA GESTION 4
+PRO_12 Paso 12A - Login al iniciar
+Versión: V94
+
+BASE USADA
+- PRO_11_PASO11F_v93b_menu_datos_submenus.zip
+
+OBJETIVO CERRADO EN ESTE PASO
+- Al abrir el programa, ahora se exige inicio de sesión con usuario y clave.
+- Se reutilizan los usuarios existentes del sistema.
+- Se mantiene compatibilidad con roles, permisos, auditoría, concurrencia y seguridad operativa ya aprobadas.
+- El último usuario validado queda sugerido al abrir, pero igualmente se pide clave real.
+
+INCLUYE
+1) Login inicial obligatorio al abrir el programa.
+2) Selector de usuario activo + ingreso de clave.
+3) Preselección del último usuario validado guardado en sesión.
+4) Bloqueo de ingreso si el usuario quedó bloqueado por política de seguridad.
+5) Registro de eventos de login inicial correcto, fallido, bloqueado o cancelado en auditoría.
+6) Aplicación del usuario autenticado al contexto operativo real del sistema.
+7) Refresco de roles, permisos, menús y sesión activa luego del login.
+
+COMO PROBAR
+1) Abrir el programa.
+2) Verificar que antes de usar el sistema aparezca la ventana "Inicio de sesión".
+3) Ingresar con un usuario existente y su clave.
+4) Confirmar que el sistema abra normalmente y que el título superior muestre el usuario autenticado.
+5) Ir a Datos -> Usuarios / Roles y permisos y verificar que siga respetando el rol del usuario autenticado.
+6) Cerrar y volver a abrir el programa: debe volver a pedir login, dejando sugerido el último usuario validado.
+7) Probar clave incorrecta: debe rechazar el ingreso y mantener el login abierto.
+8) Si se supera la política de intentos fallidos, debe informar bloqueo según seguridad operativa.
+9) Revisar Auditoría por usuario para confirmar los eventos LOGIN_INICIAL_OK / FALLIDO / BLOQUEADO / CANCELADO.
+
+NOTA OPERATIVA
+- En este paso se priorizó login real al abrir.
+- No se habilitó ingreso automático sin clave.

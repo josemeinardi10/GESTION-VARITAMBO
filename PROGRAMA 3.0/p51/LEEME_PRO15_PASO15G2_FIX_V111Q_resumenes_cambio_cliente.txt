@@ -1,0 +1,16 @@
+PRO_15 Paso 15G.2 FIX V111Q
+
+Corrección puntual en Resúmenes de cuenta.
+
+Problema corregido:
+- al seleccionar un cliente y luego cambiar a otro, la grilla de ítems y el historial de resúmenes seguían mostrando los datos del primer cliente.
+
+Causa:
+- la resolución de cliente seleccionado priorizaba res_sel_norm anterior aunque el combo ya mostrara otro cliente.
+
+Ajuste realizado:
+- ahora la selección de Resúmenes prioriza siempre el texto actual del combo.
+- recién si el combo no aporta una clave válida, usa la clave previa como fallback.
+
+Impacto esperado:
+- al cambiar de cliente, los ítems y PDFs/historial deben corresponder al cliente nuevo.

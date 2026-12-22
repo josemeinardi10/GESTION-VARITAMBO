@@ -1,0 +1,15 @@
+PRO_15 Paso 15B V111B
+
+Optimización profunda de arranque sin romper la lógica aprobada.
+
+Incluye:
+- diferimiento seguro de tareas pesadas de inicio
+- render inicial progresivo
+- creación diferida de Presupuestos, Facturación y Productos
+- refrescos visuales iniciales diferidos
+- inicio diferido de auto-refresh y detector remoto multi-PC
+
+Objetivo:
+- que la ventana quede usable antes
+- reducir congelamiento al abrir
+- mantener intactos módulos, backend, AFIP y multi-PC

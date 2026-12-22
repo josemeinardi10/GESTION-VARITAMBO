@@ -1,0 +1,26 @@
+PRO_16_FIX_V119UI2_PDFS_COMPARTIDOS_MULTIPC_SIN_DEMORAR_ARRANQUE
+
+Base usada: PRO_16_FIX_V119UH2_POSTGRES_TOLERANTE_SIN_DEMORAR_ARRANQUE.zip
+
+Cambio único:
+Recupera apertura de PDFs compartidos multi-PC desde PC cliente sin demorar el arranque ni la apertura inicial de Facturación.
+
+Criterio técnico:
+- No se copió V119UI completo a ciegas.
+- Se agregó resolución liviana de rutas de PDFs/archivos generados.
+- Primero prueba la ruta original.
+- Luego reconstruye candidatos sobre la carpeta compartida actual usando marcadores conocidos como PDFS, FACTURAS, REMITOS, ORDENES, RESUMENES, RECIBOS y PRESUPUESTOS.
+- La búsqueda por nombre dentro de la carpeta compartida se ejecuta solamente cuando el usuario realiza una acción explícita de abrir, imprimir o enviar un PDF.
+- No se hacen escaneos de carpeta compartida durante el arranque.
+- No se hacen escaneos masivos durante la carga de Facturación.
+
+Logs nuevos:
+LOGS/CRASH/pdf_resolver_v119ui2.txt
+
+Se mantiene:
+- Arranque rápido de V119UG/V119UH2.
+- PostgreSQL tolerante sin demorar arranque de V119UH2.
+- Sincronización automática ya funcional.
+- Supervisor pasivo y backup automático pre-arranque.
+
+No modifica datos, facturas, remitos, órdenes, stock, caja, resúmenes, cheques ni backend por sí solo.

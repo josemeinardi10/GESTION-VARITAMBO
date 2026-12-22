@@ -1,0 +1,25 @@
+V07 - App móvil / tablet: PDF con firma e integración controlada
+
+Base: PRO_20_OS_MEMORIA_MULTIPC_POSTGRES_APP_MOVIL_V06_FIX_LAYOUT_ANDROID.zip
+
+Cambios principales:
+- Panel Móvil mantiene auto-refresco real validado en V05/V06.
+- Agrega botones en el panel Móvil:
+  * Generar PDF firma
+  * Abrir PDF
+  * Ver firma
+  * Aplicar stock/CC
+- El PDF se genera desde el programa de PC con los datos sincronizados desde Android/tablet.
+- Si el documento trae firma en base64 desde la app, se inserta como imagen en el PDF.
+- Los PDFs se guardan en una carpeta PDF_APP_MOVIL dentro de la carpeta de datos del programa si está disponible.
+- El botón Aplicar stock/CC trabaja con confirmación:
+  * Aplica salida de stock para ítems vinculados a Productos.
+  * Avisa los ítems manuales/no encontrados que no descuentan stock.
+  * Pregunta si también se debe impactar en cuenta corriente/resumen del cliente.
+  * Marca el documento como definitivo e integrado para evitar duplicar impactos.
+
+Notas de seguridad:
+- No se toca la app Android en esta versión; no hace falta recompilarla.
+- La API se mantiene compatible con la V06.
+- Para usar en producción, primero probar con documentos PRUEBA APP MOVIL - NO USAR.
+- La numeración móvil se conserva como referencia operativa en esta etapa para evitar duplicados offline.

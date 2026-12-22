@@ -1,0 +1,21 @@
+PRO_16 FIX V118ZG
+
+Cambio:
+- Órdenes de servicio > formulario e historial.
+
+Mejoras agregadas:
+- Se agregó un indicador visible de modo:
+  - "Modo nueva orden"
+  - "Modo edición: OS-xxxxxx - Cliente"
+- Desde Historial, el botón ahora dice "Modificar en formulario" para que quede claro que carga la orden para editarla.
+- Doble clic sobre una orden del historial también la carga al formulario.
+- Se agregó botón "Nueva orden / cancelar edición" arriba del formulario.
+- El botón de limpieza ahora dice "Nueva orden / limpiar".
+- Al cargar una orden desde historial, queda claro que estás editando esa orden y no creando una nueva.
+- Al guardar una orden cargada desde historial, mantiene la lógica segura ya implementada: revierte stock anterior y aplica el nuevo sin duplicar movimientos.
+
+Base usada:
+- PRO_16_FIX_V118ZF_ORDENES_SERVICIO_PDF_CARPETA_COMPARTIDA.zip
+
+Verificación:
+- Compilación sintáctica completa de todos los .py sin errores.

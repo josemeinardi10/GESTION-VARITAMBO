@@ -1,0 +1,11 @@
+PRO_05 Paso 5I - Ajuste listas v27
+
+Cambios:
+- El aislamiento por doble clic en listas ya no reordena ni recompone miles de filas.
+- Ahora muestra una vista aislada liviana del producto seleccionado sobre la misma pestaña.
+- "Mostrar todos" vuelve de forma inmediata sin reconstruir la grilla cuando solo había una vista aislada.
+- Columna PRECIO AL PÚBLICO con amarillo clarito.
+- Columna c/IVA con amarillo más oscuro.
+
+Archivo tocado:
+- gestorfacturaa_pro03_paso3d.py

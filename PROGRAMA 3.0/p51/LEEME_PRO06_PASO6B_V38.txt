@@ -1,0 +1,16 @@
+PRO_06 Paso 6B - stock básico
+
+Cambios principales:
+- nueva colección stock_movimientos persistida en backend activo
+- stock actual calculado por producto
+- movimientos manuales de entrada, salida y ajuste
+- vista de movimientos por producto
+- eliminación de movimientos con recálculo del stock
+- columna Stock actual en Productos
+
+Archivos tocados:
+- gv_core_config.py
+- gv_data_repositories.py
+- gv_data_backend.py
+- gv_core_services.py
+- gestorfacturaa_pro03_paso3d.py

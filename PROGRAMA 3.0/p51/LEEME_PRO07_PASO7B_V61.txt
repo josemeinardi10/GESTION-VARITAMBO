@@ -1,0 +1,17 @@
+PRO_07 - PASO 7B - comprobantes electrónicos (v61)
+
+Hecho en esta versión:
+- Historial de facturación con columnas Estado y Vto. CAE.
+- Persistencia de estado del comprobante, resultado AFIP, reproceso, observaciones y eventos.
+- Persistencia del comprobante asociado para Notas de Crédito / Débito.
+- Botón "Usar selec. como asociado" para tomar una factura del historial y cargarla en el bloque asociado.
+- Combo de tipos ampliado para incluir comprobantes C además de A/B/M.
+- Mensaje final de emisión con estado, resultado AFIP, CAE y vencimiento.
+
+Alcance de este paso:
+- Facturas.
+- Notas de crédito.
+- Notas de débito.
+- CAE / autorización.
+- Vencimientos.
+- Estados del comprobante.

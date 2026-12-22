@@ -1,0 +1,7 @@
+PRO_08 Paso 8A ajuste V67
+
+- En Facturación se agregan opciones manuales de impacto comercial.
+- Si la condición de venta es Cuenta Corriente, se puede elegir si impacta o no en Resumen/Cuenta Corriente.
+- Si la condición de venta es distinta de Cuenta Corriente, se puede elegir si impacta o no en Caja.
+- El comprobante guarda las banderas impactar_ctacte e impactar_caja dentro del registro.
+- Si la opción está desactivada, la venta queda sin impacto comercial automático pero conserva stock, costo y resto del circuito fiscal.

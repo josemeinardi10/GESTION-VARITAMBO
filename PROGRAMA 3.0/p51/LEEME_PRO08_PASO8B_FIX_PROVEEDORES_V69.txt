@@ -1,0 +1,12 @@
+PRO_08 Paso 8B - Fix v69
+
+Corrección aplicada sobre la base v68.
+
+Ajustes:
+- Se restauró la grilla/lista de proveedores dentro de la pestaña Proveedores.
+- Se reforzó la recarga de la lista tomando los registros desde self.proveedores y, si hace falta, desde provdb['proveedores'].
+- Se corrigió el panel izquierdo para que no se colapse visualmente y oculte la lista.
+- Se agregó scrollbar vertical a la lista de proveedores.
+
+Base de origen:
+- PRO_08_PASO8B_compras_impacto_total_v68.zip

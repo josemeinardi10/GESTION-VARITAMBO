@@ -1,0 +1,29 @@
+PRO_05 - PASO 5J - V32
+
+Base:
+- PRO_05_PASO5I_arranque_listas_reversion_estable_v31.zip
+
+Objetivo de este ajuste:
+- limpieza técnica final sin cambiar comportamiento visible
+- reducir dependencias cruzadas entre servicios y backend
+- preparar mejor la base para modularización futura
+
+Cambios aplicados:
+1) gv_data_backend.py
+- se centralizó la normalización de payloads de colecciones en helpers internos
+- se centralizó la sincronización de runtime luego de save_many(...)
+- se centralizó la resincronización legacy Excel por colección
+- se mantuvo el mismo comportamiento funcional, pero con menos duplicación interna
+
+2) gv_core_services.py
+- se centralizó la ejecución segura de callbacks UI con after_idle(...) en un helper común
+- los refrescos de caja, cheques, cheques propios, proveedores, compras y facturación ahora reutilizan el mismo mecanismo
+- se redujo duplicación de lógica repetida de refresco UI
+
+Chequeo realizado:
+- compilación Python OK
+
+Resultado esperado:
+- misma UI visible
+- misma operatoria
+- base interna más limpia para seguir con modularización fuerte en pasos posteriores

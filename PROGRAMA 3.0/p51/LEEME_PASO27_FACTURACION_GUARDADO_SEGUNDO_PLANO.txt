@@ -1,0 +1,19 @@
+PASO 27 - FACTURACION: PDF Y GUARDADO EN SEGUNDO PLANO
+
+Base: PASO 26 validado por el usuario.
+
+Cambio:
+- Se conserva el flujo actual de solicitud de CAE y su ventana de progreso.
+- Luego de recibir la respuesta de ARCA/AFIP, la generación del PDF y la persistencia del comprobante pasan a un hilo de trabajo.
+- La ventana de progreso se actualiza mediante una cola y callbacks programados en el hilo principal de Tkinter.
+- El refresco de historial, cachés, vista de sincronización y aviso final se realiza al recibir el resultado en el hilo principal.
+- Si falla el PDF, se conserva el comportamiento de intentar guardar la factura sin PDF y se informa al usuario.
+- Si falla el guardado, se escribe FAC_STORE_ERROR_TRACE.txt y se informa al usuario.
+- Si la emisión ante ARCA/AFIP falla, se mantiene el manejo previo de errores y cola de pendientes.
+
+Validación técnica realizada en la preparación del ZIP:
+- Compilación sintáctica de todos los archivos Python.
+- Pruebas de regresión del núcleo.
+- Integridad del archivo ZIP.
+
+Nota: estas comprobaciones no sustituyen una prueba real de emisión contra la configuración fiscal y PostgreSQL del equipo. Probar primero con el procedimiento habitual y conservar una copia de seguridad de PASO 26.

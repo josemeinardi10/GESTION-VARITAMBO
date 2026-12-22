@@ -1,0 +1,19 @@
+PRO_16 FIX V118ZD
+
+Base usada:
+- PRO_16_FIX_V118ZC_ORDENES_SERVICIO_IMPACTO_STOCK.zip
+
+Cambios:
+1) Órdenes de servicio > Detalle de repuestos
+- Si el código de un repuesto autocompletó la descripción desde Productos y luego se borra o modifica ese código, también se borra la descripción correspondiente al código anterior.
+- Si la descripción fue escrita manualmente o fue modificada a mano, no se borra automáticamente.
+- Si el nuevo código existe en Productos, se completa la descripción del nuevo producto.
+- Si el nuevo código no existe, queda vacío o manual según corresponda.
+
+2) Listas de precios > Dólar BNA > Actualizar ahora
+- Se agregó reintento controlado cuando Windows/antivirus/proxy produce error SSL de tipo self-signed certificate in certificate chain.
+- Primero intenta conexión normal con certificado verificado.
+- Si falla solo por SSL, reintenta sin verificación SSL para poder leer la cotización pública del BNA.
+
+Verificación:
+- Compilación sintáctica completa de todos los .py sin errores.

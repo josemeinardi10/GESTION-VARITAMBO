@@ -1,0 +1,15 @@
+PRO_16 REMITOS V114F
+
+Ajuste realizado:
+- Cuando se agrega mercadería a un remito abierto y el ítem ya existe en ese remito, ahora no se crea una nueva línea duplicada.
+- En su lugar, se suma la cantidad sobre la línea existente.
+- El mismo criterio se aplica también dentro de la carga actual antes de guardar.
+
+Criterio de fusión:
+- mismo producto/código/descripción
+- mismo precio unitario
+- mismo IVA
+
+Resultado:
+- remitos abiertos más limpios
+- PDF final sin líneas duplicadas del mismo ítem bajo esas condiciones

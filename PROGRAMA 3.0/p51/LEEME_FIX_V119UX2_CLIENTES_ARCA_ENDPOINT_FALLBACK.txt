@@ -1,0 +1,25 @@
+PRO_16_FIX_V119UX2_CLIENTES_ARCA_ENDPOINT_FALLBACK
+
+Base usada:
+PRO_16_FIX_V119UW2_CLIENTES_BOTON_ARCA_VISIBLE.zip
+
+Cambio único:
+Clientes / ARCA-AFIP por CUIT: corrige consulta de padrón cuando el host aws.arca.gov.ar no resuelve en la PC del usuario.
+
+Detalle:
+- La consulta ya no depende de un único endpoint.
+- En PRODUCCION prueba primero https://aws.afip.gov.ar/sr-padron/webservices/personaServiceA5 y luego https://aws.arca.gov.ar/sr-padron/webservices/personaServiceA5.
+- En HOMOLOGACION prueba primero https://awshomo.afip.gov.ar/sr-padron/webservices/personaServiceA5 y luego https://awshomo.arca.gov.ar/sr-padron/webservices/personaServiceA5.
+- También permite forzar URL desde afip_config.json con padron_url, padron_urls, padron_url_produccion, padron_urls_produccion, padron_url_homologacion o padron_urls_homologacion.
+- Los errores técnicos largos ya no se muestran completos en el cartel; quedan en LOGS/CRASH/clientes_arca_endpoint_v119ux2.txt.
+
+No modifica:
+Facturación async, PDFs compartidos, PostgreSQL tolerante, sincronización liviana, Remitos, Órdenes, Stock, Caja, Resúmenes, Cheques ni datos guardados.
+
+Verificación:
+py_compile de 48 archivos .py OK.
+compile() de 48 archivos .py OK.
+ZIP íntegro.
+48 .py en raíz.
+Sin carpeta work_* interna.
+Sin __pycache__.

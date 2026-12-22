@@ -1,0 +1,34 @@
+PRO_16_FIX_V118ZZ_ORDENES_CIERRE_TECNICO_DIAGNOSTICO
+
+Base usada:
+- PRO_16_FIX_V118ZY_ORDENES_REPORTES_RESUMEN.zip
+
+Cambio:
+- Se agrega en Órdenes de servicio una subpestaña nueva: Diagnóstico.
+- Es un cierre técnico no destructivo: no modifica órdenes, stock, facturación, resúmenes ni cuenta corriente.
+- Permite ejecutar una revisión interna de integridad del módulo.
+
+Controles incluidos:
+- UID interno y número de orden.
+- Duplicados de UID y número.
+- Cliente cargado.
+- Estado y garantía normalizados.
+- Totales contra repuestos, mano de obra e IVA.
+- Repuestos con código y existencia en Productos.
+- Movimientos y avisos de stock registrados en la orden.
+- PDF de orden registrado y accesible.
+- Adjuntos registrados y accesibles.
+- Coherencia con cuenta corriente / resúmenes.
+- Coherencia de facturación vinculada y PDF de factura.
+
+Interfaz agregada:
+- Órdenes de servicio > Diagnóstico.
+- Botón Ejecutar diagnóstico.
+- Botón Guardar diagnóstico TXT.
+- Botón Abrir carpeta diagnóstico.
+- Resumen técnico y grilla con Nivel / Área / Orden / Mensaje.
+
+Verificación realizada:
+- py_compile de 48 archivos Python sin errores.
+- Prueba lógica simulada de _os_diag_calcular() y _os_diag_texto().
+- Integridad del ZIP verificada con unzip -t.

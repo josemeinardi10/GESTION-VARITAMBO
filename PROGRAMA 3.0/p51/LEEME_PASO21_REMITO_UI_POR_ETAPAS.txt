@@ -1,0 +1,18 @@
+VARITAMBO PC — PASO 21
+
+Objetivo
+El diagnóstico del remito R-00000018 mostró un callback Tk de 0,509 s y una operación de limpieza/publicación de 0,476 s. El registro del PDF ya se ejecuta en segundo plano y tarda 1,947 s, fuera del callback Tk.
+
+Cambio
+- La publicación de colecciones queda separada de auditoría y limpieza de interfaz.
+- Las auditorías capturadas se aplican una por callback.
+- La limpieza del formulario se divide en etapas: campos, estado manual, grilla de artículos, combo de remitos abiertos y edición de artículo.
+- Se registran tiempos individuales para localizar cualquier etapa que todavía supere 150 ms.
+- El guardado del backend/PDF comienza después de terminar la limpieza por etapas.
+
+Validación realizada
+- Compilación sintáctica de todos los archivos Python.
+- Verificación de integridad del ZIP.
+
+Limitación
+No se ejecutó una emisión real contra el PostgreSQL del usuario. Probar con un remito de un artículo y compartir el nuevo LOGS\DIAGNOSTICO_REMITOS_TIEMPOS.log si sigue habiendo pausas.

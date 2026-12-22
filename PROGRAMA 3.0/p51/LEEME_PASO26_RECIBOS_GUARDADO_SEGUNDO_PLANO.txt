@@ -1,0 +1,21 @@
+VARITAMBO - PASO 26
+Recibos: guardado en segundo plano y barra de progreso
+
+Base: APPGV_paso25_ordenes_guardado_segundo_plano.zip (PASO 25 validado por el usuario).
+
+Cambios:
+- El botón Guardar Recibo abre una ventana de progreso antes de iniciar el trabajo pesado.
+- El servicio de guardado, generación de PDF y persistencia se ejecuta en un hilo de trabajo.
+- La interfaz actualiza historial, pagos, documentos vinculados y resúmenes al terminar, desde el hilo principal.
+- Se evita iniciar dos guardados simultáneos desde la misma pantalla.
+- Las trazas del servicio ya no llaman update_idletasks desde un hilo secundario.
+- Se conserva el comportamiento de impresión opcional y los avisos de CHEQUES.xlsx.
+
+Validaciones realizadas en el entorno de preparación:
+- Compilación sintáctica de los archivos Python: correcta.
+- gv_core_regression_tests.py: finalizó con código de salida 0.
+- El ZIP final se verifica mediante prueba de integridad CRC.
+
+Importante:
+- No se pudo probar el guardado contra la instalación real de PostgreSQL del usuario.
+- Probar primero en una carpeta aparte y conservar el PASO 25 como copia de seguridad.

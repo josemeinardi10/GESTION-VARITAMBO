@@ -1,0 +1,26 @@
+PRO_10 Paso 10C - empaquetado y actualización
+=============================================
+
+Base usada:
+- PRO_10_PASO10B_pruebas_regresion_v83.zip
+
+Qué agrega:
+- Menú Datos con funciones de empaquetado y actualización.
+- Panel de empaquetado / actualización.
+- Generación de paquete de versión.
+- Generación de paquete de actualización.
+- Aplicación de actualización ZIP sobre la carpeta del programa.
+- Backup previo automático de archivos reemplazados.
+- Manifest JSON de versión / actualización.
+- Scripts auxiliares:
+  - generar_paquete_version.py
+  - generar_paquete_actualizacion.py
+
+Carpetas de salida:
+- BASE_DIR/DISTRIBUCION
+- BASE_DIR/ACTUALIZACIONES
+
+Alcance:
+- Empaqueta archivos del programa y recursos auxiliares.
+- No incluye datos operativos del usuario.
+- La aplicación de actualización conserva los datos y guarda respaldo de los archivos previos.

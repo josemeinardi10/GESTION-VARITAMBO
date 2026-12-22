@@ -1,0 +1,29 @@
+PRO_16_FIX_V118ZZA_REMITOS_NUMERO_EDITABLE_ABIERTO_DEFAULT
+
+Base utilizada:
+- PRO_16_FIX_V118ZZ_ORDENES_CIERRE_TECNICO_DIAGNOSTICO.zip
+
+Cambio implementado en Remitos:
+1) El número de remito ahora es editable desde el formulario de Nuevo remito.
+   - Si se deja vacío, el sistema genera el número automático como antes.
+   - Si se escribe un número manual, se usa ese número.
+   - No permite guardar dos remitos con el mismo número.
+   - Al seguir cargando un remito abierto, el formulario muestra el número actual y permite modificarlo.
+
+2) El historial de Remitos agrega opción de clic derecho "Modificar número".
+   - Permite cambiar el número de un remito existente no facturado.
+   - Regenera el PDF con el nuevo número.
+   - Actualiza auditoría, movimientos de stock vinculados y, si corresponde, el ítem automático en cuenta corriente.
+   - Bloquea la modificación si el remito ya está facturado para no romper el vínculo con la factura.
+
+3) La opción "Dejar remito abierto" queda activada por defecto.
+   - Al abrir el formulario nuevo aparece marcada.
+   - Al limpiar el formulario vuelve a quedar marcada.
+   - El usuario puede desmarcarla manualmente para guardar el remito cerrado.
+
+No incluido en este paso:
+- No se modificó ni se agregó la parte de enviar/preparar factura desde remitos. Queda para el próximo paso separado.
+
+Verificación técnica:
+- py_compile de 48 archivos .py sin errores.
+- Integridad del ZIP verificada con unzip -t sin errores.

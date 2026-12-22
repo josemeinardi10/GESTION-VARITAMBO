@@ -1,0 +1,36 @@
+PRO_10 Paso 10E - endurecimiento de errores
+===========================================
+
+Base exacta usada:
+- PRO_10_PASO10D_v85b_orden_cheques_desc.zip
+
+Qué agrega:
+- Endurecimiento de errores visuales y no controlados.
+- Captura global de excepciones Tkinter mediante report_callback_exception.
+- Captura global de sys.excepthook y threading.excepthook.
+- Registro automático de trazas en BASE_DIR/ERRORES.
+- Reporte interno desde Datos > Endurecimiento de errores...
+- Exportación TXT/JSON desde Datos > Exportar endurecimiento de errores...
+- Script de consola: ejecutar_endurecimiento_errores.py
+
+Archivos nuevos:
+- gv_core_error_hardening.py
+- ejecutar_endurecimiento_errores.py
+- LEEME_PRO10_PASO10E_V86.txt
+
+Ajustes adicionales:
+- Actualización del release técnico a PRO_10_PASO10E_V86 en packaging y recovery.
+
+Cómo probar:
+1) Abrir el programa.
+2) Ir a Datos > Endurecimiento de errores...
+3) Verificar hooks instalados, rutas, escritura, logs y backend.
+4) Ir a Datos > Exportar endurecimiento de errores...
+5) Confirmar generación en REPORTES/ENDURECIMIENTO_ERRORES.
+6) Opcional por consola:
+   python ejecutar_endurecimiento_errores.py
+
+Notas:
+- No cambia la lógica comercial aprobada.
+- No modifica datos operativos.
+- Centraliza mejor el registro de errores para diagnóstico y soporte.

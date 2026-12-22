@@ -1,0 +1,35 @@
+# --- Entorno / dependencias ---
+.venv/
+__pycache__/
+*.pyc
+
+# --- Logs y diagnostico (se regeneran solos, no son codigo) ---
+LOGS/
+DIAGNOSTICO_TECNICO/
+ERROR_SPLASH_DIAGNOSTICO.txt
+*.log
+
+# --- Backups/temporales sueltos que dejan los editores o pruebas manuales ---
+*.bak
+*.orig
+*.test
+tmp_*
+test_touch.txt
+test_write.txt
+
+# --- Datos reales de clientes (nunca deberian subirse a git) ---
+# Si alguno de estos existe con datos reales en la carpeta del programa,
+# quedan afuera del repositorio. Los .template.json SI se versionan.
+clientes.json
+proveedores.json
+facturas*.json
+remitos*.json
+cheques*.json
+caja*.json
+afip_config.json
+!*.template.json
+
+# --- Empaquetado / build (se regenera con los .bat, no hace falta versionarlo) ---
+build/
+dist/
+*.spec

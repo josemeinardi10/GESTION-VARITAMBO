@@ -1,0 +1,12 @@
+PRO_16 CHEQUES PASO 1A FIX RUTA DINÁMICA V115E
+
+Corrección aplicada:
+- gv_core_cheques_blindaje ya no congela la ruta de CHEQUES.xlsx / CHEQUES_PROPIOS.xlsx al importar el módulo.
+- ahora toma la ruta dinámica vigente desde gv_core_config en cada lectura.
+
+Motivo del bug:
+- en PCs cliente, el blindaje podía seguir leyendo la ruta local inicial en vez de la ruta operativa compartida aplicada después por PRO_14.
+- eso dejaba la grilla vacía aunque en servidor los archivos compartidos siguieran con datos.
+
+Resultado esperado:
+- la grilla de Cheques debe leer el archivo compartido correcto y el blindaje ya sí puede mantener la última lectura válida.

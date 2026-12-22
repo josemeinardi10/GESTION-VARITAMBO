@@ -1,0 +1,25 @@
+V14 - App móvil/tablet: PDF generado desde celular con diseño de Orden de Servicio de PC
+
+Base: V13 PDF celular + sincronización + carpeta compartida.
+
+Cambios principales:
+- La app Android ahora incluye el logo VARITAMBO como asset offline.
+- El PDF de ORDEN DE SERVICIO generado en el celular/tablet usa estructura visual tipo plantilla de PC:
+  * Encabezado con logo, datos comerciales y recuadro de Orden de Servicio.
+  * Bloque Datos del cliente / tambo.
+  * Bloque Características del equipo.
+  * Tabla Detalle de repuestos.
+  * Bloques Detalle de mano de obra y Observaciones.
+  * Bloque Recibí conforme con firma capturada.
+- Mantiene constancia SIN PRECIOS visibles.
+- Mantiene Ver PDF / Compartir PDF desde Android.
+- Al sincronizar, se sube el PDF móvil al servidor y se guarda en carpeta compartida como en V13.
+
+Notas:
+- Hay que recompilar/reinstalar la app Android porque cambió código Flutter y assets.
+- Si el proyecto Android quedó generado de una versión anterior, ejecutar:
+    flutter create . --platforms=android
+    flutter clean
+    flutter pub get
+    flutter build apk --debug
+

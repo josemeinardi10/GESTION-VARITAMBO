@@ -1,0 +1,8 @@
+PRO_05 Paso 5J V35
+
+- Correccion del arranque tras el cierre tecnico v34.
+- Se agrego el bind faltante de _repo_load_shaped_collection y _repo_save_shaped_collection
+  en bind_data_backend_methods(app_cls).
+- El error ocurria al iniciar, cuando __init__ llamaba a _repo_load_clientes() y esta
+  delegaba en _repo_load_shaped_collection(), metodo que existia en gv_data_backend.py
+  pero no habia quedado enlazado a GestorApp.

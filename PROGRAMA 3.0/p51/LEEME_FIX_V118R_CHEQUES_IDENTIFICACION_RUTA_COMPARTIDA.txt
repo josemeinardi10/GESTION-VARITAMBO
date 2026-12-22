@@ -1,0 +1,21 @@
+PRO_16 FIX V118R - CHEQUES IDENTIFICACION Y RUTA COMPARTIDA
+
+Base: PRO_16_FIX_V118Q_LISTAS_ARRANQUE_LOGIN.zip
+
+Cambio aplicado:
+- Corrige el aviso "No se pudo identificar el cheque" al usar Aplicar estado, Modificar cheque o Borrar cheque sobre cheques ya cargados.
+- El problema principal era que la grilla podía estar leyendo CHEQUES.xlsx desde la carpeta compartida, pero gv_core_operaciones conservaba la ruta local importada al iniciar el módulo. Entonces el botón intentaba resolver el cheque seleccionado contra otro archivo.
+- Ahora, al aplicar la ruta operativa compartida, también se actualizan las rutas dentro de gv_core_operaciones.
+- Se agregó compatibilidad con identificadores temporales CHT-ROW-n / CHP-ROW-n para cheques antiguos o lecturas blindadas donde todavía no se haya podido persistir CHEQUE_UID.
+- La corrección vale para cheques ya existentes y para los cheques nuevos que se carguen desde recibos o movimientos futuros.
+
+Verificación:
+- Compilación sintáctica de todos los .py realizada con py_compile sin errores.
+
+Prueba recomendada:
+1. Abrir el programa y entrar con usuario.
+2. Ir a Cheques.
+3. Seleccionar un cheque existente.
+4. Probar Aplicar estado.
+5. Probar Modificar cheque.
+6. Cargar un cheque nuevo desde un recibo y repetir la prueba.

@@ -1,0 +1,31 @@
+PRO_05 Paso 5J - bloque final de limpieza técnica interna (v34)
+
+Base de trabajo:
+- v33 estable
+
+Cambios realizados:
+1) gv_core_services.py
+- Se centralizó el refresco UI por dominio en un helper común:
+  _refresh_ui_domains(...)
+- Se unificó la persistencia + refresco posterior con:
+  _persist_and_refresh(...)
+- Se migraron a ese camino común los servicios internos de:
+  - listas
+  - compras
+  - facturación
+- No cambia el comportamiento visible; reduce duplicación y acoplamientos.
+
+2) gv_data_backend.py
+- Se reemplazó la normalización repetida por colección por una sola tabla de reglas:
+  _COLLECTION_RULES
+- Se unificó la carga/guardado tipado con:
+  - _repo_load_shaped_collection(...)
+  - _repo_save_shaped_collection(...)
+- Los wrappers _repo_load_* y _repo_save_* quedan más finos.
+- Se elimina duplicación interna sin cambiar formato ni persistencia visible.
+
+Objetivo del paso:
+- seguir limpiando dependencias cruzadas
+- reducir helpers duplicados
+- dejar la base más lista para modularización fuerte
+- mantener comportamiento visible igual

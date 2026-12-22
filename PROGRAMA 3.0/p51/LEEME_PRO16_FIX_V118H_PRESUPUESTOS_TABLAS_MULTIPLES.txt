@@ -1,0 +1,33 @@
+PRO_16 FIX V118H - Presupuestos: tablas profesionales múltiples
+
+Base utilizada:
+- PRO_16_FACTURA_PDF_CELDAS_V118G_FIX_ESTABILIDAD_HILOS_UI.zip
+
+Problema corregido:
+- En Presupuestos, al insertar una segunda tabla profesional debajo de otra, la tabla se insertaba bien.
+- Pero al editar/modificar la segunda tabla, el reemplazo del bloque podía apuntar a la tabla anterior.
+- Resultado visible: se borraba/reemplazaba el contenido de la primera tabla con los datos de la segunda.
+
+Causa técnica:
+- La función interna que reemplaza un bloque de tabla buscaba el marcador [[TABLA_PRO]] hacia atrás desde la línea actual.
+- Cuando había más de una tabla, esa búsqueda podía encontrar el marcador de la tabla anterior y reemplazar el bloque equivocado.
+
+Cambio aplicado:
+- Se modificó _gestor__pres__tabla_pro_replace_block para reemplazar exclusivamente el bloque recibido por start_ln/end_ln.
+- Se eliminó la dependencia de búsqueda hacia atrás para decidir qué tabla reemplazar.
+- Se agregó fallback acotado hacia adelante solo si los límites exactos no son válidos.
+- Se ajustó el doble click sobre una tabla para mover el cursor al bloque clickeado antes de abrir el editor.
+
+Resultado esperado:
+- Tabla 1 y Tabla 2 quedan independientes.
+- Editar la Tabla 2 ya no pisa ni borra la Tabla 1.
+- Agregar fila, quitar fila, recalcular y editar deben actuar sobre la tabla donde está el cursor; si el cursor no está dentro de una tabla, mantiene el comportamiento previo de usar la última tabla.
+
+Prueba recomendada:
+1. Abrir Presupuestos.
+2. Insertar una tabla profesional.
+3. Escribir o dejar algún dato distinto en esa primera tabla.
+4. Debajo, insertar una segunda tabla profesional.
+5. Editar la segunda tabla y cambiar descripción, cantidad o precio.
+6. Aceptar.
+7. Verificar que la primera tabla quedó intacta y que solo cambió la segunda.

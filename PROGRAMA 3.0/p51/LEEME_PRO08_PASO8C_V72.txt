@@ -1,0 +1,25 @@
+PRO_08 - Paso 8C: márgenes y rentabilidad
+
+Base utilizada:
+- PRO_08_PASO8B_fix_proveedores_pestana_v71.zip
+
+Cambios principales:
+- En Facturación > Reportes se agregó selector de Vista:
+  - Facturación
+  - Rentabilidad por período
+  - Rentabilidad por factura
+  - Rentabilidad por producto
+- Rentabilidad por período:
+  - usa la misma lógica de agrupación Mensual / Semestral / Anual
+  - muestra venta neta, costo, margen y margen %
+- Rentabilidad por factura:
+  - muestra fecha, tipo, comprobante, cliente, venta neta, costo, margen y margen %
+- Rentabilidad por producto:
+  - agrupa por producto/código/descripción
+  - muestra cantidad, venta neta, costo, margen y margen %
+- Las notas de crédito restan en la rentabilidad.
+- La exportación a Excel ahora toma automáticamente los encabezados y filas de la vista actual.
+
+Notas:
+- Para costos/rentabilidad usa la información ya guardada en cada comprobante (bloque costos).
+- Si un comprobante viejo no tiene costos calculados, puede aparecer con costo 0.

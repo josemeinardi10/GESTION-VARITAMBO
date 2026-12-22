@@ -1,0 +1,19 @@
+PRO_16 FIX V118O - LISTAS DE PRECIOS: BUSQUEDA LOCAL / GLOBAL
+
+Base anterior:
+PRO_16_FIX_V118N_LISTAS_BUSCADOR_FOCO.zip
+
+Cambio realizado:
+- En Listas de precios, el campo Buscar ahora respeta la pestaña seleccionada.
+- Si está seleccionada una lista concreta, la búsqueda filtra solamente esa lista.
+- La búsqueda global solamente se ejecuta cuando está seleccionada la pestaña "Búsqueda global".
+- Al reconstruir/actualizar pestañas, ya no se fuerza la vuelta a "Búsqueda global" solo por tener texto escrito en el buscador.
+
+Prueba recomendada:
+1. Abrir Listas de precios.
+2. Seleccionar una lista concreta.
+3. Escribir una o dos letras en Buscar.
+4. Verificar que se muestran resultados solo de esa lista y que no cambia a Búsqueda global.
+5. Seleccionar la pestaña "Búsqueda global".
+6. Escribir una búsqueda.
+7. Verificar que ahora sí busca en todas las listas.

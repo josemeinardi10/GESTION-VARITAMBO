@@ -1,0 +1,32 @@
+PRO_16 CHEQUES PASO 1A - REFUERZO V116H
+
+Base tomada:
+- PRO_16_FIX_FACTURACION_CLIENTE_NO_CF_V116G.zip
+
+Objetivo de este ajuste:
+- cerrar y completar el blindaje anti-vaciado visual de Cheques sobre la base actual
+- mantener la última lectura válida si falla el acceso momentáneo al Excel
+- mostrar aviso suave visible en la UI cuando se conserva snapshot
+- dejar mejor diagnóstico técnico del motivo de falla
+
+Qué se reforzó:
+- gv_core_cheques_blindaje.py
+  - clasificación de error temporalmente inaccesible
+  - texto de aviso suave para UI
+  - payload listo para banner de terceros y propios
+  - sincronización de banner desde el estado del blindaje
+- gestorfacturaa_pro03_paso3d.py
+  - aviso visible debajo de Cheques terceros
+  - aviso visible en Cheques propios
+  - refresco de banner al cargar terceros y propios
+
+Resultado esperado:
+- si una lectura de CHEQUES.xlsx o CHEQUES_PROPIOS.xlsx falla o devuelve vacío sospechoso, no se vacía la grilla si hay snapshot válido
+- la UI muestra un aviso suave indicando que se mantiene la última vista válida
+- el diagnóstico técnico sigue quedando en DIAGNOSTICO_TECNICO/PRO16_CHEQUES_BLINDAJE_LECTURA.jsonl
+
+No incluido todavía:
+- Paso 2 usar cheque pendiente por flujo central
+- sync multi-PC real de Cheques
+- IDs estables
+- atomicidad cheque/proveedor/caja/ctacte

@@ -1,0 +1,42 @@
+PRO_16 REMITOS - PASO 2 - HISTORIAL DE ENTREGAS V114M
+
+Base:
+- PRO_16_REMITOS_FIX_BOTON_GUARDAR_LINEA_V114L.zip
+
+Objetivo del paso 2:
+- Registrar cada agregado dentro de remitos abiertos con fecha, hora, usuario y detalle.
+- Mostrar ese historial dentro de la subpestaña Historial por clientes.
+- Permitir incluir o no ese detalle en el PDF del remito.
+
+Implementado:
+- Nuevo historial por remito en campo interno entregas_historial.
+- Cada guardado con mercadería agregada registra:
+  - fecha
+  - hora
+  - usuario
+  - origen (APERTURA / AGREGADO)
+  - cantidad total agregada
+  - total valorizado del agregado
+  - detalle de ítems agregados en ese evento
+- Nueva opción visual en Remitos:
+  - "Incluir detalle de entregas en PDF"
+- En Historial por clientes ahora aparece un panel inferior:
+  - "Detalle de entregas"
+  - muestra entregas del remito seleccionado.
+- Compatibilidad con remitos previos:
+  - si un remito viejo no tiene historial interno, se sintetiza una entrega base para poder visualizarlo.
+
+Archivos tocados:
+- gv_core_remitos.py
+
+Verificación:
+- py_compile OK
+- compileall OK
+
+Prueba sugerida:
+1. Crear remito abierto.
+2. Guardar.
+3. Volver a cargar ese remito abierto y agregar mercadería nueva.
+4. Ir a Historial por clientes.
+5. Seleccionar el remito y verificar el detalle de entregas.
+6. Generar PDF con la opción activada y revisar que el historial salga debajo del detalle principal.

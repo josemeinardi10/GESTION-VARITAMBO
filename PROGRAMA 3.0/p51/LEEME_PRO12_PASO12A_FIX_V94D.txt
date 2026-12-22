@@ -1,0 +1,16 @@
+PRO_12 Paso 12A FIX V94D
+
+Corrección aplicada:
+- Se corrigió el login inicial para que la ventana de inicio de sesión no quede oculta cuando la ventana principal está withdraw().
+- El login ahora se abre como ventana independiente, visible y centrada.
+- Se mantiene el mismo flujo de autenticación, ver clave y recuperación de admin.
+
+Motivo del ajuste:
+- En algunos equipos Windows, al ocultar la ventana principal y abrir el login como ventana transitoria de esa ventana oculta, el login podía desaparecer y el proceso quedaba abierto en segundo plano.
+
+Prueba sugerida:
+1. Abrir el programa.
+2. Verificar que aparezca directamente la ventana de inicio de sesión.
+3. Ingresar con un usuario válido.
+4. Confirmar que luego se abre el sistema normal.
+5. Cerrar y volver a abrir para confirmar que no queda oculto.

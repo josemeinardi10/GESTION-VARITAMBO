@@ -1,0 +1,92 @@
+PRO_05 PASO 5H
+================
+
+Objetivo
+--------
+Seguir sacando lógica sensible de la UI para dejarla más fina,
+manteniendo el mismo comportamiento visible y concentrando negocio/persistencia
+en servicios internos reutilizables.
+
+Archivos tocados
+----------------
+- gv_core_services.py
+- gv_data_backend.py
+- gv_core_ctacte.py
+- gv_core_operaciones.py
+- LEEME_PRO05_PASO5H.txt
+
+Qué quedó movido a servicios internos
+-------------------------------------
+En gv_core_services.py ahora quedaron servicios para:
+- guardar recibos
+- editar recibos
+- eliminar recibos
+- guardar saldo pendiente
+- generar resúmenes
+- previsualizar y eliminar resúmenes
+- agregar y borrar movimientos manuales de caja
+
+Criterio aplicado
+-----------------
+- La UI valida, pide confirmación, muestra mensajes y refresca pantalla.
+- La lógica sensible y la persistencia agrupada quedaron en servicios.
+- Los flujos sensibles usan _repo_save_many(...) para persistencia atómica.
+- Si falla la persistencia, se revierte el estado en memoria.
+- Si el PDF nuevo ya se había generado y luego falla el guardado, se elimina.
+
+Mejoras concretas
+-----------------
+1. Recibos
+- Alta de recibo consolidada en svc_recibo_guardar(...)
+- Eliminación consolidada en svc_recibo_eliminar(...)
+- Edición consolidada en svc_recibo_editar(...)
+- La edición ahora trabaja sobre copia en la ventana y recién persiste al guardar.
+- Caja y saldo_base se recalculan desde el servicio.
+- La persistencia usa recibos + resúmenes + caja en un mismo save_many(...)
+
+2. Resúmenes / cuenta corriente
+- Guardado de saldo pendiente en svc_resumen_guardar_saldo_pendiente(...)
+- Generación de resumen en svc_resumen_generar(...)
+- Preview de eliminación en svc_resumen_delete_preview(...)
+- Eliminación en svc_resumen_eliminar(...)
+- La UI ya no recalcula ni persiste directamente esos flujos.
+
+3. Caja
+- Alta manual en svc_caja_agregar_manual(...)
+- Baja manual en svc_caja_borrar_mov(...)
+- La UI de caja quedó reducida a toma de datos / confirmación / refresco.
+
+4. Backend
+- Se agregó _repo_save_many(...) al binding de app en gv_data_backend.py
+- Normaliza payloads por colección antes de persistir.
+- Sincroniza Excel legacy cuando corresponde (caja / clientes / proveedores).
+
+Chequeo hecho
+-------------
+- Compilación Python OK de:
+  - gv_core_services.py
+  - gv_data_backend.py
+  - gv_core_ctacte.py
+  - gv_core_operaciones.py
+  - gestorfacturaa_pro03_paso3d.py
+
+Pruebas recomendadas
+--------------------
+1. Crear recibo con efectivo.
+2. Crear recibo con cheque.
+3. Editar recibo y cambiar monto / forma de pago.
+4. Eliminar uno o varios recibos.
+5. Generar resumen.
+6. Eliminar último resumen.
+7. Agregar y borrar movimiento manual de caja.
+8. Verificar que historial / totales / PDFs sigan igual visualmente.
+
+Nota
+----
+Este paso no cambia la interfaz visible del usuario; el foco es separación interna
+UI / lógica / persistencia y reducción de duplicaciones para seguir con 5I y 5J.
+
+
+Ajuste adicional de depuración:
+- En guardado agrupado con PostgreSQL se evita snapshot previo de colecciones grandes, porque la transacción del motor ya resuelve rollback.
+- En guardado/edición/eliminación de recibos solo se persiste CAJA cuando el recibo realmente toca efectivo.

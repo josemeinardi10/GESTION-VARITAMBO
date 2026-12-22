@@ -1,0 +1,41 @@
+V10 - App móvil / tablet: constancia sin precios + valorización interna
+
+Base: V09 FIX PDF FIRMA TEMP.
+
+Objetivo:
+- La orden/remito de campo firmado queda como constancia sin precios visibles.
+- Los precios se cargan o confirman después desde el panel Móvil del programa de PC.
+- La constancia/PDF firmada original no muestra precios de repuestos ni mano de obra.
+
+Cambios principales:
+1) Panel Móvil PC
+   - Nueva columna "Valorización".
+   - Nuevo botón "Valorizar".
+   - Permite editar precio interno, IVA y mano de obra.
+   - Recalcula subtotal, IVA y total internos.
+   - Marca el documento como valorizado sin cambiar el PDF de constancia sin precios.
+   - Para impactar cuenta corriente, primero exige valorización.
+   - Stock puede aplicarse sin precios, porque se basa en cantidades/productos.
+
+2) PDF móvil
+   - Mantiene formato constancia sin precios.
+   - Mantiene "Recibí conforme".
+   - Sigue guardando en carpeta compartida del sistema.
+
+3) App Android
+   - En Nueva orden/remito ya no muestra subtotales/totales en pantalla del documento.
+   - Los ítems muestran descripción y cantidad, no importes.
+   - El precio manual queda como "Precio interno opcional (no visible en constancia)".
+   - Para ver estos cambios en el celular/tablet hay que recompilar/reinstalar APK.
+
+Prueba sugerida:
+1. Crear una orden desde app móvil con firma.
+2. Sincronizar.
+3. En PC > Móvil, generar PDF: debe salir sin precios.
+4. Abrir Valorizar y cargar/confirmar precios.
+5. Ver que columna Valorización quede "Valorizada".
+6. Aplicar stock/CC: si se elige CC, ya usa el total interno valorizado.
+
+Notas:
+- No usar todavía para trabajos reales críticos hasta validar con un par de pruebas.
+- La app instalada anterior puede seguir sincronizando, pero para ocultar importes en pantalla del celular hay que instalar el APK nuevo generado desde esta V10.

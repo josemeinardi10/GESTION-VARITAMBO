@@ -1,0 +1,41 @@
+PRO_16 CHEQUES PASO 5 — Atomicidad real cheque + proveedor + rollback defensivo
+
+Base tomada:
+- PRO_16_CHEQUES_PASO4_IDS_ESTABLES_V116U.zip
+
+Qué se reforzó en esta versión:
+1) Cheques terceros
+- svc_cheque_aplicar_estado ahora hace rollback si falla la sincronización con proveedor.
+- svc_cheque_modificar ahora hace rollback de:
+  - fila Excel del cheque
+  - proveedor
+  - recibos/resúmenes del cliente impactado
+- svc_cheque_borrar ahora hace rollback de:
+  - fila Excel del cheque (reinsertando si ya se borró)
+  - proveedor
+  - recibos/resúmenes del cliente impactado
+
+2) Proveedores + usar cheque pendiente
+- svc_proveedor_usar_cheque_pendiente ahora queda blindado con rollback de:
+  - proveedor
+  - fila Excel del cheque
+  si falla alguna parte de la operación.
+
+3) Cheques propios
+- svc_cheque_propio_aplicar_estado ahora hace rollback si falla el impacto proveedor.
+- svc_cheque_propio_modificar ahora hace rollback de Excel + proveedor.
+- svc_cheque_propio_borrar ahora hace rollback de Excel + proveedor.
+
+4) Infraestructura agregada
+- snapshot de proveedores para rollback
+- helper para restaurar snapshots de servicios
+- helper para reescribir/reinsertar filas Excel de cheques
+- trazas técnicas de rollback con RECIBOS_TRACE / cheque_atomicidad
+
+Alcance real de este paso:
+- se blindaron las operaciones críticas de Cheques para que no queden medias operaciones entre cheque y proveedor
+- en cheques de terceros, también se contempló rollback de recibos/resúmenes cuando la operación toca cliente
+
+Límite honesto de este paso:
+- no se agregó un nuevo impacto directo en caja/ctacte porque en esta base esas operaciones de cheques no estaban generando movimientos nuevos ahí
+- sí quedó preparada la infraestructura de rollback para dominios internos cuando corresponda

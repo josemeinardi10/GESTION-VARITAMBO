@@ -1,0 +1,8 @@
+PRO_05 Paso 5I - compras por pedido
+
+Cambios incluidos:
+- el PDF de pedido ya no reemplaza al anterior: ahora se genera con nombre único
+- al generar pedido PDF se asigna un código de pedido a los ítems pendientes del proveedor
+- ahora se puede marcar como COMPRADO por pedido: si el ítem seleccionado tiene pedido, se marcan todos los ítems de ese pedido
+- la grilla de compras muestra la columna PEDIDO
+- COMPRAS.xlsx también sincroniza la columna PEDIDO

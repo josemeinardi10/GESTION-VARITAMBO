@@ -1,0 +1,8 @@
+PRO_16_FIX_V119I_CONTROL_CONFLICTOS_MULTIPC
+
+Cambio único:
+- Agrega control preventivo de conflictos multi-PC por registro antes de guardar.
+- Si otra PC modificó el mismo registro desde la última línea base/sincronización, avisa y permite cancelar o guardar igual.
+- Agrega menú Sistema > Control de conflictos multi-PC… y Abrir carpeta CONFLICTOS_MULTIPC.
+
+No modifica datos por sí solo. Solo controla antes de guardar y registra logs.

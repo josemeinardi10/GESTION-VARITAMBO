@@ -1,0 +1,29 @@
+V26 - App móvil/tablet con numeración real reservada
+
+Objetivo:
+- La app móvil usa la misma numeración que el programa de PC.
+- Ya no nace como OS-MOVIL/REM-MOVIL cuando tiene numeración reservada.
+- La PC saltea los números reservados, evitando duplicados.
+
+Funcionamiento:
+1. Al sincronizar, la app reserva números reales en el servidor:
+   - Órdenes: OS-000001, OS-000002, etc.
+   - Remitos: R-00000001, R-00000002, etc.
+2. Esos números quedan guardados offline en el celular/tablet.
+3. En el campo, aunque no haya internet, la app usa esos números reales.
+4. Si la app se queda sin números reservados, avisa que hay que sincronizar antes de emitir.
+5. Al subir la orden/remito, el programa PC lo recibe como documento definitivo con ese mismo número.
+
+Cambios técnicos:
+- API: endpoint POST /api/v1/numeracion/reservar.
+- API: tabla mobile_number_reservations para trazabilidad.
+- API: avanza _meta.next_num del sistema al reservar números, así la PC no los reutiliza.
+- App: guarda pools locales num_pool_orden_servicio y num_pool_remito.
+- App: consume un número real reservado al crear orden/remito.
+
+Prueba recomendada:
+1. Actualizar API V26 y app Android V26.
+2. Sincronizar desde la app conectada al servidor.
+3. Crear una orden nueva y verificar que el número sea OS-xxxxxx, no OS-MOVIL.
+4. Crear un remito nuevo y verificar que el número sea R-xxxxxxxx, no REM-MOVIL.
+5. Sincronizar y revisar en el panel Móvil de PC que ya aparezca como definitivo.

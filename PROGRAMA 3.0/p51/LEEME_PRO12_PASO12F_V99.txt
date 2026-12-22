@@ -1,0 +1,15 @@
+PRO_12 Paso 12F: cierre operativo de seguridad y acceso
+
+Incluye:
+- nuevo panel Datos > Seguridad y control > Acceso y seguridad…
+- estado consolidado del usuario actual, rol, permisos, backend, despliegue y sesión
+- cambio de clave propia con validación de la clave actual y opción Ver clave
+- revalidación manual del acceso desde el mismo panel
+- exportación del estado en TXT / JSON / ZIP
+- acciones de mantenimiento para usuarios autorizados:
+  - limpiar bloqueos de seguridad
+  - limpiar sesiones y bloqueos huérfanos
+
+Objetivo:
+- cerrar operativamente el tramo de seguridad y acceso con una vista única y acciones controladas,
+  sin romper el flujo ya aprobado de login, permisos, auditoría, sesiones y despliegue.

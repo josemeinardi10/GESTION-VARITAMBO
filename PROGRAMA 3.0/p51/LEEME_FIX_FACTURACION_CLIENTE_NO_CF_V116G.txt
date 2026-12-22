@@ -1,0 +1,12 @@
+Ajuste V116G - Facturación cliente no Consumidor Final
+
+Qué se reforzó:
+- Se agregó una normalización final del cliente a partir del texto visible del combo.
+- Si el combo no dice CONSUMIDOR FINAL, se fuerzan nombre y CUIT desde esa selección.
+- El mismo cliente normalizado se reutiliza en emisión, PDF y carpeta destino.
+- Se agregaron trazas de diagnóstico:
+  - FAC_CLIENTE_EMISION_TRACE.txt
+  - FAC_CLIENTE_PDF_TRACE.txt
+
+Objetivo:
+Evitar que una emisión con cliente real vuelva a degradarse a CONSUMIDOR FINAL en el último tramo.

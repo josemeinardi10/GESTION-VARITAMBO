@@ -1,0 +1,6 @@
+PRO_06 Paso 6B V39
+
+- Se agregó confirmación explícita para movimientos manuales de stock.
+- La ventana ahora muestra stock resultante antes de guardar.
+- El botón principal pasa a llamarse Confirmar.
+- Enter confirma y Escape cancela.

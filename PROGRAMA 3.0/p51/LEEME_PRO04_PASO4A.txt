@@ -1,0 +1,29 @@
+PRO_04 - PASO 4A
+
+Esta versión implementa la migración real de arquitectura hacia PostgreSQL sin romper el modo local JSON.
+
+Cambios hechos:
+- Se agregó PostgresRepository real en gv_data_repositories.py.
+- La capa RepositoryRegistry ahora puede trabajar en modo local_json o postgres.
+- DataBackend ahora elige backend activo según data_backend_config.json.
+- Si PostgreSQL falla o no está instalado el driver, el sistema vuelve automáticamente a local_json.
+- Se agregó status con modo activo, modo configurado y error runtime.
+- Se agregó helper de migración JSON -> PostgreSQL para colecciones.
+- Se mantuvo compatibilidad total con los métodos _repo_load_* y _repo_save_* ya usados por la app.
+
+Backend PostgreSQL:
+- Usa una tabla única por esquema: app_collections.
+- Guarda cada colección en una fila separada por collection_name.
+- El payload se guarda en JSONB.
+
+Qué probar:
+1) abrir el programa con mode = local_json y verificar que siga funcionando igual.
+2) probar altas/bajas en caja y compras y verificar persistencia.
+3) configurar data_backend_config.json con mode = postgres y datos válidos de conexión.
+4) probar _data_backend_test_connection().
+5) migrar datos desde JSON a PostgreSQL con _data_backend_migrate_json_to_postgres().
+6) reabrir el programa con mode = postgres y verificar carga/persistencia real desde PostgreSQL.
+
+Nota:
+- En este paso no se tocaron pantallas ni botones de UI para administrar PostgreSQL.
+- Este paso deja lista la base profesional del backend para seguir con administración, migración guiada y auditoría en el siguiente paso.

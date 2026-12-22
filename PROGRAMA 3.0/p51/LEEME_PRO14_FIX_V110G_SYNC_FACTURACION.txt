@@ -1,0 +1,11 @@
+PRO_14 PASO 14D FIX V110G - Sincronización multi-PC de Facturación
+
+Incluye:
+- refresco multi-PC de historial de facturas
+- refresco multi-PC de reportes de facturación
+- refresco multi-PC de seguimiento / reportes fiscales-técnicos si la ventana está abierta
+- preservación de selección actual en historial cuando es posible
+- refresco de combos de clientes y talonarios en Facturación
+
+Base utilizada:
+PRO_14_PASO14D_FIX_V110F_sync_recibos_multi_pc.zip

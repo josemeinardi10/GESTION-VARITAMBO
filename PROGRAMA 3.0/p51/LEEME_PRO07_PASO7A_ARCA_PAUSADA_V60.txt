@@ -1,0 +1,16 @@
+PRO_07 - PASO 7A - AJUSTE V60
+
+Se pausó temporalmente la consulta online a ARCA para padrón/constancia.
+
+Cambios:
+- Clientes y Proveedores ya no intentan consultar el padrón real si afip_config.json no tiene padron_enabled=true.
+- El estado muestra "ARCA: consulta pausada temporalmente".
+- El botón pasa a mostrarse como "ARCA pausada" mientras la consulta esté desactivada.
+- La validación local de CUIT y condición fiscal sigue funcionando.
+- La emisión CAE/WSFE no se toca.
+
+Para reactivar en el futuro:
+- editar afip_config.json
+- agregar o cambiar: "padron_enabled": true
+
+Base usada: PRO_07_PASO7A_arca_manual_fix_v59.zip

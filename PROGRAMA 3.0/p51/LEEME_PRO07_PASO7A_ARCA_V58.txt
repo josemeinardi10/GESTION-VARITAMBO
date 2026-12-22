@@ -1,0 +1,17 @@
+PRO_07 - PASO 7A - ARCA/AFIP por CUIT - V58
+
+Qué agrega:
+- En Clientes: botón "Consultar ARCA" y consulta automática al salir del campo CUIT.
+- En Proveedores: botón "Consultar ARCA" y consulta automática al salir del campo CUIT.
+- Si la consulta responde bien, completa automáticamente:
+  - Nombre / Razón social
+  - Dirección
+  - Localidad
+  - Provincia
+  - Condición fiscal sugerida
+- Reutiliza la misma configuración AFIP/ARCA del programa (archivo afip_config.json).
+
+Importante:
+- Para que funcione, afip_config.json debe tener cuit_emisor, cert_path y key_path válidos.
+- Usa WSAA + ws_sr_constancia_inscripcion.
+- Si no está configurado, el alta sigue siendo manual y no bloquea.

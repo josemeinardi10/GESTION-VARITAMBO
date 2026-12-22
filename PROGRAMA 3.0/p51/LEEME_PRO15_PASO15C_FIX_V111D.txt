@@ -1,0 +1,6 @@
+PRO_15 Paso 15C FIX V111D
+
+- Corrección de visualización de la pantalla de carga.
+- La splash deja de depender de una ventana root retirada.
+- En algunos arranques desde CMD, la splash podía quedar oculta por usar transient() sobre una root withdraw.
+- Ahora se abre como ventana temporal independiente y luego se cierra al terminar el arranque.

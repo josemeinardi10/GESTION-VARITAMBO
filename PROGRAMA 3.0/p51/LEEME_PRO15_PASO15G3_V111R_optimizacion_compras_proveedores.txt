@@ -1,0 +1,29 @@
+PRO_15 Paso 15G.3 - Optimización profunda de Compras / Proveedores
+Versión: V111R
+
+Incluye:
+- render por bloques en la grilla principal de Compras
+- render por bloques en detalle de Proveedores (documentos y pagos)
+- cache seguro de nombres de proveedores
+- cache seguro de combos de proveedores
+- cache de datos de reportes de Compras
+- render por bloques en reportes de Compras
+- invalidación automática de cache al guardar Proveedores o Compras
+- métricas nuevas en Diagnóstico de rendimiento para este paso
+
+Pruebas recomendadas:
+1) Proveedores:
+   - seleccionar proveedores con mucho historial
+   - revisar documentos y pagos
+   - agregar / eliminar comprobantes y pagos
+2) Compras:
+   - cambiar filtro de proveedor
+   - revisar listas grandes
+   - marcar comprado / eliminar
+3) Reportes de compras:
+   - generar por proveedor
+   - generar por período
+   - generar por rubro
+   - cambiar filtros y volver a generar
+4) Diagnóstico:
+   - revisar eventos pro15g3_*

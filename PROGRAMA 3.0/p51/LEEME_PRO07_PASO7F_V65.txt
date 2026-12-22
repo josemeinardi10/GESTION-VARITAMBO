@@ -1,0 +1,28 @@
+PRO_07 - PASO 7F - CIERRE FISCAL / ESTABILIZACION
+
+Base: PRO_07_PASO7E_sincronizacion_contingencia_v64.zip
+Version: v65
+
+Incluye:
+- auditoria de cierre fiscal sobre todos los comprobantes guardados
+- normalizacion automatica de estados fiscales al abrir Facturacion
+- boton "Cierre fiscal" en historial
+- reparacion de inconsistencias simples:
+  * CAE presente => estado AUTORIZADO y sync SINCRONIZADO
+  * pendiente con CAE => sale de cola pendiente
+  * formatos de PV/N° normalizados
+  * snapshots fiscales faltantes completados
+  * metadatos fiscales faltantes regenerados
+- resumen de circuito fiscal:
+  * autorizados
+  * pendientes AFIP
+  * guardados sin CAE
+  * errores de sincronizacion
+  * diferencias con AFIP
+  * PDF faltantes
+  * notas sin comprobante asociado
+  * duplicados y saltos de numeracion
+
+Objetivo del paso 7F:
+- dejar el circuito fiscal completo y estable
+- detectar inconsistencias antes de seguir a PRO_08

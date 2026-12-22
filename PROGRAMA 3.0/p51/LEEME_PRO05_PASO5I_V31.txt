@@ -1,0 +1,4 @@
+PRO_05 Paso 5I V31
+Se revirtió la implementación pesada de Listas (múltiples Treeview, colores por columna y carga diferida agresiva) a la versión estable previa del archivo principal.
+Se mantuvieron los servicios internos ya incorporados en otros módulos.
+Ajuste visual seguro: la columna s/IVA vuelve a mostrarse como PRECIO AL PÚBLICO, sin coloreo por columna para evitar congelamientos.

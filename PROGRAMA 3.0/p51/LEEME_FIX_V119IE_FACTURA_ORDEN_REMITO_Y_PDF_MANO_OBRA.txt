@@ -1,0 +1,13 @@
+PRO_16_FIX_V119IE_FACTURA_ORDEN_REMITO_Y_PDF_MANO_OBRA
+
+Base: PRO_16_FIX_V119ID_ESTABILIDAD_WATCHDOG_TK_LIVIANO.zip
+
+Cambio único: corrección de compatibilidad Orden de servicio + Remito en Facturación y detalle de mano de obra en PDF de orden.
+
+- Al traer un remito a Facturación cuando ya hay una orden de servicio del mismo cliente cargada, se normaliza el nombre del cliente para comparar correctamente aunque una fuente tenga el formato "Nombre | CUIT: ..." y la otra solo "Nombre".
+- Se conserva la validación para no mezclar clientes realmente distintos.
+- Se mantienen ítems manuales, ítems de órdenes e ítems de otros remitos; el remito se suma al final.
+- Se conservan las marcas para no descontar stock dos veces desde órdenes/remitos.
+- En el PDF de Orden de servicio se detalla explícitamente el renglón "Servicio, mano de obra y viaje" con su monto, además de repuestos, importe neto, IVA y total.
+
+No modifica datos guardados por sí solo.

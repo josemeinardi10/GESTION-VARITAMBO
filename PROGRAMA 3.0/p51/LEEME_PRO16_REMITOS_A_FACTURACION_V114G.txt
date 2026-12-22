@@ -1,0 +1,30 @@
+PRO_16 REMITOS -> FACTURACION V114G
+
+Base:
+- PRO_16_REMITOS_ITEMS_ABIERTOS_SUMA_CANTIDAD_V114F.zip
+
+Implementado:
+- opción contextual en Historial de remitos: Traer a Facturación
+- solo habilitada para remitos cerrados, no anulados y no facturados
+- al traerlo:
+  - carga cliente
+  - carga items
+  - deja vínculo activo con el remito
+  - muestra aviso visual en Facturación con opción Quitar vínculo
+- la factura vinculada a remito:
+  - NO vuelve a descontar stock
+  - si el remito era A cuenta corriente, NO vuelve a impactar cuenta corriente
+- al guardar factura:
+  - marca el remito como facturado
+  - guarda referencia a la factura vinculada
+  - evita doble facturación accidental del mismo remito
+- bloqueo de seguridad:
+  - no permite anular ni eliminar remitos ya facturados
+
+Archivos tocados:
+- gv_core_remitos.py
+- gv_core_services.py
+
+Verificación:
+- py_compile OK
+- compileall OK

@@ -1,0 +1,17 @@
+PRO_05 Paso 5H - Fix V5
+
+Hallazgo real usando RECIBOS_TRACE_20260314.log:
+- el cuelgue ocurre dentro de backend.save_many() al procesar la colección resumenes
+- la traza llega hasta backend.save_many::coleccion resumenes y no avanza a caja ni a fin_ok
+- eso apunta al costo de serializar/escribir la colección completa de resumenes en PostgreSQL
+
+Corrección aplicada:
+- para PostgreSQL, recibos y resumenes ya no se envían completos desde los servicios cuando el cambio afecta a un solo cliente
+- ahora se envía un patch por cliente (_meta + clientes.<cuit>)
+- save_many() aplica ese patch dentro de la misma transacción con jsonb_set()
+- se mantiene save_many() atómico
+- la UI sigue con el mismo comportamiento visible
+
+Archivos tocados:
+- gv_core_services.py
+- gv_data_backend.py

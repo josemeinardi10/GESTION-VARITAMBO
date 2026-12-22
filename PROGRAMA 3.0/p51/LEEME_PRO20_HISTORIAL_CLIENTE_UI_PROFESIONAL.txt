@@ -1,0 +1,19 @@
+PRO_20 - Historial completo del cliente - UI profesional
+
+Base: PRO_20_OS_MEMORIA_MULTIPC_POSTGRES_HISTORIAL_CLIENTE_OCULTAR_ELIMINADOS_FIX.zip
+
+Cambios agregados:
+- La columna de archivo ya no muestra rutas completas: ahora muestra PDF Sí/No.
+- La ruta real queda guardada internamente para Abrir PDF, Mostrar en carpeta y Copiar ruta.
+- Doble click sobre una fila abre el detalle del comprobante, no el PDF.
+- Botón Abrir PDF separado.
+- Panel de detalle rápido integrado dentro de la ventana.
+- Filtro rápido Solo pendientes.
+- Colores más claros por estado, incluyendo Facturado / Pendiente de pago en naranja suave.
+- Botón Cuenta corriente para ir al módulo de resúmenes del cliente.
+- Menú Nuevo comprobante para ir rápido a Recibos, Facturación, Remitos, Órdenes de servicio o Presupuestos.
+- Se conserva el filtro para ocultar comprobantes eliminados del pasado y del futuro.
+- Se conserva el fix global de conflictos fantasma multi-PC.
+
+Validación:
+- Compilación completa de archivos Python OK.

@@ -1,0 +1,17 @@
+PRO_15 Paso 15F - optimización profunda de sincronización multi-PC
+
+Cambios principales:
+- refresco remoto selectivo por colecciones cambiadas
+- reload parcial desde PostgreSQL en vez de recarga completa cuando el detector remoto conoce qué cambió
+- refresco de UI por módulo/colección afectada, evitando repintados globales innecesarios
+- coalescing de cambios remotos: si entran varios cambios juntos, se agrupan antes de refrescar
+- polling remoto adaptativo: al no detectar cambios durante varios ciclos, baja la frecuencia de chequeo para reducir costo
+- cuando hay pendientes, prioriza una revisión más corta para no perder inmediatez
+- se conserva la recarga completa para acciones manuales y fallback seguro
+
+Archivos tocados:
+- gv_data_backend.py
+- gestorfacturaa_pro03_paso3d.py
+
+Verificación:
+- compilación de sintaxis con py_compile OK

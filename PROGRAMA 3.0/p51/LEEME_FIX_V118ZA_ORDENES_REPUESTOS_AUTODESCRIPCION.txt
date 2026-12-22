@@ -1,0 +1,13 @@
+PRO_16 FIX V118ZA
+
+Cambio:
+- Órdenes de servicio > Detalle de repuestos.
+- Al escribir un código de repuesto, si existe en Productos, se completa automáticamente la descripción.
+- Si el código no existe en Productos, no hace nada y la descripción puede cargarse manualmente.
+- También se vuelve a verificar antes de Agregar o Modificar el repuesto.
+
+Base usada:
+- PRO_16_FIX_V118Z_ORDENES_SERVICIO_BASE.zip
+
+Nota:
+- Esta versión NO descuenta stock todavía. Solo autocompleta la descripción.

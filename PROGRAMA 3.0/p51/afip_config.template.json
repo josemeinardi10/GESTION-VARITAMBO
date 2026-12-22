@@ -1,0 +1,24 @@
+{
+  "env": "HOMOLOGACION",
+  "cuit_emisor": "20-40572762-6",
+  "pto_vta": 1,
+  "cert_path": "AFIP_CERTS/certificado.crt",
+  "key_path": "AFIP_CERTS/privada.key",
+  "service": "wsfe",
+  "padron_enabled": true,
+  "talonarios": [
+    {
+      "id": "PV0001",
+      "nombre": "Talonario principal",
+      "pto_vta": 1,
+      "tipos": [],
+      "habilitado": true
+    }
+  ],
+  "modo_contingencia": false,
+  "cola_pendientes_activa": true,
+  "reintentos_afip": 1,
+  "padron_autocompletar_clientes": true,
+  "padron_servicio": "ws_sr_constancia_inscripcion",
+  "padron_observacion": "Para autocompletar Clientes por CUIT. Requiere autorizar este servicio en ARCA para el certificado digital."
+}

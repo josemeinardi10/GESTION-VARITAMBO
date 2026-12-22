@@ -1,0 +1,16 @@
+PROGRAMA GESTION 4 - APP MOVIL V08
+
+Base: V07_PDF_FIRMA_INTEGRACION.
+
+Cambios V08:
+- PDF de ORDEN DE SERVICIO movil rediseñado con la misma estructura visual de la orden generada desde PC.
+- En app Android y en PDF el bloque de firma ahora dice: "Recibí conforme".
+- Los PDFs moviles no muestran precios, subtotal, IVA ni total; solo codigo/descripcion/cantidad/unidad segun corresponda.
+- Los PDFs moviles se guardan primero en la carpeta compartida central configurada en el sistema, dentro de PDFS/ORDENES DE SERVICIO o PDFS/REMITOS, subcarpeta APP_MOVIL.
+- Se registra el PDF generado en el indice de archivos compartidos para abrirlo desde servidor y PCs cliente.
+- Para nuevos remitos moviles la API deja mostrar_precios_pdf=False.
+
+IMPORTANTE:
+- Esta version requiere reemplazar programa PC/API.
+- Para ver "Recibí conforme" en el celular hay que recompilar/reinstalar la app Android.
+- Si no hay carpeta compartida configurada/activa, usa fallback local para no bloquear la generacion.

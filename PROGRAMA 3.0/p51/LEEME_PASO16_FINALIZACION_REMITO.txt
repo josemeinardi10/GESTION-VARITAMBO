@@ -1,0 +1,21 @@
+PASO 16 - Mantener progreso hasta completar el flujo real del remito
+
+Motivo basado en DIAGNOSTICO_REMITOS_TIEMPOS(1).log:
+- Guardado de backend: aprox. 0,299 s.
+- Generación del PDF: aprox. 0,466 s.
+- El recálculo de costos seguía después del PDF y tardaba aprox. 1,989 a 2,125 s.
+- En el registro anterior, la ventana de progreso dejaba de medir el bucle Tk antes de terminar ese trabajo posterior.
+
+Cambio:
+- La ventana de progreso ya no se cierra apenas termina el worker de guardado/PDF.
+- Se mantiene visible mientras quede programado, activo o pendiente el recálculo de costos y su actualización de productos.
+- El estado de progreso informa que el remito/PDF están listos y que se está finalizando la actualización de costos.
+- Se agrega una medición FINALIZACION_UI_REMITO y un aviso de timeout si la actualización no termina en 120 segundos.
+- Si ocurre un error durante la finalización, la ventana de progreso se cierra para no dejarla colgada.
+
+Validación realizada:
+- Compilación de gv_core_remitos.py y compileall del proyecto.
+- Verificación de integridad del ZIP.
+
+Importante:
+Este cambio evita ocultar la ventana de progreso mientras siguen tareas posteriores, y mantiene activo el diagnóstico durante esa etapa. No demuestra por sí solo que todo bloqueo de Tkinter esté eliminado. Probar con una copia del programa y revisar LOGS/DIAGNOSTICO_REMITOS_TIEMPOS.log.

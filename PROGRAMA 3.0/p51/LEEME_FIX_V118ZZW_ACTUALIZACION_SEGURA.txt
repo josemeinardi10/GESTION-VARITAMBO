@@ -1,0 +1,11 @@
+PRO_16 FIX V118ZZW - ACTUALIZACIÓN SEGURA GUIADA
+
+Base: PRO_16_FIX_V118ZZV_RESTAURACION_BACKUP_GUIADA.zip
+
+Cambio único:
+- Agrega menú Sistema > Preparar actualización desde ZIP…
+- Valida ZIP íntegro, sin carpeta work_* interna, sin __pycache__ y con gestorfacturaa_pro03_paso3d.py en raíz.
+- Crea backup ZIP de los archivos actuales del programa antes de preparar.
+- Extrae la versión nueva en BASE_DIR/ACTUALIZACIONES/PENDIENTE_*.
+- Genera BAT y LEEME para aplicar la actualización después de cerrar el programa.
+- No pisa datos ni PDFs.

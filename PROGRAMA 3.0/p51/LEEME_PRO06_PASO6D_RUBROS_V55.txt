@@ -1,0 +1,11 @@
+PRO_06 PASO 6D - V55
+
+Ajuste realizado sobre la base v54.
+
+Corrección:
+- En Productos, las opciones de Rubros y Unidades vuelven a quedar visibles siempre.
+- Se separó la barra superior en dos filas para que no queden botones ocultos por falta de ancho.
+- En el editor de Producto se agregaron botones "Agregar…" junto a Rubro y Unidad para poder cargar esos catálogos desde la misma ventana.
+
+Base de continuidad desde esta versión:
+- PRO_06_PASO6D_costo_desde_lista_base_v55.zip

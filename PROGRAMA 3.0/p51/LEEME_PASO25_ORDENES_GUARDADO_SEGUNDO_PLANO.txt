@@ -1,0 +1,18 @@
+PASO 25 - ORDENES DE SERVICIO: GUARDADO EN SEGUNDO PLANO
+
+Base utilizada: PASO 23 validado por el usuario. No se modifica la lógica específica de finalización de Remitos.
+
+Cambio principal:
+- Al guardar una Orden de Servicio se muestra una ventana de progreso antes de iniciar las tareas de guardado.
+- La aplicación ejecuta en un hilo de trabajo las operaciones de stock, copia de adjuntos, generación del PDF, actualización de cuenta corriente, persistencia y registro del PDF.
+- La interfaz Tk se actualiza desde el hilo principal mediante una cola de resultados.
+- Se bloquean intentos de iniciar otro guardado de orden mientras haya uno en curso.
+- Los refrescos de historial, panel móvil, stock y resumen de cuenta se programan por separado después del guardado.
+- Si el proceso falla, se intenta restaurar las copias en memoria y se muestra el error en la interfaz.
+
+Validaciones técnicas realizadas:
+- Compilación sintáctica de todos los archivos Python del paquete.
+- Verificación de integridad del ZIP.
+
+Importante:
+- La compilación sintáctica no reemplaza una prueba funcional con la base de datos real. Antes de usarlo como versión definitiva, probar guardado nuevo y edición de una orden, PDF, adjuntos, stock y cuenta corriente.

@@ -1,0 +1,22 @@
+PRO_20 - FIX CLIENTES OS SIN CUIT + VER EN ARS LIVIANO
+
+Base utilizada:
+PRO_20_OS_MEMORIA_MULTIPC_POSTGRES_NAVEGACION_MAS_LIVIANA_FIX.zip
+
+Cambios realizados:
+1) Clientes creados desde Ordenes de servicio sin CUIT:
+   - Ahora se pueden eliminar aunque no tengan CUIT.
+   - Se resuelve la seleccion por clave interna, seleccion del Treeview o datos visibles.
+   - Si el cliente no tenia _uid, se le genera una clave interna estable antes de operar.
+   - Al borrar, tambien se limpian buckets vinculados de resumenes, recibos y facturas cuando correspondan.
+
+2) Listas de precios - Ver en AR$:
+   - El check Ver en AR$ (Dolar BNA) ya no guarda toda la lista en PostgreSQL/JSON al activarlo/desactivarlo.
+   - La conversion queda como vista visual de la sesion y repinta solo la lista activa.
+   - Se mantiene la cotizacion BNA y los calculos existentes.
+
+Verificacion:
+- Compilacion completa de todos los .py: OK.
+- Importacion estatica del archivo principal sin ejecutar la app: OK.
+- Prueba interna de eliminacion de cliente sin CUIT: OK.
+- Prueba interna de toggle Ver en AR$ sin llamar a _save_listas: OK.

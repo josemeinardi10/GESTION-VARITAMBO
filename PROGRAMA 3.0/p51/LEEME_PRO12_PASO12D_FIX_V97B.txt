@@ -1,0 +1,13 @@
+PRO_12 Paso 12D FIX V97B
+
+Se corrigió el control multiusuario del mismo usuario.
+
+Qué cambia:
+- ya no permite ingresar en dos instancias con exactamente el mismo usuario
+- aplica tanto al login inicial como a Cambiar usuario
+- si detecta otra sesión activa del mismo usuario, bloquea el ingreso y muestra el detalle
+- registra auditoría MULTIUSUARIO_DENEGADO
+
+Notas:
+- si una instancia quedó mal cerrada, la sesión anterior puede quedar activa hasta vencer por TTL
+- el sistema sigue limpiando sesiones vencidas automáticamente

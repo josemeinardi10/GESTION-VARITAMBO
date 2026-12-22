@@ -1,0 +1,14 @@
+PRO_16 FIX V118ZZP - ESTABILIDAD MULTI-PC / POSTGRES
+
+Base: PRO_16_FIX_V118ZZO_ESTABILIDAD_REMITOS_SYNC_OCULTO.zip
+
+Cambio:
+- Refuerza el blindaje de sincronización multi-PC ante timeouts de PostgreSQL.
+- DataBackend.get_remote_update_markers ahora tiene pausa/circuit breaker propio.
+- La lectura automática de marcadores usa prueba TCP corta y connect_timeout corto.
+- Ante timeout no genera una cascada de tracebacks: registra compacto y pausa nuevos intentos.
+- La detección automática multi-PC no corre cada pocos segundos cuando hubo error; aplica backoff de 5 a 15 minutos.
+- Se mantiene el uso normal del backend para operaciones del usuario, pero se evita que los refrescos automáticos de fondo tumben o congelen la app.
+
+Empaquetado:
+- ZIP sin carpeta work_* interna, archivos directos en raíz.

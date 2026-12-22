@@ -1,0 +1,22 @@
+PRO_16 FIX V118ZZD - Remitos: recuperación de bloqueo fantasma de edición
+
+Base utilizada:
+- PRO_16_FIX_V118ZZC_LOGIN_SESION_FANTASMA_RECUPERACION.zip / V118ZZC_LOGIN_FIX.zip
+
+Cambio:
+- Corrige aviso falso en Remitos abiertos: "Este remito está siendo editado desde otra instancia" cuando el titular mostrado es el mismo usuario/equipo y el programa no está abierto en otra PC.
+- Ahora, si el bloqueo pertenece al mismo usuario y mismo equipo, pero no hay sesión activa asociada al dueño original del bloqueo y el PID ya no está vivo, el sistema lo considera bloqueo fantasma y lo recupera automáticamente.
+- También recupera el bloqueo persistente guardado dentro del registro del remito si cumple la misma condición.
+- Mantiene el bloqueo normal cuando realmente hay otra instancia activa, otra PC, otro usuario o proceso vivo.
+
+No modifica:
+- Stock
+- Facturación
+- Órdenes de servicio
+- Resúmenes de cuenta
+- Cuenta corriente
+- PDFs
+
+Verificación:
+- py_compile de 48 archivos .py sin errores.
+- ZIP íntegro.

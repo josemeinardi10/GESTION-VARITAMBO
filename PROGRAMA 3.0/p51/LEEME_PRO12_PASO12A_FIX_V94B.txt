@@ -1,0 +1,19 @@
+PRO_12 Paso 12A FIX V94B
+
+Ajuste aplicado:
+- corrección de dos SyntaxWarning por uso de return dentro de bloques finally en destroy.
+
+Qué se corrigió:
+- _destroy_11d
+- _destroy_11e
+
+Resultado:
+- ya no deben aparecer los avisos:
+  SyntaxWarning: 'return' in a 'finally' block
+- no cambia la lógica funcional del login ni del cierre del programa.
+
+Prueba rápida:
+1) abrir el programa desde consola
+2) verificar que ya no aparezcan esos SyntaxWarning
+3) iniciar sesión normal
+4) cerrar el programa y comprobar que cierra sin cambios visibles de comportamiento

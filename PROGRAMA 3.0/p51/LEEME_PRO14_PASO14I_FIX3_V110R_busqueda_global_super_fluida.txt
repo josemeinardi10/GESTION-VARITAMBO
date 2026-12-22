@@ -1,0 +1,24 @@
+PRO_14 PASO 14I FIX3 V110R
+
+AJUSTE REALIZADO:
+- optimización fuerte de la Búsqueda global de Listas de precios
+
+INCLUYE:
+- cache/indexado global de listas para no reconstruir toda la búsqueda en cada tecla
+- búsqueda por tokens sobre cache ya armado
+- render por bloques más chicos y más suaves
+- supresión de renders duplicados por cambios automáticos de pestaña
+- limpieza silenciosa del buscador al aislar un ítem desde búsqueda global
+- estado visible de resultados en la barra superior
+- limitación inteligente para búsquedas demasiado amplias (prioriza fluidez)
+
+OBJETIVO:
+- evitar que la interfaz quede "sin responder" al buscar en muchas listas con muchos productos
+- mantener la búsqueda universal sin tener que entrar a una lista específica
+
+PRUEBA SUGERIDA:
+1) abrir Listas de precios con varias listas grandes
+2) escribir en Buscar dentro de la búsqueda global
+3) probar búsquedas cortas y largas
+4) verificar que la ventana siga respondiendo mientras cargan resultados
+5) hacer doble clic en un resultado y comprobar que abre la lista de origen sin colgarse

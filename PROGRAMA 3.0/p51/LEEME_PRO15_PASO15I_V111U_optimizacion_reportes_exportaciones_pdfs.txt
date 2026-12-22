@@ -1,0 +1,25 @@
+PRO_15 PASO 15I - OPTIMIZACION PROFUNDA DE REPORTES / EXPORTACIONES / PDFs
+
+Cambios incluidos:
+- exportacion Excel mas rapida para reportes de Facturacion
+- exportacion Excel mas rapida para reportes Fiscales/Tecnicos
+- exportacion Excel mas rapida para Stock y costos gerenciales
+- uso de Workbook(write_only=True) para bajar memoria y tiempo al exportar muchas filas
+- reutilizacion segura de carpetas de REPORTES
+- cache de dimensiones de logos para encabezados PDF de Resumenes y Recibos
+- nuevas metricas de rendimiento:
+  - pro15i_fac_rep_export_excel
+  - pro15i_fac_ft_export_excel
+  - pro15i_stock_ger_export_excel
+
+Archivos tocados:
+- gv_core_services.py
+- gv_core_facturacion.py
+- gestorfacturaa_pro03_paso3d.py
+
+Prueba sugerida:
+1) Generar reportes grandes de Facturacion y exportarlos a Excel.
+2) Generar reportes Fiscales/Tecnicos y exportarlos a Excel.
+3) Generar Stock y costos gerenciales y exportarlos a Excel.
+4) Emitir o reimprimir Resumenes/Recibos para verificar PDF normal.
+5) Revisar Diagnostico de rendimiento y comparar eventos pro15i_*.

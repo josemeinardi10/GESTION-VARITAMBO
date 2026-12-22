@@ -1,0 +1,34 @@
+PRO_16 PASO 16B — Medición real y línea base runtime
+
+Base de trabajo: PRO_16_PASO16B_MEDICION_REAL_V113A
+Base anterior tomada: PRO_16_PASO16A_FIX_RECIBOS_CUIT_VACIO_V112C.zip
+
+Objetivo de esta base:
+- mantener el diagnóstico integral de 16A
+- pasar al siguiente subpaso práctico: medición real de arranque, tabs y operaciones críticas
+- seguir sin cambiar el comportamiento visible del programa
+
+Qué se agregó en esta versión:
+- ampliación de gv_core_diagnostico.py para emitir reportes runtime más útiles
+- línea base automática de arranque
+- ranking separado de tabs y operaciones críticas
+- archivo de alertas runtime
+- historial de sesiones de diagnóstico
+- snapshot automático a los 2.5 s, 7 s y 15 s después del finish-check de arranque
+
+Archivos nuevos dentro de DIAGNOSTICO_TECNICO:
+- PRO16_MEDICION_REAL_TIEMPOS_BASE.txt / .json
+- PRO16_LINEA_BASE_ARRANQUE.txt / .json
+- PRO16_RANKING_TABS_Y_OPERACIONES.txt / .json
+- PRO16_ALERTAS_RUNTIME.txt
+- pro16_historial_sesiones.jsonl
+
+Importante:
+- esta base queda lista para medir en uso real local
+- los reportes se enriquecen al abrir el programa y recorrer arranque, tabs y operaciones críticas
+- no se hizo refactor masivo ni cambio visible de lógica de negocio
+
+Validación realizada:
+- py_compile de gv_core_diagnostico.py
+- py_compile del archivo principal
+- regeneración de entregables dentro de DIAGNOSTICO_TECNICO

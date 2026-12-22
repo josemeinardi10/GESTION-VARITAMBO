@@ -1,0 +1,5 @@
+PRO_06 Paso 6B - Fix V41
+
+- Ventana de entrada/salida/ajuste de stock centrada de forma explicita sobre el programa.
+- Boton visible y grande dentro del formulario: CONFIRMAR Y GUARDAR.
+- Se quitaron __pycache__ del paquete para evitar arrastres de versiones viejas.

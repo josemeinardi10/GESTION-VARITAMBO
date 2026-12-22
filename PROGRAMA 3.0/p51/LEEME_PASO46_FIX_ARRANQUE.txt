@@ -1,0 +1,13 @@
+VARITAMBO - PASO 46 - FIX DE ARRANQUE
+
+Correccion:
+- Se reubico la llamada final de inicio de la aplicacion.
+- Ahora se ejecuta despues de registrar los metodos de Ventas y Cobros.
+- La llamada ya no se ejecuta antes de definir las funciones agregadas en PASO 46.
+
+No se modifico la logica de ventas, recibos, caja ni cheques en este arreglo.
+
+Verificaciones:
+- Compilacion del archivo principal: correcta.
+- Integridad del ZIP: verificada.
+- No se pudo ejecutar una prueba funcional conectada a PostgreSQL/Excel en Windows.

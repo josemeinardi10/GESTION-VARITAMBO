@@ -1,0 +1,12 @@
+PRO_16 FIX FACTURACION CLIENTE NO CF - V116C
+
+Corrección aplicada:
+- Facturación deja de resolver el cliente solo por nombre.
+- El combo de clientes de Facturación ahora trabaja con el mismo criterio robusto de clave estable que Resúmenes/Recibos.
+- En Facturación e Historial el combo muestra "Nombre | CUIT: ..." cuando el cliente tiene CUIT, para evitar ambigüedades.
+- La resolución del cliente seleccionado prioriza clave estable (CUIT o UID interno) antes de emitir.
+- Al refrescar combos multi-PC se intenta restaurar la selección por clave estable, no solo por texto.
+- Si el usuario eligió un cliente distinto de CONSUMIDOR FINAL y el sistema no puede resolver un CUIT válido, la emisión se frena con aviso en lugar de facturar silenciosamente como consumidor final.
+
+Archivo tocado:
+- gv_core_facturacion.py

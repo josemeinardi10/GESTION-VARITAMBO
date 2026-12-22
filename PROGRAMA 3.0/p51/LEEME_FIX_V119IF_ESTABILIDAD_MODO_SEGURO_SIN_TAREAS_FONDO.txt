@@ -1,0 +1,10 @@
+PRO_16_FIX_V119IF_ESTABILIDAD_MODO_SEGURO_SIN_TAREAS_FONDO
+
+Cambio único:
+- Refuerzo de estabilidad para cierres nativos que seguían apareciendo luego de V119ID/V119IE.
+- Desactiva tareas automáticas de fondo no imprescindibles: backup automático diferido, actualización automática del dólar BNA, heartbeats/monitores periódicos internos de Tk y callbacks automáticos heredados.
+- Mantiene acciones manuales: backup seguro manual, botón Actualizar ahora del dólar BNA y sincronización manual multi-PC.
+
+No modifica datos, PDFs, backend, Remitos, Facturación, Órdenes de servicio, stock, cuenta corriente, resúmenes ni productos.
+
+Abrir siempre desde sistema.py.

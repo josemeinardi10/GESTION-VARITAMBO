@@ -1,0 +1,23 @@
+PROGRAMA GESTION 4 - APP MOVIL/TABLET V06
+
+Base: PRO_20_OS_MEMORIA_MULTIPC_POSTGRES_APP_MOVIL_PANEL_V05_AUTOREFRESH_REAL
+
+Cambios principales:
+- Correccion visual en la app Android: selector de cliente en Nueva orden/Nuevo remito ya no debe mostrar el aviso amarillo/negro RIGHT OVERFLOWED.
+- El selector de cliente usa ancho expandido y corta nombres largos con puntos suspensivos.
+- Domicilio/localidad/tambo/usina se muestran con limite seguro para evitar desbordes en celulares angostos.
+- Lista de items y dialogo de listas de precios ajustados para pantallas chicas.
+- Textos menores corregidos: Aclaración/Descripción.
+
+IMPORTANTE:
+- Esta version SI cambia la app Android. Para verla en el celular hay que recompilar/reinstalar la app.
+- La API y el programa de PC mantienen la base validada de V05 con auto-refresco real del panel Movil.
+
+Comandos recomendados:
+cd /d C:\APPGV_V06\varitambo_mobile_base\mobile_app
+flutter clean
+flutter pub get
+flutter build apk --debug
+
+APK generado:
+build\app\outputs\flutter-apk\app-debug.apk

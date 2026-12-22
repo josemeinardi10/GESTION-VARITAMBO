@@ -1,0 +1,33 @@
+PRO_16 - Remitos - Paso 3 - Blindaje multi-PC y auditoría
+Base: PRO_16_REMITOS_HISTORIAL_ENTREGAS_V114M.zip
+Salida: PRO_16_REMITOS_BLINDAJE_MULTI_PC_AUDITORIA_V114N.zip
+
+Qué agrega este paso:
+- bloqueo de edición por remito abierto entre PCs/instancias
+- detección de conflicto de versión antes de guardar cambios sobre un remito abierto
+- auditoría persistente dentro del remito y reutilización de la auditoría central del sistema
+- metadatos nuevos por remito: revision, updated_by, updated_by_owner
+
+Acciones auditadas:
+- REMITO_CREAR
+- REMITO_ACTUALIZAR
+- REMITO_CERRAR
+- REMITO_ANULAR
+- REMITO_ELIMINAR
+- REMITO_ABIERTO_CARGADO
+- REMITO_LLEVAR_A_FACTURACION
+- REMITO_BLOQUEO_DENEGADO
+- REMITO_CONFLICTO_VERSION
+
+Comportamiento multi-PC:
+- cuando un remito abierto se carga para edición, se toma un bloqueo lógico
+- si otra PC ya lo está editando, se avisa y no deja abrirlo para edición
+- antes de guardar, compara la revisión del remito cargado con la revisión actual
+- si cambió en otra instancia, corta el guardado y obliga a recargar el remito
+
+Archivos tocados:
+- gv_core_remitos.py
+
+Verificación:
+- py_compile OK
+- compileall OK

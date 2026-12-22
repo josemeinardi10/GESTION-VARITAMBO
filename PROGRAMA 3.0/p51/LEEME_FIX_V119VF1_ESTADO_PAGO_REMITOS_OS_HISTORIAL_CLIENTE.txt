@@ -1,0 +1,27 @@
+PRO_20 FIX V119VF1 - Estado de pago heredado en Historial del Cliente
+
+Base: PRO_20_OS_MEMORIA_MULTIPC_POSTGRES_PDFS_COMPARTIDOS_MULTIPC_FIX.zip
+
+Cambios aplicados:
+
+1) Historial completo del cliente
+   - En las pestañas Remitos y Órdenes de servicio el estado visible ahora se calcula también contra Resúmenes de cuenta.
+   - Si el remito/orden está cargado directamente en cuenta corriente y ese ítem está pagado, aparece PAGADO.
+   - Si el remito/orden fue facturado y la factura vinculada está pagada en cuenta corriente, también aparece PAGADO.
+   - Si está facturado pero la factura sigue pendiente, aparece FACTURADO / PENDIENTE DE PAGO.
+   - Si existe pago parcial, aparece PARCIAL o PARCIAL POR FACTURA.
+
+2) Resúmenes de cuenta
+   - Al usar “Marcar PDF pagado”, además del resumen se marcan como pagados los ítems incluidos en ese resumen.
+   - Esto evita que la factura/resumen figure pagado pero los comprobantes de origen queden visualmente pendientes.
+
+Archivos modificados:
+- gestorfacturaa_pro03_paso3d.py
+- gv_core_ctacte.py
+
+Verificación realizada:
+- Compilación completa de archivos .py principales con py_compile/compileall: OK.
+
+Nota operativa:
+- El cálculo es dinámico sobre los datos existentes. No borra ni reescribe remitos/órdenes.
+- Si hay datos viejos donde la relación con factura está guardada por número/ID, el historial intenta resolverla por factura vinculada e ítems de cuenta corriente.

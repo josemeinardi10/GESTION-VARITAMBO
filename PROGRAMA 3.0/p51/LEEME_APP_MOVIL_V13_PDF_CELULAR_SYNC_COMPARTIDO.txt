@@ -1,0 +1,44 @@
+PROGRAMA GESTION 4 - APP MOVIL V13
+PDF generado en celular/tablet + sincronizacion a carpeta compartida
+
+Base: V12_FLUJO_DEFINITIVO_FACTURACION
+
+Cambios principales:
+- La app Android genera una constancia PDF en el celular/tablet al guardar una orden o remito.
+- El PDF móvil es sin precios visibles y mantiene la lógica de constancia de campo.
+- El cuadro y PDF usan "Recibí conforme".
+- Al terminar de guardar, la app ofrece:
+  - Ver PDF
+  - Compartir PDF usando el menú de Android (WhatsApp, correo, Drive, etc.)
+  - Finalizar
+- El PDF queda guardado localmente en el dispositivo.
+- Al sincronizar, la app sube al servidor:
+  - datos de la orden/remito,
+  - cliente,
+  - ítems,
+  - firma,
+  - PDF generado en el celular.
+- La API guarda ese PDF en la carpeta compartida central del sistema, dentro de APP_MOVIL.
+- El documento sigue apareciendo en el panel Móvil como antes y mantiene valorización, stock, cuenta corriente y facturación de V12.
+
+IMPORTANTE:
+- Esta versión requiere recompilar/reinstalar la app Android porque cambia código de la app y agrega dependencias Flutter.
+- Hay que ejecutar flutter pub get antes de compilar.
+- La API también debe actualizarse a la V13 para recibir y guardar el PDF móvil sincronizado.
+
+Prueba recomendada:
+1. Descomprimir V13 en una carpeta nueva.
+2. Copiar el .env funcionando a varitambo_mobile_base/sync_api/.env.
+3. Ejecutar run_server.bat desde V13.
+4. Recompilar e instalar la app:
+   cd /d C:\APPGV_V13\varitambo_mobile_base\mobile_app
+   flutter create . --platforms=android
+   flutter clean
+   flutter pub get
+   flutter build apk --debug
+5. Instalar el APK en el celular.
+6. Crear orden de prueba, firmar, guardar.
+7. Probar Ver PDF y Compartir.
+8. Sincronizar.
+9. En PC, abrir panel Móvil y verificar que el PDF esté asociado/guardado en carpeta compartida.
+

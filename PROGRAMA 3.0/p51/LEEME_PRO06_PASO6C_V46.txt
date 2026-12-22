@@ -1,0 +1,11 @@
+PRO_06 Paso 6C - v46
+
+Cambios incluidos:
+- Cuando se agrega una compra o se genera un pedido PDF, si el ítem trae código y no existe en Productos, se crea automáticamente una sola vez usando ese código y la descripción de la compra/lista.
+- Si el producto ya existe por código o por descripción exacta única, no se duplica.
+- En Facturación, al escribir un código de producto existente, la descripción se completa automáticamente.
+- El código en Facturación sigue siendo opcional: si no se usa, la factura se puede emitir igual como antes.
+
+Archivos tocados:
+- gv_core_services.py
+- gv_core_facturacion.py

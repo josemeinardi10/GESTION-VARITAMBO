@@ -1,0 +1,13 @@
+PRO_08 - Paso 8D
+
+Cambios incluidos:
+- Alertas de stock en Productos.
+- Configuración por producto de stock mínimo, stock máximo y días sin movimiento.
+- Botón "Alertas stock…" con resumen de faltantes, bajo mínimo, sobrestock y productos sin movimiento.
+- Resaltado visual de alertas en la grilla de Productos.
+
+Criterios:
+- FALTANTE: stock actual <= 0
+- BAJO MÍNIMO: stock actual > 0 y <= stock mínimo configurado
+- SOBRESTOCK: stock actual > stock máximo configurado
+- SIN MOVIMIENTO: sin movimientos de stock o con último movimiento anterior al umbral configurado

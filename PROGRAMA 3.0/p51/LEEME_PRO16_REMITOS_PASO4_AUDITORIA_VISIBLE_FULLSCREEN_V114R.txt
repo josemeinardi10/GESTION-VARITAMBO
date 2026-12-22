@@ -1,0 +1,14 @@
+PRO_16 REMITOS PASO 4 - V114R
+
+Base:
+- PRO_16_REMITOS_FIX_BLOQUEO_EDICION_REAL_MULTI_PC_V114Q.zip
+
+Incluye:
+- Estado visible de edición del remito abierto en el formulario.
+- Panel de auditoría del remito dentro de Historial por clientes.
+- Refresco conjunto de historial, entregas, auditoría y estado de edición.
+- Inicio del programa en pantalla completa/maximizada al abrir.
+
+Verificaciones:
+- py_compile OK
+- compileall OK

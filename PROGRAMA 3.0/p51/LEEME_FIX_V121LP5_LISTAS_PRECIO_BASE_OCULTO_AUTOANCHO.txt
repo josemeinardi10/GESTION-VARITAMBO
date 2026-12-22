@@ -1,0 +1,14 @@
+PRO_20 FIX V121LP5 - LISTAS DE PRECIOS
+
+Base tomada: PRO_20_OS_MEMORIA_MULTIPC_POSTGRES_LISTAS_COLORES_ESTABLE_FIX.zip
+
+Cambios realizados:
+1) La casilla "Mostrar precio base" queda desactivada por defecto.
+2) Si se activa "Mostrar precio base", las columnas visibles se autoajustan al ancho real del listado para que Base, PRECIO AL PÚBLICO, IVA y c/IVA entren en pantalla sin depender del scroll horizontal.
+3) Se conserva el resaltado visual estable:
+   - PRECIO AL PÚBLICO: amarillo.
+   - c/IVA: verde.
+4) El cambio sigue siendo solo visual: no modifica cálculos, importación, edición, búsqueda, moneda ni datos guardados.
+
+Validación:
+- Compilación completa de archivos .py: OK.

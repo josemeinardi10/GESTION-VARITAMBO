@@ -1,0 +1,11 @@
+PRO_16 FIX V118Y
+
+Cambio:
+- Facturación > PDF de factura.
+- Se intercambió la ubicación de los bloques inferiores:
+  - el código QR AFIP ahora queda a la izquierda,
+  - el bloque de montos/totales queda a la derecha.
+- El bloque central de datos CAE se mantiene en el medio.
+
+Base usada:
+- PRO_16_FIX_V118X_SPLASH_LOGO_CLIENTE.zip

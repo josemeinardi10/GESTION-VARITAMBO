@@ -1,0 +1,31 @@
+V31 - App móvil/tablet - Estado para salir al campo y diagnóstico de sincronización
+
+Base: V30_NUMERACION_HISTORIAL_TABLET
+
+Cambios principales en la app Android/tablet:
+- Nueva tarjeta "Estado para salir al campo" en la pantalla principal.
+- Muestra clientes offline cargados.
+- Muestra cantidad de listas/precios offline cargados.
+- Muestra números reales disponibles para Órdenes de servicio y Remitos.
+- Muestra documentos pendientes de sincronizar.
+- Muestra fecha/hora de última sincronización correcta.
+- En pantalla Sincronizar se agrega botón "Probar conexión" para verificar la API antes de sincronizar.
+- La sincronización guarda fecha/hora del último OK.
+
+Objetivo:
+Antes de salir al campo, poder confirmar de un vistazo si la app tiene datos, numeración y conexión actualizada.
+
+Para probar:
+1. Actualizar API/programa desde esta carpeta si corresponde y copiar el .env funcionando.
+2. Recompilar la app:
+   cd /d C:\APPGV_V31\varitambo_mobile_base\mobile_app
+   flutter create . --platforms=android
+   flutter clean
+   flutter pub get
+   flutter build apk --debug
+3. Instalar APK en el celular/tablet.
+4. Abrir la app, ir a Sincronizar y probar "Probar conexión".
+5. Sincronizar.
+6. Volver al inicio y revisar la tarjeta "Estado para salir al campo".
+
+No modifica la lógica validada de V30: numeración reservada, historial, PDFs, adjuntos y sincronización.

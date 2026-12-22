@@ -1,0 +1,25 @@
+V23 - App móvil/tablet: fotos y adjuntos en órdenes/remitos
+
+Cambios principales:
+- En la app Android se agregó sección "Fotos / adjuntos" dentro de Nueva orden de servicio y Nuevo remito.
+- Permite sacar foto con la cámara.
+- Permite adjuntar imágenes desde galería.
+- Permite ver miniaturas y eliminar fotos antes de guardar.
+- Las fotos se guardan offline en el celular/tablet junto con el documento.
+- Al sincronizar, la app sube datos + PDF + firma + fotos/adjuntos al servidor.
+- La API guarda los adjuntos en la carpeta compartida central del sistema bajo APP_MOVIL/ADJUNTOS.
+- El panel Móvil de PC muestra cantidad de adjuntos y agrega botón "Abrir adjuntos".
+- Se aumentó el timeout de sincronización de la app para soportar subidas con fotos.
+
+Requiere recompilar/reinstalar la app Android:
+cd /d C:\APPGV_V23\varitambo_mobile_base\mobile_app
+flutter create . --platforms=android
+flutter clean
+flutter pub get
+flutter build apk --debug
+
+Después instalar:
+"%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe" -s IP_DEL_CELULAR:PUERTO install -r "C:\APPGV_V23\varitambo_mobile_base\mobile_app\build\app\outputs\flutter-apk\app-debug.apk"
+
+También actualizar la API del servidor y copiar el .env funcionando a:
+C:\APPGV_V23\varitambo_mobile_base\sync_api\.env

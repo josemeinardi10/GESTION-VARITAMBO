@@ -1,0 +1,16 @@
+PRO_15 PASO 15G.1 FIX V111L
+
+Qué corrige:
+- La emisión de factura ya no deja congelada la interfaz mientras espera la respuesta de AFIP.
+- La solicitud de CAE se ejecuta en segundo plano.
+- Se muestra una ventana de progreso durante la emisión.
+- El botón Emitir queda deshabilitado mientras dura el proceso para evitar dobles emisiones.
+- Se mantiene la misma lógica de guardado, PDF, cola de pendientes y mensajes de error.
+
+Cómo probar:
+1. Abrir Facturación.
+2. Cargar una factura válida.
+3. Emitir.
+4. Verificar que aparezca la ventana de progreso.
+5. Mientras AFIP responde, confirmar que la interfaz no quede como "No responde".
+6. Al terminar, verificar guardado, PDF, historial y sincronización.

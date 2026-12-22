@@ -1,0 +1,12 @@
+PRO_16 FIX FACTURACION CLIENTE NO CF V116D
+
+Ajuste aplicado:
+- se rehizo la resolución del cliente seleccionado en Facturación
+- ya no depende de forma débil del mapa compartido del combo
+- ahora resuelve por texto visible, nombre, CUIT y clave interna, con snapshot propio de Facturación
+- al cambiar/refrescar el combo, conserva la selección real del cliente
+- al emitir, guarda el cliente resuelto dentro del contexto de emisión y lo vuelve a usar al generar PDF/guardado
+- si el cliente no trae condición IVA y se emite Factura A, infiere Responsable Inscripto para no caer en lógica de Consumidor Final
+
+Objetivo del fix:
+- evitar que un cliente seleccionado termine emitiéndose/guardándose como CONSUMIDOR FINAL

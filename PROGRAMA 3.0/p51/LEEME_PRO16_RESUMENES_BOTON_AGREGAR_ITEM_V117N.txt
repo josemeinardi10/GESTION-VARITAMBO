@@ -1,0 +1,2 @@
+Ajuste V117N: en Resúmenes de cuenta vuelve a quedar visible el botón "Agregar item" en su ubicación original junto al formulario de carga.
+Se mantiene la barra con submenús y el menú contextual; solo se deja de ocultar ese botón específico.

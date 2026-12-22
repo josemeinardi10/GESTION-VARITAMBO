@@ -1,0 +1,22 @@
+PRO_20 FIX V121PERF2 - NAVEGACION MAS LIVIANA
+
+Base usada:
+PRO_20_OS_MEMORIA_MULTIPC_POSTGRES_NAVEGACION_FLUIDA_FIX.zip
+
+Cambios:
+- Se mantiene Listas de precios con colores visibles y Mostrar precio base desactivado por defecto.
+- Se reduce la carga al navegar entre pestanas principales.
+- El estilo visual moderno de cada pestana se aplica solo una vez por firma visual, no en cada cambio repetido.
+- Al salir de Listas de precios se cancelan repintados/overlays pendientes para que no sigan trabajando en otras pestanas.
+- El repintado amarillo/verde de Listas queda con debounce mas alto para evitar micro-repintados al navegar o hacer scroll.
+
+No se tocaron:
+- Calculos de precios.
+- Datos guardados.
+- Importaciones.
+- Moneda USD/ARS.
+- PostgreSQL.
+- Facturacion, recibos, remitos, ordenes, caja ni cheques.
+
+Verificacion:
+- Compilacion completa de archivos .py: OK.

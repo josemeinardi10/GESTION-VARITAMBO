@@ -1,0 +1,9 @@
+PRO_05 Paso 5I - ajuste visual listas - v23
+
+Cambio realizado:
+- La columna "PRECIO AL PÚBLICO" ahora se muestra resaltada en color amarillo clarito.
+- Se separó visualmente como una columna destacada a la derecha para que toda la columna quede diferenciada.
+- La selección, el scroll y las acciones siguen sincronizadas con la tabla principal.
+
+Archivo tocado:
+- gestorfacturaa_pro03_paso3d.py

@@ -1,0 +1,5 @@
+Ajuste v29:
+- Corrección de arranque congelado.
+- Se eliminó el render pesado síncrono de Listas dentro del post-init.
+- La reconstrucción de pestañas de listas ahora puede hacerse sin renderizar filas al abrir.
+- El render de listas se difiere al entrar a la pestaña Listas.

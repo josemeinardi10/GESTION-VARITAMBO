@@ -1,0 +1,22 @@
+PRO_16_FIX_V119U_SYNC_AUTO_CONTROLADA_MULTIPC
+
+Cambio único:
+- Reactiva la sincronización automática multi-PC de forma controlada.
+
+Características:
+- Intervalo largo por defecto: 5 minutos.
+- Primer control diferido: 2 minutos después del arranque/login.
+- Solo funciona con backend PostgreSQL.
+- Solo aplica cambios cuando la aplicación está en reposo y sin ventanas modales.
+- Espera después de guardados locales para evitar pisar trabajo en curso.
+- Usa backoff largo ante errores de conexión.
+- No reactiva el auto-sync viejo de Remitos, ni BNA automático, ni tareas de fondo antiguas.
+- Mantiene el botón manual Sincronizar ahora.
+
+Nuevo panel:
+Sistema > Sincronización multi-PC > Sincronización automática controlada…
+
+Log:
+LOGS/CRASH/sync_auto_v119u.txt
+
+No modifica datos por sí solo salvo recargar desde el backend activo cuando detecta cambios remotos y la app está en reposo.

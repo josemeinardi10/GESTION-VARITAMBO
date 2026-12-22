@@ -1,0 +1,19 @@
+PRO_16 FIX V118ZC
+
+Base usada:
+- PRO_16_FIX_V118ZB_ORDENES_SERVICIO_LOGIN_OK.zip
+
+Cambio:
+- Órdenes de servicio ahora impacta stock al guardar la orden.
+
+Reglas implementadas:
+- Si un repuesto tiene código y ese código existe en Productos, al guardar la orden se descuenta stock por la cantidad usada.
+- Si el código no existe en Productos, no se descuenta nada y el repuesto queda cargado manualmente en la orden.
+- La descripción sigue autocompletándose si el código existe en Productos.
+- Si se modifica una orden ya guardada, primero se revierten los movimientos de stock anteriores de esa orden y después se aplican los nuevos, para evitar descuentos duplicados.
+- Regenerar el PDF desde el historial no toca stock.
+- El historial muestra en la vista interna si hubo movimientos de stock y avisos.
+
+Verificación:
+- Compilación sintáctica completa de todos los .py sin errores.
+- Prueba interna de sincronización de stock: guardar orden descuenta, modificar orden revierte y vuelve a aplicar sin duplicar.

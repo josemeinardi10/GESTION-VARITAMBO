@@ -1,0 +1,55 @@
+PRO_05 PASO 5D
+================
+
+Objetivo
+--------
+Endurecer flujos sensibles y consistencia entre caja / cuenta corriente / resúmenes / recibos / pagos a proveedores.
+
+Archivos tocados
+----------------
+- gv_core_ctacte.py
+- gv_core_operaciones.py
+- gv_data_backend.py
+
+Cambios principales
+-------------------
+1) Cuenta corriente / resúmenes
+- _res_guardar_saldo_pendiente() ahora persiste con _repo_save_many({"resumenes": ...}) y revierte cambios si falla.
+- _res_generar_stmt() ahora guarda resúmenes + recibos de forma atómica con _repo_save_many(...).
+- Si falla la persistencia después de generar el PDF, revierte memoria y elimina el PDF nuevo.
+- _res_eliminar_stmt() ahora persiste resúmenes/recibos de forma atómica y recién elimina el PDF del disco después de guardar bien.
+
+2) Edición de recibos
+- _rec_editar_recibo() quedó endurecida:
+  - recalcula monto_total
+  - ajusta saldo_base si el recibo estaba aplicado automáticamente
+  - sincroniza correctamente el movimiento de caja cuando cambia el efectivo
+  - usa _repo_save_many({"recibos", "resumenes", "caja"})
+  - si falla, revierte recibos / resúmenes / caja y limpia el PDF nuevo
+- Esto corrige una inconsistencia anterior: editar un recibo con efectivo podía dejar caja desactualizada.
+
+3) Proveedores
+- _save_proveedores() ya no fuerza JSON directo si existe repositorio; usa _repo_save_proveedores(...) cuando está disponible.
+- Mantiene sincronización legacy a Excel.
+
+4) Reglas de negocio
+- validate_business_rules() ahora revisa también pagos a proveedores en efectivo contra caja_ref.
+- Se corrigió chequeo de importe negativo en resúmenes (usa monto del item).
+- Se agregaron advertencias cuando un resumen referencia recibos inexistentes.
+
+Pruebas recomendadas
+--------------------
+1. Editar un recibo con efectivo y cambiarle el monto.
+2. Editar un recibo quitando totalmente el efectivo.
+3. Verificar que caja se actualice bien después de guardar.
+4. Generar un resumen y validar que se guarde junto con recibos sin inconsistencias.
+5. Eliminar el último resumen y comprobar que:
+   - recalcula el estado de cuenta
+   - persiste bien
+   - elimina el PDF solo al final
+6. Ejecutar Datos > Validar reglas de negocio.
+
+Notas
+-----
+- No se cambia la lógica de negocio visual; el foco de este paso es robustez transaccional y consistencia.
+- Compatible con local_json y postgres mediante la capa actual de repositorios/backend.

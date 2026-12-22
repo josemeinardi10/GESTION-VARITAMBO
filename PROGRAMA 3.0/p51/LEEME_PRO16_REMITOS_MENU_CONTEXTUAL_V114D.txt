@@ -1,0 +1,10 @@
+PRO_16 REMITOS V114D
+
+Cambios incluidos:
+- Historial de remitos con menú contextual por clic secundario sobre cada remito.
+- Se eliminaron los botones inferiores del historial.
+- Opciones nuevas en el menú contextual: Anular remito y Eliminar remito.
+- Tanto Anular como Eliminar revierten movimientos del remito y recalculan stock/costos.
+- Si el remito impactó cuenta corriente, también revierte ese impacto cuando no tiene recibos aplicados.
+- Los campos del cliente manual/casual ahora solo se muestran cuando se activa la opción correspondiente.
+- El PDF de remitos ahora sale con ORIGINAL y DUPLICADO dentro del mismo archivo.

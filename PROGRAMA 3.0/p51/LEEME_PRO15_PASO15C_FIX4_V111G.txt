@@ -1,0 +1,6 @@
+PRO_15 Paso 15C FIX4 V111G
+
+- Se rehizo la estética de la pantalla de carga con fondo más suave y difuminados.
+- Se mantuvo el logo oficial exacto, sin deformarlo.
+- Se corrigió el comportamiento topmost: la splash solo se eleva al mostrarse y luego deja de quedar siempre arriba.
+- Se conserva el cierre rápido para no bloquear la ventana principal.

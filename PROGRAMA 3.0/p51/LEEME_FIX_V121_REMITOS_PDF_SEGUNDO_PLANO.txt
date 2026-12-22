@@ -1,0 +1,25 @@
+VARITAMBO PC - PASO 1: GENERACION DE PDF DE REMITOS EN SEGUNDO PLANO
+
+Base de trabajo:
+- Se conserva la base PC recibida con la correccion previa de facturacion desde resumenes.
+- No se modifica el esquema de PostgreSQL ni las reglas de stock/cuenta corriente.
+
+Cambio:
+- Una vez persistidos el remito y sus impactos, la generacion del PDF se ejecuta en un hilo de trabajo.
+- Se muestra una ventana no modal con barra animada e indicacion del remito que se procesa.
+- El usuario puede seguir usando otras secciones mientras se genera el PDF.
+- La ventana se puede ocultar; ocultarla no cancela el trabajo.
+- El hilo secundario solo genera el archivo PDF usando una copia de los datos. Las actualizaciones de interfaz y el registro del archivo se ejecutan en el hilo principal.
+- Se impide iniciar otro guardado de remito mientras el PDF anterior siga en proceso, para evitar duplicaciones durante esa fase.
+- El formulario se limpia antes de liberar la interfaz para que la finalizacion del PDF no borre datos que el usuario empiece a cargar luego.
+
+Alcance y limites de este paso:
+- Este paso desacopla la generacion del PDF de remitos. La validacion, los calculos, la actualizacion de stock/cuenta corriente y la persistencia previa al PDF siguen ejecutandose como antes.
+- Facturacion ya dispone de un flujo asincrono para la llamada a ARCA/AFIP en esta base, pero esta entrega no cambia toda la finalizacion de factura.
+- Ordenes de servicio y recibos se abordaran por separado despues de validar este primer cambio.
+
+Validacion realizada:
+- Compilacion sintactica de todos los archivos Python: correcta.
+- Se verifico estaticamente que _rem_generar_pdf no usa self ni widgets y puede recibir una copia de los datos.
+- La suite de regresion local existente arrojo 3 pruebas OK y 4 errores previos/de configuracion de fixture: las pruebas de factura/reportes fallan porque _RegressionApp no tiene atributo 'remitos'. No se atribuyen esos errores a este cambio; deben corregirse/confirmarse con la base de pruebas correspondiente.
+- No se ejecuto la aplicacion con una base PostgreSQL real ni se hizo una prueba manual de interfaz. Validar en una copia de datos antes de instalar sobre el entorno habitual.

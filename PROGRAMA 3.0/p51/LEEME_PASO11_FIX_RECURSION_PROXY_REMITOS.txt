@@ -1,0 +1,30 @@
+PASO 11 — Corrección del RecursionError en la preparación de remitos
+
+Problema observado en la captura del usuario:
+  RecursionError: maximum recursion depth exceeded
+  al preparar el remito, antes de confirmar el guardado.
+
+Causa corregida en el código:
+  La preparación en segundo plano clonaba la instancia principal de Tkinter con
+  copy.copy(self). La instancia de la aplicación contiene referencias internas a
+  Tk, widgets, masters y callbacks; clonar la instancia de interfaz no es seguro y
+  puede producir ciclos/recursión.
+
+Cambio:
+  - El worker construye ahora un proxy SimpleNamespace sin heredar ni clonar la
+    instancia Tk.
+  - Las variables de interfaz se convierten en variables de solo lectura con los
+    valores capturados en el hilo principal.
+  - Los datos tipo dict/list/set/tuple se copian usando un memo compartido para
+    preservar referencias repetidas y ciclos de datos sin volver a clonar la app.
+  - La interfaz sigue actualizándose exclusivamente desde el hilo principal.
+
+Validaciones realizadas:
+  - Compilación de los módulos Python.
+  - Compilación de todo el proyecto.
+  - Verificación de integridad del ZIP.
+
+Límite de validación:
+  No se ha probado contra la base PostgreSQL real del usuario. Probar con una copia
+  de seguridad y verificar remito, stock, cuenta corriente y PDF antes de sustituir
+  la versión operativa.

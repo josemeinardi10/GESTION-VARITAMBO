@@ -1,0 +1,14 @@
+PRO_05 Paso 5I - Fix V28
+
+Objetivo:
+- corregir el arranque lento o ventana en blanco/no responde luego de los cambios en listas.
+
+Cambios:
+- carga diferida de widgets pesados por pestaña en listas
+- render de la pestaña activa de listas solo cuando realmente se usa
+- arranque inicial escalonado con after(...) para que la ventana principal pinte antes de ejecutar refrescos pesados
+- se mantienen los colores de PRECIO AL PUBLICO y c/IVA
+- se mantiene la vista aislada por doble clic
+
+Archivo tocado:
+- gestorfacturaa_pro03_paso3d.py

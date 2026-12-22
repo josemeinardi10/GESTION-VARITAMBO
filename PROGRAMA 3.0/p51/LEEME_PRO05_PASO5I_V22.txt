@@ -1,0 +1,5 @@
+PRO_05 Paso 5I V22
+
+- En listas, la columna s/IVA pasa a llamarse PRECIO AL PUBLICO.
+- Se aumenta el ancho de la columna y se alinea a la derecha para destacar mejor ese valor.
+- Se mantiene intacto el calculo: base + margen, sin IVA.

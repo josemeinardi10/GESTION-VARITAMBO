@@ -1,0 +1,1204 @@
+# -*- coding: utf-8 -*-
+from __future__ import annotations
+
+import copy
+import os
+import traceback
+from datetime import datetime
+import tkinter as tk
+from tkinter import ttk, messagebox
+
+import gv_core_config as cfg
+from gv_core_logs import log_event, log_exception
+from gv_core_utils import (
+    abrir_pdf,
+    fmt_money_es,
+    hoy_str,
+    parse_fecha_ddmmyyyy,
+    safe_float,
+    sanitize_name,
+    solo_digitos,
+)
+from gv_core_shared_files import build_shared_document_folder, register_generated_file
+from gv_core_services import (
+    producto_precio_lista_info,
+    stock_get_actual,
+    _persist_payloads,
+    _producto_buscar_para_stock,
+    _productos_ensure_root,
+    _snapshot_attr,
+    _stock_ensure_root,
+    _stock_recalcular_producto,
+    _costos_recalcular_desde_historial,
+)
+
+
+REMITOS_DEFAULT = {'_meta': {'next_id': 1, 'next_num': 1}, 'items': []}
+
+
+# ===== Helpers =====
+
+def _rem_default_payload() -> dict:
+    return copy.deepcopy(REMITOS_DEFAULT)
+
+
+def _rem_ensure_root(self) -> dict:
+    root = getattr(self, 'remitos', None)
+    if not isinstance(root, dict):
+        root = _rem_default_payload()
+        self.remitos = root
+    meta = root.setdefault('_meta', {})
+    try:
+        meta['next_id'] = int(meta.get('next_id', 1) or 1)
+    except Exception:
+        meta['next_id'] = 1
+    try:
+        meta['next_num'] = int(meta.get('next_num', 1) or 1)
+    except Exception:
+        meta['next_num'] = 1
+    if not isinstance(root.get('items'), list):
+        root['items'] = []
+    return root
+
+
+def _rem_cliente_key(self, row: dict | None, ensure: bool = False) -> str:
+    if not isinstance(row, dict):
+        return ''
+    try:
+        fn = getattr(self, '_cli_key_for_record', None)
+        if callable(fn):
+            value = str(fn(row, ensure=ensure) or '').strip()
+            if value:
+                return value
+    except Exception:
+        pass
+    return solo_digitos(row.get('cuit', '')) or str(row.get('_uid', '') or row.get('UID_INTERNO', '') or '').strip()
+
+
+def _rem_cliente_find_by_key(self, key: str):
+    key_txt = str(key or '').strip()
+    if not key_txt:
+        return None
+    try:
+        fn = getattr(self, '_cli_find_by_key', None)
+        if callable(fn):
+            row = fn(key_txt)
+            if row is not None:
+                return row
+    except Exception:
+        pass
+    for row in list(getattr(self, 'clientes', []) or []):
+        if _rem_cliente_key(self, row, ensure=False) == key_txt:
+            return row
+    return None
+
+
+def _rem_cliente_display(self, row: dict | None) -> str:
+    if not isinstance(row, dict):
+        return ''
+    nombre = str(row.get('nombre', '') or '').strip()
+    cuit = str(row.get('cuit', '') or '').strip()
+    if cuit:
+        return f'{nombre} | CUIT: {cuit}'
+    return f'{nombre} | SIN CUIT'
+
+
+def _rem_get_selected_key(self, combo_value: str | None = None) -> str:
+    value = str(combo_value if combo_value is not None else getattr(self, 'rem_cliente_var', tk.StringVar()).get() or '').strip()
+    mapping = getattr(self, '_rem_combo_map', {}) or {}
+    key = str(mapping.get(value) or '').strip()
+    if key:
+        return key
+    for row in list(getattr(self, 'clientes', []) or []):
+        txt = _rem_cliente_display(self, row)
+        if txt == value:
+            return _rem_cliente_key(self, row, ensure=False)
+    return ''
+
+
+def _rem_find_producto(self, codigo: str = '', descripcion: str = '') -> dict | None:
+    try:
+        return _producto_buscar_para_stock(self, codigo=str(codigo or ''), descripcion=str(descripcion or ''))
+    except Exception:
+        pass
+    codigo_norm = str(codigo or '').strip().casefold()
+    desc_norm = str(descripcion or '').strip().casefold()
+    root = getattr(self, 'productos', {}) or {}
+    items = list((root.get('items') or [])) if isinstance(root, dict) else []
+    for item in items:
+        cods = [
+            str(item.get('codigo_interno', '') or '').strip().casefold(),
+            str(item.get('codigo', '') or '').strip().casefold(),
+            str(item.get('codigo_barras', '') or '').strip().casefold(),
+        ]
+        if codigo_norm and codigo_norm in cods:
+            return item
+    for item in items:
+        desc = str(item.get('descripcion', '') or '').strip().casefold()
+        if desc_norm and desc_norm == desc:
+            return item
+    return None
+
+
+def _rem_lookup_precio(self, producto: dict | None, codigo: str = '', descripcion: str = '') -> float:
+    info = producto_precio_lista_info(self, producto, codigo=codigo, descripcion=descripcion)
+    return safe_float((info or {}).get('precio_sugerido', 0.0) or 0.0)
+
+
+def _rem_calc_totals(items: list[dict]) -> tuple[float, float]:
+    subtotal = 0.0
+    qty_total = 0.0
+    for row in list(items or []):
+        qty_total += safe_float(row.get('cantidad', 0.0))
+        subtotal += safe_float(row.get('total', 0.0))
+    return qty_total, subtotal
+
+
+def _rem_tree_selected_index(tree: ttk.Treeview) -> int:
+    try:
+        sel = tree.selection()
+        if not sel:
+            return -1
+        iid = str(sel[0])
+        if iid.startswith('item_'):
+            return int(iid.split('_', 1)[1])
+    except Exception:
+        pass
+    return -1
+
+
+def _rem_unique_pdf_path(folder: str, numero: str, cliente: str) -> str:
+    os.makedirs(folder, exist_ok=True)
+    fecha_stamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+    stem = f'REMITO_{sanitize_name(numero or "SINNUM", 40)}_{sanitize_name(cliente or "CLIENTE", 40)}_{fecha_stamp}'
+    base = os.path.join(folder, stem + '.pdf')
+    if not os.path.exists(base):
+        return base
+    idx = 2
+    while True:
+        candidate = os.path.join(folder, f'{stem}_{idx}.pdf')
+        if not os.path.exists(candidate):
+            return candidate
+        idx += 1
+
+
+def _rem_build_pdf_folder(self, remito: dict) -> str:
+    cliente = str(remito.get('cliente_nombre', '') or '').strip() or 'CLIENTE_CASUAL'
+    fecha = str(remito.get('fecha', '') or hoy_str())
+    try:
+        shared_folder = build_shared_document_folder(
+            self,
+            kind='pdf',
+            tipo='REMITOS',
+            entidad=cliente,
+            fecha=fecha,
+            usar_entidad=True,
+            usar_fecha=True,
+            subfolders=None,
+            create=True,
+        )
+        if shared_folder:
+            return shared_folder
+    except Exception:
+        pass
+    dt = parse_fecha_ddmmyyyy(fecha) or datetime.now()
+    month_folder = f'{dt.month:02d}-{dt.year:04d}'
+    folder = os.path.join(cfg.CARPETA_REMITOS, sanitize_name(cliente) or 'CLIENTE_CASUAL', f'{dt.year:04d}', month_folder)
+    os.makedirs(folder, exist_ok=True)
+    return folder
+
+
+def _rem_update_manual_state(self):
+    manual = bool(getattr(self, 'rem_cliente_manual_var', tk.BooleanVar(value=False)).get())
+    state_combo = 'disabled' if manual else 'readonly'
+    state_entry = 'normal' if manual else 'disabled'
+    try:
+        self.rem_combo.configure(state=state_combo)
+    except Exception:
+        pass
+    for widget in getattr(self, '_rem_manual_widgets', []) or []:
+        try:
+            widget.configure(state=state_entry)
+        except Exception:
+            pass
+    if manual:
+        try:
+            self.rem_cliente_var.set('')
+        except Exception:
+            pass
+
+
+def _rem_limpiar_formulario(self):
+    try:
+        self.rem_fecha_var.set(hoy_str())
+        self.rem_cliente_var.set('')
+        self.rem_cliente_manual_var.set(False)
+        self.rem_manual_nombre_var.set('')
+        self.rem_manual_cuit_var.set('')
+        self.rem_manual_tel_var.set('')
+        self.rem_manual_dir_var.set('')
+        self.rem_obs_var.set('')
+        self.rem_codigo_var.set('')
+        self.rem_desc_var.set('')
+        self.rem_cant_var.set('1')
+        self.rem_precio_var.set('')
+        self.rem_modo_var.set('Solo entrega')
+        self.rem_usa_precios_var.set(False)
+        self.rem_mostrar_precios_pdf_var.set(False)
+        self.rem_permitir_negativo_var.set(False)
+        self.rem_items_actuales = []
+        _rem_update_manual_state(self)
+        _rem_refrescar_items_tree(self)
+    except Exception:
+        pass
+
+
+# ===== UI =====
+
+def _rem_refrescar_combo_clientes(self):
+    valores = []
+    mapping = {}
+    for row in list(getattr(self, 'clientes', []) or []):
+        txt = _rem_cliente_display(self, row)
+        key = _rem_cliente_key(self, row, ensure=False)
+        if txt and key:
+            valores.append(txt)
+            mapping[txt] = key
+    try:
+        valores = sorted(valores, key=lambda x: x.casefold())
+    except Exception:
+        pass
+    self._rem_combo_map = mapping
+    try:
+        self.rem_combo['values'] = valores
+    except Exception:
+        pass
+
+
+def _rem_filtrar_combo_clientes(self):
+    texto = str(getattr(self, 'rem_cli_buscar_var', tk.StringVar()).get() or '').strip()
+    modo = str(getattr(self, 'rem_cli_buscar_por', tk.StringVar()).get() or 'Todos')
+    valores = []
+    mapping = {}
+    for row in list(getattr(self, 'clientes', []) or []):
+        ok = True
+        try:
+            fn = getattr(self, '_cliente_match', None)
+            if callable(fn):
+                ok = bool(fn(row, texto, modo))
+        except Exception:
+            ok = True
+        if not ok:
+            continue
+        txt = _rem_cliente_display(self, row)
+        key = _rem_cliente_key(self, row, ensure=False)
+        if txt and key:
+            valores.append(txt)
+            mapping[txt] = key
+    try:
+        valores = sorted(valores, key=lambda x: x.casefold())
+    except Exception:
+        pass
+    self._rem_combo_map = mapping
+    try:
+        self.rem_combo['values'] = valores
+    except Exception:
+        pass
+
+
+def _rem_limpiar_busqueda(self):
+    try:
+        self.rem_cli_buscar_var.set('')
+        self.rem_cli_buscar_por.set('Todos')
+    except Exception:
+        pass
+    _rem_refrescar_combo_clientes(self)
+
+
+def _rem_on_select_cliente(self, _event=None):
+    if bool(self.rem_cliente_manual_var.get()):
+        return
+    key = _rem_get_selected_key(self)
+    cli = _rem_cliente_find_by_key(self, key)
+    if not isinstance(cli, dict):
+        return
+    try:
+        self.rem_manual_nombre_var.set(str(cli.get('nombre', '') or ''))
+        self.rem_manual_cuit_var.set(str(cli.get('cuit', '') or ''))
+        self.rem_manual_tel_var.set(str(cli.get('telefono', '') or ''))
+        self.rem_manual_dir_var.set(str(cli.get('direccion', '') or ''))
+    except Exception:
+        pass
+
+
+def _rem_autocompletar_producto(self, _event=None):
+    codigo = str(self.rem_codigo_var.get() or '').strip()
+    desc = str(self.rem_desc_var.get() or '').strip()
+    prod = _rem_find_producto(self, codigo=codigo, descripcion=desc)
+    if not prod:
+        return
+    if not codigo:
+        try:
+            self.rem_codigo_var.set(str(prod.get('codigo_interno', '') or prod.get('codigo', '') or ''))
+        except Exception:
+            pass
+    if not desc:
+        try:
+            self.rem_desc_var.set(str(prod.get('descripcion', '') or ''))
+        except Exception:
+            pass
+    if bool(self.rem_usa_precios_var.get()) and not str(self.rem_precio_var.get() or '').strip():
+        precio = _rem_lookup_precio(self, prod, codigo=codigo, descripcion=desc)
+        if precio > 0:
+            self.rem_precio_var.set(str(round(precio, 2)))
+
+
+def _rem_refrescar_items_tree(self):
+    tree = getattr(self, 'rem_items_tree', None)
+    if tree is None:
+        return
+    try:
+        for iid in tree.get_children(''):
+            tree.delete(iid)
+    except Exception:
+        pass
+    items = list(getattr(self, 'rem_items_actuales', []) or [])
+    for idx, row in enumerate(items):
+        tree.insert('', 'end', iid=f'item_{idx}', values=(
+            str(row.get('codigo', '') or ''),
+            str(row.get('descripcion', '') or ''),
+            f"{safe_float(row.get('cantidad', 0.0)):.2f}",
+            fmt_money_es(safe_float(row.get('precio_unit', 0.0))),
+            fmt_money_es(safe_float(row.get('total', 0.0))),
+            fmt_money_es(safe_float(row.get('stock_previo', 0.0))),
+            fmt_money_es(safe_float(row.get('stock_resultante', 0.0))),
+        ))
+    qty_total, subtotal = _rem_calc_totals(items)
+    try:
+        self.rem_total_items_var.set(fmt_money_es(qty_total))
+        self.rem_total_var.set(fmt_money_es(subtotal))
+    except Exception:
+        pass
+
+
+def _rem_agregar_item(self):
+    codigo = str(self.rem_codigo_var.get() or '').strip()
+    descripcion = str(self.rem_desc_var.get() or '').strip()
+    cantidad = safe_float(self.rem_cant_var.get())
+    if cantidad <= 0:
+        messagebox.showwarning('Remitos', 'Ingresá una cantidad mayor a 0.')
+        return
+    prod = _rem_find_producto(self, codigo=codigo, descripcion=descripcion)
+    if not prod:
+        messagebox.showwarning('Remitos', 'No se encontró el producto. Cargá un código o descripción existente en Productos.')
+        return
+    codigo_final = str(prod.get('codigo_interno', '') or prod.get('codigo', '') or codigo).strip()
+    desc_final = str(prod.get('descripcion', '') or descripcion or codigo_final).strip()
+    precio_unit = 0.0
+    if bool(self.rem_usa_precios_var.get()):
+        precio_unit = safe_float(self.rem_precio_var.get())
+        if abs(precio_unit) <= 0.0000001:
+            precio_unit = _rem_lookup_precio(self, prod, codigo=codigo_final, descripcion=desc_final)
+    stock_previo = safe_float(stock_get_actual(self, int(prod.get('id') or 0)))
+    row = {
+        'producto_id': int(prod.get('id') or 0),
+        'codigo': codigo_final,
+        'descripcion': desc_final,
+        'cantidad': cantidad,
+        'precio_unit': precio_unit,
+        'total': round(cantidad * precio_unit, 2),
+        'stock_previo': stock_previo,
+        'stock_resultante': stock_previo - cantidad,
+    }
+    items = list(getattr(self, 'rem_items_actuales', []) or [])
+    items.append(row)
+    self.rem_items_actuales = items
+    self.rem_codigo_var.set('')
+    self.rem_desc_var.set('')
+    self.rem_cant_var.set('1')
+    if not bool(self.rem_usa_precios_var.get()):
+        self.rem_precio_var.set('')
+    _rem_refrescar_items_tree(self)
+
+
+def _rem_quitar_item(self):
+    tree = getattr(self, 'rem_items_tree', None)
+    if tree is None:
+        return
+    idx = _rem_tree_selected_index(tree)
+    items = list(getattr(self, 'rem_items_actuales', []) or [])
+    if idx < 0 or idx >= len(items):
+        return
+    del items[idx]
+    self.rem_items_actuales = items
+    _rem_refrescar_items_tree(self)
+
+
+def _rem_validate_context(self) -> tuple[dict | None, str, str]:
+    manual = bool(self.rem_cliente_manual_var.get())
+    if manual:
+        nombre = str(self.rem_manual_nombre_var.get() or '').strip()
+        if not nombre:
+            raise ValueError('Ingresá el nombre del cliente casual/manual.')
+        return ({
+            'nombre': nombre,
+            'cuit': str(self.rem_manual_cuit_var.get() or '').strip(),
+            'telefono': str(self.rem_manual_tel_var.get() or '').strip(),
+            'direccion': str(self.rem_manual_dir_var.get() or '').strip(),
+        }, '', 'manual')
+    key = _rem_get_selected_key(self)
+    cliente = _rem_cliente_find_by_key(self, key)
+    if not isinstance(cliente, dict):
+        raise ValueError('Seleccioná un cliente de la lista o activá cliente manual/casual.')
+    return (cliente, key, 'cliente')
+
+
+def _rem_generar_pdf(self, remito: dict, path: str) -> str:
+    from reportlab.lib import colors
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+    from reportlab.lib.units import mm
+    from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+    from reportlab.lib.utils import ImageReader
+    from xml.sax.saxutils import escape
+
+    def _img_fit(path_img: str, max_w: float, max_h: float):
+        try:
+            if not path_img or not os.path.exists(path_img):
+                return ''
+            ir = ImageReader(path_img)
+            iw, ih = ir.getSize()
+            if not iw or not ih:
+                return ''
+            scale = min(float(max_w) / float(iw), float(max_h) / float(ih))
+            return Image(path_img, width=float(iw) * scale, height=float(ih) * scale)
+        except Exception:
+            return ''
+
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    doc = SimpleDocTemplate(path, pagesize=A4, leftMargin=12*mm, rightMargin=12*mm, topMargin=10*mm, bottomMargin=12*mm)
+    styles = getSampleStyleSheet()
+    st_title = ParagraphStyle('rem_title', parent=styles['Heading1'], fontName='Helvetica-Bold', fontSize=16, leading=18, textColor=colors.HexColor('#1f2d3d'), spaceAfter=4)
+    st_sub = ParagraphStyle('rem_sub', parent=styles['Normal'], fontName='Helvetica', fontSize=8.8, leading=11, textColor=colors.HexColor('#4a5663'))
+    st_label = ParagraphStyle('rem_label', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=8.6, leading=10, textColor=colors.HexColor('#304050'))
+    st_val = ParagraphStyle('rem_val', parent=styles['Normal'], fontName='Helvetica', fontSize=8.6, leading=10, textColor=colors.black)
+    st_note = ParagraphStyle('rem_note', parent=styles['Normal'], fontName='Helvetica', fontSize=8, leading=10, textColor=colors.HexColor('#5b6770'))
+
+    logo_v = _img_fit(cfg.ruta_recurso(cfg.LOGO_ARCHIVO), 56*mm, 20*mm)
+    logo_d = _img_fit(cfg.ruta_recurso('delaval.png'), 44*mm, 11*mm)
+    logos = []
+    if logo_v:
+        logos.append([logo_v])
+    if logo_d:
+        logos.append([logo_d])
+    logos_tbl = Table(logos if logos else [['']], colWidths=[58*mm])
+    logos_tbl.setStyle(TableStyle([
+        ('LEFTPADDING', (0,0), (-1,-1), 0),
+        ('RIGHTPADDING', (0,0), (-1,-1), 0),
+        ('TOPPADDING', (0,0), (-1,-1), 0),
+        ('BOTTOMPADDING', (0,0), (-1,-1), 2),
+    ]))
+
+    empresa_html = '<br/>'.join(escape(str(x or '')) for x in list(cfg.EMPRESA_LINEAS or []))
+    numero = escape(str(remito.get('numero', '') or ''))
+    modo = escape(str(remito.get('modo', '') or ''))
+    header_right = [
+        Paragraph('REMITO', st_title),
+        Paragraph(f'<b>Número:</b> {numero}', st_sub),
+        Paragraph(f'<b>Fecha:</b> {escape(str(remito.get("fecha", "") or ""))}', st_sub),
+        Paragraph(f'<b>Tipo:</b> {modo}', st_sub),
+        Paragraph(f'<b>Estado:</b> {escape(str(remito.get("estado", "EMITIDO") or "EMITIDO"))}', st_sub),
+    ]
+    header = Table([[logos_tbl, Paragraph(empresa_html, st_sub), header_right]], colWidths=[60*mm, 72*mm, 45*mm])
+    header.setStyle(TableStyle([
+        ('BOX', (0,0), (-1,-1), 0.7, colors.HexColor('#d8dee6')),
+        ('VALIGN', (0,0), (-1,-1), 'TOP'),
+        ('BACKGROUND', (0,0), (-1,-1), colors.white),
+        ('LEFTPADDING', (0,0), (-1,-1), 8),
+        ('RIGHTPADDING', (0,0), (-1,-1), 8),
+        ('TOPPADDING', (0,0), (-1,-1), 8),
+        ('BOTTOMPADDING', (0,0), (-1,-1), 8),
+    ]))
+
+    cliente_lines = [
+        ['Cliente', str(remito.get('cliente_nombre', '') or '')],
+        ['CUIT', str(remito.get('cliente_cuit', '') or '-')],
+        ['Teléfono', str(remito.get('cliente_telefono', '') or '-')],
+        ['Dirección', str(remito.get('cliente_direccion', '') or '-')],
+        ['Observaciones', str(remito.get('observaciones', '') or '-')],
+    ]
+    cliente_data = []
+    for label, value in cliente_lines:
+        cliente_data.append([Paragraph(label, st_label), Paragraph(escape(value or '-'), st_val)])
+    cliente_tbl = Table(cliente_data, colWidths=[28*mm, 149*mm])
+    cliente_tbl.setStyle(TableStyle([
+        ('BOX', (0,0), (-1,-1), 0.7, colors.HexColor('#d8dee6')),
+        ('LINEBELOW', (0,0), (-1,-2), 0.25, colors.HexColor('#e8edf3')),
+        ('BACKGROUND', (0,0), (-1,0), colors.HexColor('#f7f9fb')),
+        ('LEFTPADDING', (0,0), (-1,-1), 6),
+        ('RIGHTPADDING', (0,0), (-1,-1), 6),
+        ('TOPPADDING', (0,0), (-1,-1), 5),
+        ('BOTTOMPADDING', (0,0), (-1,-1), 5),
+        ('VALIGN', (0,0), (-1,-1), 'TOP'),
+    ]))
+
+    mostrar_precios = bool(remito.get('mostrar_precios_pdf', False))
+    items = list(remito.get('items') or [])
+    if mostrar_precios:
+        data = [[Paragraph('<b>Código</b>', st_sub), Paragraph('<b>Descripción</b>', st_sub), Paragraph('<b>Cant.</b>', st_sub), Paragraph('<b>Precio unit.</b>', st_sub), Paragraph('<b>Total</b>', st_sub)]]
+        col_widths = [26*mm, 83*mm, 18*mm, 28*mm, 28*mm]
+        for it in items:
+            data.append([
+                Paragraph(escape(str(it.get('codigo', '') or '')), st_val),
+                Paragraph(escape(str(it.get('descripcion', '') or '')), st_val),
+                Paragraph(fmt_money_es(safe_float(it.get('cantidad', 0.0))), st_val),
+                Paragraph(fmt_money_es(safe_float(it.get('precio_unit', 0.0))), st_val),
+                Paragraph(fmt_money_es(safe_float(it.get('total', 0.0))), st_val),
+            ])
+    else:
+        data = [[Paragraph('<b>Código</b>', st_sub), Paragraph('<b>Descripción</b>', st_sub), Paragraph('<b>Cant.</b>', st_sub)]]
+        col_widths = [30*mm, 117*mm, 30*mm]
+        for it in items:
+            data.append([
+                Paragraph(escape(str(it.get('codigo', '') or '')), st_val),
+                Paragraph(escape(str(it.get('descripcion', '') or '')), st_val),
+                Paragraph(fmt_money_es(safe_float(it.get('cantidad', 0.0))), st_val),
+            ])
+    tbl = Table(data, colWidths=col_widths, repeatRows=1)
+    style_cmds = [
+        ('BOX', (0,0), (-1,-1), 0.7, colors.HexColor('#d8dee6')),
+        ('GRID', (0,0), (-1,-1), 0.25, colors.HexColor('#e8edf3')),
+        ('BACKGROUND', (0,0), (-1,0), colors.HexColor('#f2f5f9')),
+        ('VALIGN', (0,0), (-1,-1), 'TOP'),
+        ('LEFTPADDING', (0,0), (-1,-1), 6),
+        ('RIGHTPADDING', (0,0), (-1,-1), 6),
+        ('TOPPADDING', (0,0), (-1,-1), 5),
+        ('BOTTOMPADDING', (0,0), (-1,-1), 5),
+    ]
+    for idx in range(1, len(data)):
+        if idx % 2 == 0:
+            style_cmds.append(('BACKGROUND', (0, idx), (-1, idx), colors.HexColor('#fbfcfe')))
+    tbl.setStyle(TableStyle(style_cmds))
+
+    story = [header, Spacer(1, 6*mm), cliente_tbl, Spacer(1, 5*mm), tbl, Spacer(1, 4*mm)]
+    qty_total, subtotal = _rem_calc_totals(items)
+    if mostrar_precios:
+        resumen = Table([
+            [Paragraph('<b>Cantidad total</b>', st_sub), Paragraph(fmt_money_es(qty_total), st_val)],
+            [Paragraph('<b>Total valorizado</b>', st_sub), Paragraph(fmt_money_es(subtotal), st_val)],
+        ], colWidths=[36*mm, 30*mm])
+        resumen.setStyle(TableStyle([
+            ('BOX', (0,0), (-1,-1), 0.7, colors.HexColor('#d8dee6')),
+            ('BACKGROUND', (0,0), (-1,-1), colors.HexColor('#f7f9fb')),
+            ('LEFTPADDING', (0,0), (-1,-1), 6),
+            ('RIGHTPADDING', (0,0), (-1,-1), 6),
+            ('TOPPADDING', (0,0), (-1,-1), 5),
+            ('BOTTOMPADDING', (0,0), (-1,-1), 5),
+        ]))
+        story.append(resumen)
+        story.append(Spacer(1, 3*mm))
+    story.append(Paragraph('Documento interno de entrega / remito. No reemplaza comprobante fiscal.', st_note))
+    doc.build(story)
+    return path
+
+
+def _rem_guardar_y_pdf(self):
+    root = _rem_ensure_root(self)
+    fecha = str(self.rem_fecha_var.get() or '').strip() or hoy_str()
+    if parse_fecha_ddmmyyyy(fecha) is None:
+        messagebox.showwarning('Remitos', 'La fecha debe estar en formato DD/MM/AAAA.')
+        return
+    items_ui = list(getattr(self, 'rem_items_actuales', []) or [])
+    if not items_ui:
+        messagebox.showwarning('Remitos', 'Agregá al menos un ítem al remito.')
+        return
+    try:
+        cliente, cliente_key, origen_cliente = _rem_validate_context(self)
+    except Exception as exc:
+        messagebox.showwarning('Remitos', str(exc))
+        return
+    usar_precios = bool(self.rem_usa_precios_var.get())
+    mostrar_precios_pdf = bool(self.rem_mostrar_precios_pdf_var.get())
+    modo_txt = str(self.rem_modo_var.get() or 'Solo entrega').strip()
+    modo = 'CTACTE' if 'corriente' in modo_txt.lower() else 'ENTREGA'
+    if modo == 'CTACTE' and origen_cliente != 'cliente':
+        messagebox.showwarning('Remitos', 'Para remito a cuenta corriente necesitás seleccionar un cliente existente de la lista.')
+        return
+    if modo == 'CTACTE' and not usar_precios:
+        messagebox.showwarning('Remitos', 'Para impactar en cuenta corriente activá "Trabajar con precios".')
+        return
+
+    productos_snapshot = _snapshot_attr(self, 'productos')
+    stock_snapshot = _snapshot_attr(self, 'stock_movimientos')
+    resumenes_snapshot = _snapshot_attr(self, 'resumenes')
+    remitos_snapshot = _snapshot_attr(self, 'remitos')
+
+    try:
+        _productos_ensure_root(self)
+        stock_root = _stock_ensure_root(self)
+        rem_root = _rem_ensure_root(self)
+        rem_meta = rem_root.setdefault('_meta', {})
+        rem_id = int(rem_meta.get('next_id', 1) or 1)
+        rem_num = int(rem_meta.get('next_num', 1) or 1)
+        rem_meta['next_id'] = rem_id + 1
+        rem_meta['next_num'] = rem_num + 1
+        numero = f'R-{rem_num:08d}'
+
+        permitir_negativo = bool(self.rem_permitir_negativo_var.get())
+        now_iso = datetime.now().isoformat(timespec='seconds')
+        stock_ids = []
+        item_rows = []
+        afectados = []
+        for src in items_ui:
+            prod = _rem_find_producto(self, codigo=src.get('codigo', ''), descripcion=src.get('descripcion', ''))
+            if not prod:
+                raise ValueError(f"No se encontró el producto para '{src.get('codigo','') or src.get('descripcion','')}'.")
+            pid = int(prod.get('id') or 0)
+            qty = abs(safe_float(src.get('cantidad', 0.0)))
+            if qty <= 0:
+                raise ValueError('Hay ítems con cantidad inválida.')
+            current = safe_float(stock_get_actual(self, pid))
+            final = current - qty
+            if (not permitir_negativo) and final < -0.0000001:
+                raise ValueError(f"Stock insuficiente para {src.get('descripcion', '') or src.get('codigo', '')}. Stock actual: {fmt_money_es(current)}")
+            meta_stock = stock_root.setdefault('_meta', {})
+            mov_id = int(meta_stock.get('next_id', 1) or 1)
+            meta_stock['next_id'] = mov_id + 1
+            stock_root.setdefault('movs', []).append({
+                'id': mov_id,
+                'producto_id': pid,
+                'tipo': 'SALIDA',
+                'fecha': fecha,
+                'cantidad': -qty,
+                'ajuste_objetivo': None,
+                'motivo': f'REMITO {numero}',
+                'obs': str(self.rem_obs_var.get() or '').strip(),
+                'stock_previo': current,
+                'stock_final': final,
+                'creado': now_iso,
+                'actualizado': now_iso,
+                'origen_tipo': 'REMITO',
+                'origen_remito_id': rem_id,
+                'origen_numero': numero,
+            })
+            stock_ids.append(mov_id)
+            afectados.append(pid)
+            precio_unit = safe_float(src.get('precio_unit', 0.0)) if usar_precios else 0.0
+            item_rows.append({
+                'producto_id': pid,
+                'codigo': str(src.get('codigo', '') or '').strip(),
+                'descripcion': str(src.get('descripcion', '') or '').strip(),
+                'cantidad': qty,
+                'precio_unit': precio_unit,
+                'total': round(qty * precio_unit, 2),
+                'stock_previo': current,
+                'stock_resultante': final,
+            })
+        for pid in sorted({int(x) for x in afectados if int(x) > 0}):
+            _stock_recalcular_producto(self, pid)
+        _costos_recalcular_desde_historial(self)
+
+        qty_total, total_val = _rem_calc_totals(item_rows)
+        ctacte_item_ids = []
+        if modo == 'CTACTE':
+            if total_val <= 0:
+                raise ValueError('El remito a cuenta corriente necesita importe valorizado mayor a 0.')
+            if callable(getattr(self, '_res_get_obj', None)):
+                obj = self._res_get_obj(cliente_key)
+            else:
+                self.resumenes.setdefault('_meta', {}).setdefault('next_item_id', 1)
+                self.resumenes.setdefault('clientes', {})
+                obj = self.resumenes['clientes'].setdefault(cliente_key, {'saldo_base': 0.0, 'iva_pct': 0.0, 'items': [], 'stmts': []})
+                obj.setdefault('items', [])
+                obj.setdefault('stmts', [])
+                obj.setdefault('saldo_base', 0.0)
+                obj.setdefault('iva_pct', 0.0)
+            meta_res = self.resumenes.setdefault('_meta', {})
+            meta_res.setdefault('next_item_id', 1)
+            item_id = int(meta_res.get('next_item_id', 1) or 1)
+            meta_res['next_item_id'] = item_id + 1
+            obj.setdefault('items', []).append({
+                'id': item_id,
+                'orden': numero,
+                'factura': 'REMITO',
+                'fecha': fecha,
+                'monto': float(total_val),
+                'iva_pct': 0.0,
+                'paid': False,
+                'stmt_num': None,
+                'auto_remito': True,
+                'origen_tipo': 'REMITO',
+                'origen_remito_id': rem_id,
+                'total_factura': float(total_val),
+                'linked_recibo': None,
+            })
+            ctacte_item_ids.append(item_id)
+
+        cliente_nombre = str((cliente or {}).get('nombre', '') or '').strip()
+        if not cliente_nombre:
+            cliente_nombre = str((cliente or {}).get('razon_social', '') or '').strip()
+        folder = _rem_build_pdf_folder(self, {'cliente_nombre': cliente_nombre, 'fecha': fecha})
+        pdf_path = _rem_unique_pdf_path(folder, numero, cliente_nombre)
+        record = {
+            'id': rem_id,
+            'num': rem_num,
+            'numero': numero,
+            'fecha': fecha,
+            'estado': 'EMITIDO',
+            'modo': modo,
+            'cliente_key': cliente_key,
+            'cliente_origen': origen_cliente,
+            'cliente_nombre': cliente_nombre,
+            'cliente_cuit': str((cliente or {}).get('cuit', '') or '').strip(),
+            'cliente_telefono': str((cliente or {}).get('telefono', '') or '').strip(),
+            'cliente_direccion': str((cliente or {}).get('direccion', '') or '').strip(),
+            'cliente_email': str((cliente or {}).get('email', '') or '').strip(),
+            'observaciones': str(self.rem_obs_var.get() or '').strip(),
+            'usar_precios': usar_precios,
+            'mostrar_precios_pdf': mostrar_precios_pdf,
+            'permitir_stock_negativo': permitir_negativo,
+            'cantidad_total': qty_total,
+            'total': total_val,
+            'items': item_rows,
+            'pdf_path': pdf_path,
+            'stock_mov_ids': stock_ids,
+            'ctacte_item_ids': ctacte_item_ids,
+            'created_at': now_iso,
+            'updated_at': now_iso,
+            'usuario': str((getattr(self, 'usuario_actual', {}) or {}).get('usuario', '') or ''),
+        }
+        rem_root.setdefault('items', []).append(record)
+        payloads = {
+            'remitos': self.remitos,
+            'stock_movimientos': self.stock_movimientos,
+            'productos': self.productos,
+        }
+        if modo == 'CTACTE':
+            payloads['resumenes'] = self.resumenes
+        _persist_payloads(self, payloads)
+        try:
+            _rem_generar_pdf(self, record, pdf_path)
+        except Exception as pdf_exc:
+            try:
+                log_exception('REMITOS', 'REMITO_PDF', pdf_exc)
+            except Exception:
+                pass
+            messagebox.showwarning('Remitos', f'Remito guardado y stock descontado, pero falló el PDF:\n{pdf_exc}')
+        else:
+            try:
+                register_generated_file(
+                    self,
+                    file_path=pdf_path,
+                    kind='pdf',
+                    tipo_documento='REMITO',
+                    tipo_carpeta='REMITOS',
+                    coleccion_origen='remitos',
+                    entidad=cliente_nombre,
+                    entidad_tipo='cliente',
+                    fecha_documento=fecha,
+                    numero_documento=numero,
+                    metadata_extra={'total': total_val, 'items': len(item_rows), 'modo': modo},
+                )
+            except Exception:
+                pass
+            try:
+                abrir_pdf(pdf_path)
+            except Exception:
+                pass
+        try:
+            log_event('REMITOS', 'Remito guardado', detalle=f'Numero={numero} | Cliente={cliente_nombre} | Items={len(item_rows)} | Modo={modo}')
+        except Exception:
+            pass
+        _rem_refrescar_lista_hist_clientes(self)
+        _rem_hist_refrescar(self)
+        _rem_limpiar_formulario(self)
+        messagebox.showinfo('Remitos', f'Remito guardado correctamente.\n\nNúmero: {numero}')
+    except Exception as exc:
+        self.productos = productos_snapshot
+        self.stock_movimientos = stock_snapshot
+        self.resumenes = resumenes_snapshot
+        self.remitos = remitos_snapshot
+        messagebox.showerror('Remitos', str(exc))
+
+
+def _rem_selected_history_record(self):
+    tree = getattr(self, 'rem_hist_tree', None)
+    if tree is None:
+        return None
+    try:
+        sel = tree.selection()
+        if not sel:
+            return None
+        iid = str(sel[0])
+        rid = int(iid.split('_', 1)[1]) if '_' in iid else int(iid)
+    except Exception:
+        return None
+    for row in list((_rem_ensure_root(self).get('items') or [])):
+        try:
+            if int(row.get('id') or 0) == rid:
+                return row
+        except Exception:
+            continue
+    return None
+
+
+def _rem_open_pdf_hist(self, _event=None):
+    row = _rem_selected_history_record(self)
+    if not row:
+        return
+    path = str(row.get('pdf_path', '') or '').strip()
+    if not path or not os.path.exists(path):
+        messagebox.showwarning('Remitos', 'No se encontró el PDF del remito seleccionado.')
+        return
+    try:
+        abrir_pdf(path)
+    except Exception as exc:
+        messagebox.showerror('Remitos', f'No se pudo abrir el PDF:\n{exc}')
+
+
+def _rem_enviar_pdf(self):
+    row = _rem_selected_history_record(self)
+    if not row:
+        return
+    path = str(row.get('pdf_path', '') or '').strip()
+    if not path or not os.path.exists(path):
+        messagebox.showwarning('Remitos', 'No se encontró el PDF del remito seleccionado.')
+        return
+    try:
+        self._send_dialog_pdf(
+            pdf_path=path,
+            default_email=str(row.get('cliente_email', '') or ''),
+            default_phone=str(row.get('cliente_telefono', '') or ''),
+            title='Enviar remito',
+        )
+    except Exception as exc:
+        messagebox.showerror('Remitos', f'No se pudo abrir el diálogo de envío:\n{exc}')
+
+
+def _rem_mostrar_pdf_en_carpeta(self):
+    row = _rem_selected_history_record(self)
+    if not row:
+        return
+    path = str(row.get('pdf_path', '') or '').strip()
+    if not path or not os.path.exists(path):
+        messagebox.showwarning('Remitos', 'No se encontró el PDF del remito seleccionado.')
+        return
+    try:
+        self._open_explorer_select(path)
+    except Exception:
+        pass
+
+
+def _rem_refrescar_lista_hist_clientes(self):
+    lb = getattr(self, 'rem_hist_cli_list', None)
+    if lb is None:
+        return
+    current = ''
+    try:
+        sel = lb.curselection()
+        if sel:
+            current = lb.get(sel[0])
+    except Exception:
+        current = ''
+    try:
+        lb.delete(0, 'end')
+    except Exception:
+        pass
+    texto = str(getattr(self, 'rem_hist_buscar_var', tk.StringVar()).get() or '').strip().casefold()
+    client_map = {}
+    for row in list((_rem_ensure_root(self).get('items') or [])):
+        nombre = str(row.get('cliente_nombre', '') or '').strip()
+        key = str(row.get('cliente_key', '') or '').strip() or f"manual::{nombre.casefold()}"
+        label = nombre or 'Cliente casual'
+        if str(row.get('cliente_origen', '') or '') == 'manual':
+            label = f'Casual: {label}'
+        if texto and texto not in label.casefold():
+            continue
+        client_map[label] = key
+    labels = sorted(client_map.keys(), key=lambda x: x.casefold())
+    self._rem_hist_client_map = client_map
+    for label in labels:
+        lb.insert('end', label)
+    if current:
+        try:
+            idx = labels.index(current)
+            lb.selection_set(idx)
+            lb.see(idx)
+        except Exception:
+            pass
+
+
+def _rem_hist_refrescar(self, *_args, **_kwargs):
+    tree = getattr(self, 'rem_hist_tree', None)
+    if tree is None:
+        return
+    selected_client = getattr(self, 'rem_hist_sel_token', None)
+    try:
+        for iid in tree.get_children(''):
+            tree.delete(iid)
+    except Exception:
+        pass
+    rows = list((_rem_ensure_root(self).get('items') or []))
+    rows.sort(key=lambda r: (str(r.get('fecha', '') or ''), int(r.get('id', 0) or 0)), reverse=True)
+    for row in rows:
+        token = str(row.get('cliente_key', '') or '').strip() or f"manual::{str(row.get('cliente_nombre', '') or '').strip().casefold()}"
+        if selected_client and token != selected_client:
+            continue
+        rid = int(row.get('id') or 0)
+        tree.insert('', 'end', iid=f'rem_{rid}', values=(
+            str(row.get('numero', '') or ''),
+            str(row.get('fecha', '') or ''),
+            str(row.get('cliente_nombre', '') or ''),
+            str(row.get('modo', '') or ''),
+            fmt_money_es(safe_float(row.get('total', 0.0))),
+            str(row.get('estado', '') or ''),
+            os.path.basename(str(row.get('pdf_path', '') or '')),
+        ))
+
+
+def _rem_hist_on_select_cliente(self, _event=None):
+    lb = getattr(self, 'rem_hist_cli_list', None)
+    if lb is None:
+        return
+    try:
+        sel = lb.curselection()
+        if not sel:
+            self.rem_hist_sel_token = None
+        else:
+            label = lb.get(sel[0])
+            self.rem_hist_sel_token = (getattr(self, '_rem_hist_client_map', {}) or {}).get(label)
+    except Exception:
+        self.rem_hist_sel_token = None
+    _rem_hist_refrescar(self)
+
+
+def _crear_tab_remitos(self):
+    _rem_ensure_root(self)
+    if hasattr(self, 'rem_nb'):
+        return
+
+    self.rem_cli_buscar_por = getattr(self, 'rem_cli_buscar_por', tk.StringVar(value='Todos'))
+    self.rem_cli_buscar_var = getattr(self, 'rem_cli_buscar_var', tk.StringVar(value=''))
+    self.rem_cliente_var = getattr(self, 'rem_cliente_var', tk.StringVar(value=''))
+    self.rem_cliente_manual_var = getattr(self, 'rem_cliente_manual_var', tk.BooleanVar(value=False))
+    self.rem_manual_nombre_var = getattr(self, 'rem_manual_nombre_var', tk.StringVar(value=''))
+    self.rem_manual_cuit_var = getattr(self, 'rem_manual_cuit_var', tk.StringVar(value=''))
+    self.rem_manual_tel_var = getattr(self, 'rem_manual_tel_var', tk.StringVar(value=''))
+    self.rem_manual_dir_var = getattr(self, 'rem_manual_dir_var', tk.StringVar(value=''))
+    self.rem_fecha_var = getattr(self, 'rem_fecha_var', tk.StringVar(value=hoy_str()))
+    self.rem_obs_var = getattr(self, 'rem_obs_var', tk.StringVar(value=''))
+    self.rem_modo_var = getattr(self, 'rem_modo_var', tk.StringVar(value='Solo entrega'))
+    self.rem_usa_precios_var = getattr(self, 'rem_usa_precios_var', tk.BooleanVar(value=False))
+    self.rem_mostrar_precios_pdf_var = getattr(self, 'rem_mostrar_precios_pdf_var', tk.BooleanVar(value=False))
+    self.rem_permitir_negativo_var = getattr(self, 'rem_permitir_negativo_var', tk.BooleanVar(value=False))
+    self.rem_codigo_var = getattr(self, 'rem_codigo_var', tk.StringVar(value=''))
+    self.rem_desc_var = getattr(self, 'rem_desc_var', tk.StringVar(value=''))
+    self.rem_cant_var = getattr(self, 'rem_cant_var', tk.StringVar(value='1'))
+    self.rem_precio_var = getattr(self, 'rem_precio_var', tk.StringVar(value=''))
+    self.rem_total_var = getattr(self, 'rem_total_var', tk.StringVar(value='0,00'))
+    self.rem_total_items_var = getattr(self, 'rem_total_items_var', tk.StringVar(value='0,00'))
+    self.rem_items_actuales = list(getattr(self, 'rem_items_actuales', []) or [])
+    self.rem_hist_buscar_var = getattr(self, 'rem_hist_buscar_var', tk.StringVar(value=''))
+    self.rem_hist_sel_token = getattr(self, 'rem_hist_sel_token', None)
+
+    frame = tk.Frame(self.notebook)
+    self.notebook.add(frame, text='Remitos')
+    nb = ttk.Notebook(frame)
+    nb.pack(fill='both', expand=True, padx=8, pady=8)
+    self.rem_nb = nb
+    tab_nuevo = tk.Frame(nb)
+    tab_hist = tk.Frame(nb)
+    nb.add(tab_nuevo, text='Nuevo remito')
+    nb.add(tab_hist, text='Historial por clientes')
+
+    busc = tk.LabelFrame(tab_nuevo, text='Buscar cliente de la lista')
+    busc.pack(fill='x', padx=10, pady=6)
+    busc.grid_columnconfigure(3, weight=1)
+    tk.Label(busc, text='Buscar por').grid(row=0, column=0, sticky='w', padx=4, pady=6)
+    cb_b = ttk.Combobox(busc, textvariable=self.rem_cli_buscar_por, values=['Todos', 'Nombre', 'CUIT', 'Teléfono', 'Dirección'], width=12, state='readonly')
+    cb_b.grid(row=0, column=1, sticky='w', padx=4, pady=6)
+    cb_b.bind('<<ComboboxSelected>>', lambda _e: _rem_filtrar_combo_clientes(self))
+    tk.Label(busc, text='Texto').grid(row=0, column=2, sticky='w', padx=(10,4), pady=6)
+    ent_b = tk.Entry(busc, textvariable=self.rem_cli_buscar_var, width=28)
+    ent_b.grid(row=0, column=3, sticky='ew', padx=4, pady=6)
+    self.rem_cli_buscar_var.trace_add('write', lambda *_: _rem_filtrar_combo_clientes(self))
+    tk.Button(busc, text='Mostrar todos', command=lambda: _rem_refrescar_combo_clientes(self)).grid(row=0, column=4, padx=4, pady=6)
+    tk.Button(busc, text='Limpiar', command=lambda: _rem_limpiar_busqueda(self)).grid(row=0, column=5, padx=4, pady=6)
+
+    cli_box = tk.LabelFrame(tab_nuevo, text='Cliente y tipo de remito')
+    cli_box.pack(fill='x', padx=10, pady=6)
+    cli_box.grid_columnconfigure(1, weight=1)
+    tk.Label(cli_box, text='Cliente').grid(row=0, column=0, sticky='w', padx=4, pady=4)
+    self.rem_combo = ttk.Combobox(cli_box, textvariable=self.rem_cliente_var, state='readonly', width=52)
+    self.rem_combo.grid(row=0, column=1, sticky='ew', padx=4, pady=4)
+    self.rem_combo.bind('<<ComboboxSelected>>', _rem_on_select_cliente)
+    tk.Checkbutton(cli_box, text='Cliente manual / casual', variable=self.rem_cliente_manual_var, command=lambda: _rem_update_manual_state(self)).grid(row=0, column=2, sticky='w', padx=8, pady=4)
+    tk.Label(cli_box, text='Fecha').grid(row=1, column=0, sticky='w', padx=4, pady=4)
+    tk.Entry(cli_box, textvariable=self.rem_fecha_var, width=14).grid(row=1, column=1, sticky='w', padx=4, pady=4)
+    try:
+        tk.Button(cli_box, text='📅', command=lambda: self._open_date_picker(self.rem_fecha_var)).grid(row=1, column=1, sticky='w', padx=(116,4), pady=4)
+    except Exception:
+        pass
+    tk.Label(cli_box, text='Modo').grid(row=1, column=2, sticky='e', padx=(10,4), pady=4)
+    ttk.Combobox(cli_box, textvariable=self.rem_modo_var, values=['Solo entrega', 'A cuenta corriente'], width=18, state='readonly').grid(row=1, column=3, sticky='w', padx=4, pady=4)
+    tk.Checkbutton(cli_box, text='Trabajar con precios', variable=self.rem_usa_precios_var).grid(row=2, column=0, sticky='w', padx=4, pady=4)
+    tk.Checkbutton(cli_box, text='Mostrar precios en PDF', variable=self.rem_mostrar_precios_pdf_var).grid(row=2, column=1, sticky='w', padx=4, pady=4)
+    tk.Checkbutton(cli_box, text='Permitir stock negativo', variable=self.rem_permitir_negativo_var).grid(row=2, column=2, sticky='w', padx=4, pady=4)
+
+    manual = tk.LabelFrame(tab_nuevo, text='Cliente manual / casual')
+    manual.pack(fill='x', padx=10, pady=6)
+    manual.grid_columnconfigure(1, weight=1)
+    manual.grid_columnconfigure(3, weight=1)
+    tk.Label(manual, text='Nombre').grid(row=0, column=0, sticky='w', padx=4, pady=4)
+    e1 = tk.Entry(manual, textvariable=self.rem_manual_nombre_var)
+    e1.grid(row=0, column=1, sticky='ew', padx=4, pady=4)
+    tk.Label(manual, text='CUIT').grid(row=0, column=2, sticky='w', padx=4, pady=4)
+    e2 = tk.Entry(manual, textvariable=self.rem_manual_cuit_var)
+    e2.grid(row=0, column=3, sticky='ew', padx=4, pady=4)
+    tk.Label(manual, text='Teléfono').grid(row=1, column=0, sticky='w', padx=4, pady=4)
+    e3 = tk.Entry(manual, textvariable=self.rem_manual_tel_var)
+    e3.grid(row=1, column=1, sticky='ew', padx=4, pady=4)
+    tk.Label(manual, text='Dirección').grid(row=1, column=2, sticky='w', padx=4, pady=4)
+    e4 = tk.Entry(manual, textvariable=self.rem_manual_dir_var)
+    e4.grid(row=1, column=3, sticky='ew', padx=4, pady=4)
+    self._rem_manual_widgets = [e1, e2, e3, e4]
+
+    item_box = tk.LabelFrame(tab_nuevo, text='Ítems del remito')
+    item_box.pack(fill='x', padx=10, pady=6)
+    tk.Label(item_box, text='Código').grid(row=0, column=0, sticky='w', padx=4, pady=4)
+    e_cod = tk.Entry(item_box, textvariable=self.rem_codigo_var, width=18)
+    e_cod.grid(row=1, column=0, sticky='w', padx=4, pady=4)
+    e_cod.bind('<FocusOut>', _rem_autocompletar_producto)
+    tk.Label(item_box, text='Descripción').grid(row=0, column=1, sticky='w', padx=4, pady=4)
+    e_desc = tk.Entry(item_box, textvariable=self.rem_desc_var, width=50)
+    e_desc.grid(row=1, column=1, sticky='ew', padx=4, pady=4)
+    e_desc.bind('<FocusOut>', _rem_autocompletar_producto)
+    tk.Label(item_box, text='Cantidad').grid(row=0, column=2, sticky='w', padx=4, pady=4)
+    tk.Entry(item_box, textvariable=self.rem_cant_var, width=10).grid(row=1, column=2, sticky='w', padx=4, pady=4)
+    tk.Label(item_box, text='Precio unit.').grid(row=0, column=3, sticky='w', padx=4, pady=4)
+    tk.Entry(item_box, textvariable=self.rem_precio_var, width=12).grid(row=1, column=3, sticky='w', padx=4, pady=4)
+    tk.Button(item_box, text='Agregar ítem', command=lambda: _rem_agregar_item(self)).grid(row=1, column=4, sticky='w', padx=8, pady=4)
+    tk.Button(item_box, text='Quitar ítem', command=lambda: _rem_quitar_item(self)).grid(row=1, column=5, sticky='w', padx=4, pady=4)
+    item_box.grid_columnconfigure(1, weight=1)
+
+    tree_box = tk.Frame(tab_nuevo)
+    tree_box.pack(fill='both', expand=True, padx=10, pady=8)
+    self.rem_items_tree = ttk.Treeview(tree_box, columns=('codigo', 'descripcion', 'cantidad', 'precio', 'total', 'stock_prev', 'stock_final'), show='headings', height=9)
+    for col, txt, w in [
+        ('codigo', 'Código', 120),
+        ('descripcion', 'Descripción', 420),
+        ('cantidad', 'Cant.', 90),
+        ('precio', 'Precio', 100),
+        ('total', 'Total', 100),
+        ('stock_prev', 'Stock actual', 100),
+        ('stock_final', 'Stock final', 100),
+    ]:
+        self.rem_items_tree.heading(col, text=txt)
+        self.rem_items_tree.column(col, width=w)
+    sb_y = ttk.Scrollbar(tree_box, orient='vertical', command=self.rem_items_tree.yview)
+    sb_x = ttk.Scrollbar(tree_box, orient='horizontal', command=self.rem_items_tree.xview)
+    self.rem_items_tree.configure(yscrollcommand=sb_y.set, xscrollcommand=sb_x.set)
+    self.rem_items_tree.grid(row=0, column=0, sticky='nsew')
+    sb_y.grid(row=0, column=1, sticky='ns')
+    sb_x.grid(row=1, column=0, sticky='ew')
+    tree_box.rowconfigure(0, weight=1)
+    tree_box.columnconfigure(0, weight=1)
+
+    obs_box = tk.Frame(tab_nuevo)
+    obs_box.pack(fill='x', padx=10, pady=(0,8))
+    tk.Label(obs_box, text='Observaciones').pack(side='left')
+    tk.Entry(obs_box, textvariable=self.rem_obs_var, width=80).pack(side='left', fill='x', expand=True, padx=6)
+
+    footer = tk.Frame(tab_nuevo)
+    footer.pack(fill='x', padx=10, pady=(0,10))
+    tk.Button(footer, text='Guardar remito y PDF', command=lambda: _rem_guardar_y_pdf(self)).pack(side='left', padx=2)
+    tk.Button(footer, text='Nuevo / limpiar', command=lambda: _rem_limpiar_formulario(self)).pack(side='left', padx=6)
+    tk.Label(footer, text='Cantidad total:').pack(side='right')
+    tk.Label(footer, textvariable=self.rem_total_items_var, font=('Segoe UI', 10, 'bold')).pack(side='right', padx=6)
+    tk.Label(footer, text='Total valorizado $').pack(side='right', padx=(16,0))
+    tk.Label(footer, textvariable=self.rem_total_var, font=('Segoe UI', 10, 'bold')).pack(side='right', padx=6)
+
+    # Historial
+    pan = tk.PanedWindow(tab_hist, orient='horizontal')
+    pan.pack(fill='both', expand=True, padx=10, pady=10)
+    left = tk.Frame(pan)
+    right = tk.Frame(pan)
+    pan.add(left, minsize=240)
+    pan.add(right)
+    tk.Label(left, text='Clientes con remitos').pack(anchor='w')
+    tk.Entry(left, textvariable=self.rem_hist_buscar_var, width=24).pack(fill='x', pady=(6,4))
+    self.rem_hist_buscar_var.trace_add('write', lambda *_: _rem_refrescar_lista_hist_clientes(self))
+    self.rem_hist_cli_list = tk.Listbox(left, height=18)
+    self.rem_hist_cli_list.pack(fill='both', expand=True)
+    self.rem_hist_cli_list.bind('<<ListboxSelect>>', _rem_hist_on_select_cliente)
+
+    hist_box = tk.LabelFrame(right, text='Historial de remitos')
+    hist_box.pack(fill='both', expand=True)
+    self.rem_hist_tree = ttk.Treeview(hist_box, columns=('numero', 'fecha', 'cliente', 'modo', 'total', 'estado', 'pdf'), show='headings')
+    for col, txt, w in [
+        ('numero', 'Número', 110),
+        ('fecha', 'Fecha', 95),
+        ('cliente', 'Cliente', 260),
+        ('modo', 'Modo', 90),
+        ('total', 'Total', 95),
+        ('estado', 'Estado', 85),
+        ('pdf', 'PDF', 260),
+    ]:
+        self.rem_hist_tree.heading(col, text=txt)
+        self.rem_hist_tree.column(col, width=w)
+    sby2 = ttk.Scrollbar(hist_box, orient='vertical', command=self.rem_hist_tree.yview)
+    self.rem_hist_tree.configure(yscrollcommand=sby2.set)
+    self.rem_hist_tree.pack(side='left', fill='both', expand=True)
+    sby2.pack(side='right', fill='y')
+    self.rem_hist_tree.bind('<Double-1>', _rem_open_pdf_hist)
+
+    btn_hist = tk.Frame(right)
+    btn_hist.pack(fill='x', pady=(8,0))
+    tk.Button(btn_hist, text='Abrir PDF', command=lambda: _rem_open_pdf_hist(self)).pack(side='left', padx=2)
+    tk.Button(btn_hist, text='Enviar...', command=lambda: _rem_enviar_pdf(self)).pack(side='left', padx=2)
+    tk.Button(btn_hist, text='Mostrar en carpeta', command=lambda: _rem_mostrar_pdf_en_carpeta(self)).pack(side='left', padx=2)
+    tk.Button(btn_hist, text='Refrescar', command=lambda: _rem_hist_refrescar(self)).pack(side='left', padx=6)
+
+    _rem_refrescar_combo_clientes(self)
+    _rem_refrescar_lista_hist_clientes(self)
+    _rem_hist_refrescar(self)
+    _rem_update_manual_state(self)
+    _rem_refrescar_items_tree(self)
+
+
+# ===== Binder =====
+
+def bind_remitos_methods(app_cls):
+    old_crear_tab_presupuestos = getattr(app_cls, '_crear_tab_presupuestos', None)
+
+    def _crear_tab_presupuestos_wrapper(self, *args, **kwargs):
+        try:
+            if not hasattr(self, 'remitos') or not isinstance(getattr(self, 'remitos', None), dict):
+                loader = getattr(self, '_repo_load_remitos', None)
+                self.remitos = loader() if callable(loader) else _rem_default_payload()
+        except Exception:
+            self.remitos = _rem_default_payload()
+        try:
+            if not hasattr(self, 'rem_nb'):
+                _crear_tab_remitos(self)
+        except Exception as exc:
+            try:
+                log_exception('REMITOS', 'REMITOS_CREATE_TAB', exc)
+            except Exception:
+                pass
+        if callable(old_crear_tab_presupuestos):
+            return old_crear_tab_presupuestos(self, *args, **kwargs)
+        return None
+
+    app_cls._crear_tab_presupuestos = _crear_tab_presupuestos_wrapper
+    app_cls._crear_tab_remitos = _crear_tab_remitos
+    app_cls._rem_refrescar_combo_clientes = _rem_refrescar_combo_clientes
+    app_cls._rem_filtrar_combo_clientes = _rem_filtrar_combo_clientes
+    app_cls._rem_limpiar_busqueda = _rem_limpiar_busqueda
+    app_cls._rem_refrescar_lista_hist_clientes = _rem_refrescar_lista_hist_clientes
+    app_cls._rem_hist_refrescar = _rem_hist_refrescar
+    app_cls._rem_guardar_y_pdf = _rem_guardar_y_pdf
+    app_cls._rem_enviar_pdf = _rem_enviar_pdf
+    app_cls._rem_mostrar_pdf_en_carpeta = _rem_mostrar_pdf_en_carpeta
+    app_cls._rem_open_pdf_hist = _rem_open_pdf_hist
+    return app_cls

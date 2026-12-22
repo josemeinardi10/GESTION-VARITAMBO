@@ -1,0 +1,14 @@
+PRO_16 CLIENTES MENU CONTEXTUAL FIX V117E
+
+Ajuste aplicado directamente en la creación real de la pestaña Clientes.
+
+Incluye:
+- eliminación de los botones visibles viejos de acciones
+- barra con submenús tipo Productos
+- menú contextual real con clic secundario sobre la grilla
+- opción Modificar cliente...
+- opción Eliminar cliente
+- doble clic para modificar
+
+Además, se dejó la reasignación final de GestorApp._crear_tab_clientes al nuevo constructor definitivo,
+para que no dependa de postprocesos posteriores.

@@ -1,0 +1,15 @@
+PRO_16_FIX_V118N_LISTAS_BUSCADOR_FOCO
+
+Cambio aplicado:
+- En Listas de precios, al escribir en el buscador con una o dos letras, el programa ya no debe sacar el foco del campo de búsqueda.
+- Se agregó un parche de preservación de foco para el Entry del buscador cuando el filtro cambia automáticamente a la pestaña "Búsqueda global".
+- El usuario puede seguir escribiendo sin tener que volver a seleccionar manualmente el buscador.
+
+Archivo modificado:
+- gestorfacturaa_pro03_paso3d.py
+
+Prueba sugerida:
+1. Abrir Listas de precios.
+2. Hacer clic en Buscar.
+3. Escribir una letra y seguir escribiendo sin volver a hacer clic.
+4. Repetir con dos letras y verificar que el foco permanece en el buscador.

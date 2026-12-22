@@ -1,0 +1,15 @@
+PRO_16 FIX V118ZZV - RESTAURACION GUIADA DE BACKUP
+
+Base usada:
+PRO_16_FIX_V118ZZU_BACKUP_AUTOMATICO_SEGURO.zip
+
+Cambio unico:
+Agrega en menu Sistema la opcion "Restaurar backup seguro...".
+Permite elegir un ZIP de backup generado por el sistema, valida integridad, muestra vista previa con conteo de colecciones y pide confirmacion final escribiendo RESTAURAR.
+Antes de restaurar crea automaticamente un backup previo de seguridad.
+Restaura solo las colecciones del backend activo y luego intenta refrescar las vistas.
+No restaura ni pisa archivos PDF fisicos.
+
+No modifica Remitos, Facturacion, Ordenes de servicio, stock, cuenta corriente, resumenes, productos ni datos guardados por si solo. Solo modifica datos si el usuario ejecuta manualmente la restauracion y confirma.
+
+Verificacion requerida realizada: py_compile/compile de los 48 archivos .py sin errores e integridad del ZIP correcta.

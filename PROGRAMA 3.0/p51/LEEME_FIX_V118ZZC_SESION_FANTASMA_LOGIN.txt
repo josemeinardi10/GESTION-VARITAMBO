@@ -1,0 +1,18 @@
+PRO_16_FIX_V118ZZC_LOGIN_SESION_FANTASMA_RECUPERACION
+
+Base utilizada:
+- PRO_16_FIX_V118ZZB_REMITOS_ABIERTOS_EDITAR_ITEMS.zip
+
+Cambio:
+- Corrige un falso bloqueo de inicio de sesión donde el sistema podía mostrar "Sesión ya activa" aunque el programa no estuviera abierto en ninguna PC.
+- Caso detectado: diagnóstico operativo "sin reclamo" y sesiones detectadas "(sin detalle)", pero PostgreSQL mantenía un advisory lock ocupado.
+- Ahora, si no hay reclamo activo ni sesiones detalladas para ese usuario, el login recupera automáticamente la sesión usando la tabla operativa de sesiones.
+- La sesión recuperada queda marcada como recuperación sin advisory lock para que otra instancia no la pise mientras esté viva.
+- Se mantiene el bloqueo normal cuando realmente hay otra sesión activa o un reclamo válido.
+
+No se modificó la funcionalidad de Remitos, Órdenes de servicio, stock, facturación, resúmenes ni cuenta corriente.
+
+Verificación:
+- py_compile de 48 archivos .py sin errores.
+- Prueba lógica simulada del caso: advisory lock ocupado + sin reclamo activo => recuperación automática correcta.
+- Integridad del ZIP verificada.

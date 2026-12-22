@@ -1,0 +1,25 @@
+PRO_16 FIX V118ZZG - Remitos: reparar cambios antiguos desde PDF
+
+Base utilizada:
+- PRO_16_FIX_V118ZZF_REMITOS_REPARAR_CAMBIOS_VIEJOS.zip / V118ZZF_REMITOS_FIX.zip
+
+Cambio:
+- Se agrega en Remitos > Nuevo remito, junto a Remito abierto, el botón "Reparar desde PDF".
+- Sirve para remitos abiertos antiguos donde una modificación de cantidad o eliminación de ítem quedó reflejada en el PDF, pero el programa seguía mostrando las líneas/cantidades viejas.
+- El botón lee el PDF ya guardado del remito, extrae la tabla de ítems del PDF propio generado por el sistema, la compara contra los ítems visibles en el programa y, si hay diferencia, permite reemplazar los ítems del programa por los del PDF.
+- Al confirmar, recalcula el remito: ítems visibles, totales, movimientos de stock del remito, productos afectados y cuenta corriente/resumen si corresponde.
+- Deja auditoría interna: REMITO_REPARAR_DESDE_PDF.
+- No repara remitos ya facturados para no romper vínculos de facturación.
+- Mantiene las correcciones anteriores de guardado real de cambios nuevos, bloqueo fantasma y login fantasma.
+
+Uso:
+1. Abrir Remitos.
+2. Seleccionar el cliente y el remito abierto viejo.
+3. Tocar "Reparar desde PDF".
+4. Confirmar solamente si el resumen mostrado coincide con el PDF correcto.
+5. Volver a abrir el remito y verificar que las cantidades/líneas coincidan.
+
+Verificación:
+- compile() de 48 archivos .py sin errores.
+- py_compile de gv_core_remitos.py sin errores.
+- Integridad ZIP verificada.

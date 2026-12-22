@@ -1,0 +1,101 @@
+Timeout (0:00:12)!
+Thread 0x000035c0 (most recent call first):
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 48572 in _v119a_proceso_heartbeat
+  File "C:\Users\josem\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 982 in run
+  File "C:\Users\josem\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 1045 in _bootstrap_inner
+  File "C:\Users\josem\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 1002 in _bootstrap
+
+Thread 0x000031bc (most recent call first):
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gv_core_diagnostico.py", line 1117 in _load_session_events
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gv_core_diagnostico.py", line 1213 in _emit_runtime_reports
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gv_core_diagnostico.py", line 1426 in emit_runtime_snapshot
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gv_core_diagnostico.py", line 1563 in <lambda>
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 45573 in _v118zzs_callback_seguro
+  File "C:\Users\josem\AppData\Local\Programs\Python\Python311\Lib\tkinter\__init__.py", line 861 in callit
+  File "C:\Users\josem\AppData\Local\Programs\Python\Python311\Lib\tkinter\__init__.py", line 1967 in __call__
+  File "C:\Users\josem\AppData\Local\Programs\Python\Python311\Lib\tkinter\__init__.py", line 1372 in update
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 35009 in _pro15c_splash_set_progress_v111g
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gv_core_diagnostico.py", line 533 in _wrapped
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 35020 in _pro15c_finish_splash_v111g
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 38140 in _pro15c_finish_splash_v114z
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 37829 in _wrapped
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 41479 in _pro15c_finish_splash_v114y
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 35067 in _tick
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 45573 in _v118zzs_callback_seguro
+  File "C:\Users\josem\AppData\Local\Programs\Python\Python311\Lib\tkinter\__init__.py", line 861 in callit
+  File "C:\Users\josem\AppData\Local\Programs\Python\Python311\Lib\tkinter\__init__.py", line 1967 in __call__
+  File "C:\Users\josem\AppData\Local\Programs\Python\Python311\Lib\tkinter\__init__.py", line 752 in wait_visibility
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 27242 in _pro12d_login_inicial
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 28023 in _pro12a_login_inicial_12e_v98b
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gv_core_diagnostico.py", line 533 in _wrapped
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 38156 in _pro12a_login_inicial_v114z
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 37829 in _wrapped
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 41492 in _pro12a_login_inicial_v114y
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 28031 in _pro12a_post_init_v98b
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 32855 in _pro14a_post_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 38162 in _pro05f_post_init_v114z
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 40001 in _pro05f_post_init_v118q
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 40126 in _pro05f_post_init_v118t
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 37829 in _wrapped
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 41496 in _pro05f_post_init_v114y
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gv_core_ordenes_servicio.py", line 5713 in _pro05f_post_init_os
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 21220 in _gestorapp_init_pro05f
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gv_core_cheques_sync.py", line 369 in _init_wrapped
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gv_core_mobile_panel.py", line 3629 in _init_with_mobile_panel
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gv_core_mobile_devices.py", line 591 in _init_with_mobile_devices
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 29635 in _gestorapp_init_pro13b
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 30686 in _gestorapp_init_pro13c
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 31864 in _gestorapp_init_pro13e
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 33630 in _gestorapp_init_pro14hfix3
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 33751 in _gestorapp_init_pro15a
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 34030 in _gestorapp_init_pro15b
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 34430 in _gestorapp_init_pro15c
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gv_core_diagnostico.py", line 533 in _wrapped
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gv_core_arranque_liviano.py", line 328 in _init_pro16c
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gv_core_tabs_primer_ingreso.py", line 177 in _init_pro16d
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 37829 in _wrapped
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 44439 in _v118zzl_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 44887 in _v118zzn_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 45267 in _v118zzp_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 45629 in _v118zzs_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 46149 in _v118zzt_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 46674 in _v118zzu_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 47003 in _v118zzv_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 47412 in _v118zzw_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 47880 in _v118zzx_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 48419 in _v118zzz_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 49141 in _v119b_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 49598 in _v119c_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 49884 in _v119d_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 50514 in _v119e_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 50947 in _v119f_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 51295 in _v119g_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 52082 in _v119h_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 52595 in _v119i_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 52821 in _v119ib_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 53214 in _v119ic_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 53500 in _v119id_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 53784 in _v119if_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 53961 in _v119ig_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 54049 in _v119ih_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 54153 in _v119ii_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 54319 in _v119ik_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 54441 in _v119il_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 55103 in _v119j_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 55765 in _v119k_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 56048 in _v119l_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 56354 in _v119m_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 56531 in _v119n_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 59037 in _v119sa_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 60337 in _v119u_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 60616 in _v119ua_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 60761 in _v119ub_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 61036 in _v119uc_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 61372 in _v119ud_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 61973 in _v119uf_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 62839 in _v119uj2_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 69580 in _v121dash_init
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 44610 in _main
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 48450 in _main
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 56590 in _ejecutar_main_si_corresponde
+  File "C:\Users\josem\OneDrive\Desktop\PROGRAMA 3\PROGRAMA 2\APPGV\gestorfacturaa_pro03_paso3d.py", line 76420 in <module>

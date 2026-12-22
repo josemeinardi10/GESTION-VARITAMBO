@@ -1,0 +1,49 @@
+PRO_09 Paso 9F - exportaciones Excel / PDF / JSON y tableros internos
+
+Base utilizada:
+- PRO_09_PASO9E_reportes_fiscales_tecnicos_v80.zip
+
+Cambios incluidos:
+- Nuevo botón en Facturación > Reportes:
+  - Tableros / exportac.…
+- Nueva ventana de tableros internos con 4 vistas:
+  - Comercial
+  - Compras
+  - Caja y bancos
+  - Stock y costos
+- Filtro por fecha desde / hasta
+- Botones de exportación:
+  - Exportar Excel
+  - Exportar PDF
+  - Exportar JSON
+- Carpeta de salida:
+  - REPORTES/TABLEROS_INTERNOS
+
+Qué muestra cada tablero:
+- Comercial:
+  - top clientes
+  - top productos
+  - comprobantes, neto, IVA, total, pendientes AFIP
+- Compras:
+  - top proveedores
+  - top rubros
+  - base, IVA y total
+- Caja y bancos:
+  - resumen por categoría de caja
+  - top contrapartes bancarias
+  - ingresos, egresos y neto
+- Stock y costos:
+  - top rubros
+  - top productos
+  - stock, valorizado, margen, alertas
+
+Cómo probar:
+1) Abrir Facturación > Reportes
+2) Tocar Tableros / exportac.…
+3) Probar las 4 pestañas
+4) Probar Este mes / Limpiar fechas / Generar
+5) Probar Exportar Excel / PDF / JSON
+6) Verificar archivos generados en REPORTES/TABLEROS_INTERNOS
+
+Control técnico hecho:
+- Compilación Python OK

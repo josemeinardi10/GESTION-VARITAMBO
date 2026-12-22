@@ -1,0 +1,6 @@
+PRO_16 FULLSCREEN / VENTANA MAXIMIZADA - V114U
+
+- Se corrigió el inicio para que el programa abra en ventana grande real al mostrarse.
+- Ahora aplica tamaño de área de trabajo de Windows y reintenta también cuando la ventana se deiconifica o se mapea.
+- Mantiene barra de título y barra de tareas visibles.
+- F11 sigue alternando pantalla completa manual y Esc vuelve a ventana grande.

@@ -1,0 +1,16 @@
+PRO_16 FIX V118S - CHEQUES / CHEQUE_UID RUNTIME
+
+Base: PRO_16_FIX_V118R_CHEQUES_IDENTIFICACION_RUTA_COMPARTIDA.zip
+
+Correccion:
+- Soluciona el error al aplicar estado de cheque: "name cheque_uid is not defined".
+- La funcion interna _cheque_tercero_write_estado_excel ahora recibe cheque_uid como parametro explicito.
+- svc_cheque_aplicar_estado y svc_proveedor_usar_cheque_pendiente le pasan el identificador cuando existe.
+- Se mantiene la correccion V118R de ruta compartida/local y compatibilidad con cheques antiguos.
+
+Prueba:
+1. Abrir Cheques.
+2. Seleccionar cheque de terceros ya cargado.
+3. Cambiar Estado y tocar Aplicar estado.
+4. Probar Modificar cheque.
+5. Verificar que no aparezca "No se pudo actualizar CHEQUES.xlsx: name cheque_uid is not defined".

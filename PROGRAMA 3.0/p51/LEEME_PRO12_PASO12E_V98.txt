@@ -1,0 +1,39 @@
+PRO_12 Paso 12E: endurecimiento final de despliegue
+Versión: V98
+
+Incluye:
+- chequeo previo de despliegue antes del login
+- bloqueo del login si el sistema está configurado en PostgreSQL pero arrancó en fallback/local_json o con conexión rota
+- ventana de corrección previa al login con opciones:
+  - ver diagnóstico
+  - abrir Backend de datos
+  - reintentar
+  - salir
+- nuevo Diagnóstico de despliegue en menú Datos > Técnico
+- exportación del diagnóstico de despliegue en TXT/JSON
+- backup automático de data_backend_config.json antes de guardar cambios de backend
+- guardado automático del último diagnóstico bloqueante en BASE_DIR/ULTIMO_DIAGNOSTICO_DESPLIEGUE.txt
+
+Objetivo:
+Evitar despliegues inseguros donde el programa quede trabajando sobre un backend distinto al esperado,
+especialmente cuando estaba configurado PostgreSQL pero por error termina levantando local_json.
+
+Cómo probar:
+1) Caso normal:
+   - Abrir el programa con backend sano.
+   - Debe ir al login normalmente.
+   - Entrar a Datos > Técnico > Diagnóstico de despliegue…
+   - Verificar que el reporte salga y que pueda exportarse.
+
+2) Caso de endurecimiento:
+   - Configurar backend postgres con datos inválidos o apagar PostgreSQL.
+   - Abrir el programa.
+   - El login debe quedar bloqueado por despliegue inseguro.
+   - Desde esa ventana, abrir Backend de datos…, corregir la conexión y probarla.
+   - Pulsar Reintentar.
+   - Si el chequeo queda OK, recién ahí debe permitir ir al login.
+
+3) Backup de config:
+   - Entrar a Datos > Backend de datos…
+   - Guardar un cambio de configuración.
+   - Verificar en BACKUPS/BACKEND_CONFIG que se creó una copia del config anterior.

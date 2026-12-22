@@ -1,0 +1,55 @@
+PRO_04 PASO 4D
+================
+
+Objetivo
+--------
+Migrar CHEQUES y CHEQUES PROPIOS a la capa de repositorios / backend activo.
+
+Estado logrado
+--------------
+1. Se agregaron dos colecciones nuevas al backend:
+   - cheques
+   - cheques_propios
+
+2. Se agregaron métodos de repositorio:
+   - _repo_load_cheques / _repo_save_cheques
+   - _repo_load_cheques_propios / _repo_save_cheques_propios
+
+3. La pestaña de cheques ya no usa Excel como almacenamiento activo.
+   Ahora guarda y lee desde el backend activo:
+   - local_json
+   - postgres
+
+4. Compatibilidad con datos anteriores:
+   - Si la colección de cheques está vacía y existen las planillas legacy:
+     * CHEQUES.xlsx
+     * CHEQUES_PROPIOS.xlsx
+     la app importa automáticamente esos datos al repositorio en la primera carga.
+
+5. El panel "Backend de datos" ahora muestra y maneja también:
+   - cheques
+   - cheques_propios
+
+6. La recarga del backend refresca también la pestaña de cheques.
+
+Importante
+----------
+- Excel queda como fuente legacy de importación inicial, no como almacenamiento principal.
+- Si el repositorio ya tiene datos, la app prioriza repositorio/backend y no vuelve a tomar Excel.
+- Esto vale tanto para local_json como para postgres.
+
+Prueba recomendada
+------------------
+1. Abrir el programa en modo postgres.
+2. Ir a la pestaña Cheques.
+3. Verificar que aparezcan los cheques existentes si estaban en las planillas Excel.
+4. Agregar, modificar, aplicar estado y borrar un cheque.
+5. Cerrar y volver a abrir.
+6. Confirmar que los cambios persisten sin depender del Excel.
+7. Revisar en Datos > Backend de datos que las colecciones cheques y cheques_propios tengan conteo mayor a 0.
+
+Archivos modificados
+--------------------
+- gestorfacturaa_pro03_paso3d.py
+- gv_data_backend.py
+- gv_data_repositories.py

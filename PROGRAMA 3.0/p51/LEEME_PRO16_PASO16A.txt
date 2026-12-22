@@ -1,0 +1,35 @@
+PRO_16 PASO 16A — Diagnóstico integral operativo
+
+Base de trabajo: PRO_16_PASO16A_DIAGNOSTICO_INTEGRAL_V112B
+Base oficial de origen: PRO_15_PASO15J_FIX_V111W_base_oficial.zip
+
+Estado de este cierre de 16A:
+- se mantiene el módulo interno gv_core_diagnostico.py
+- se mantiene el enganche al arranque antes de ejecutar _main()
+- se mantiene la instrumentación de arranque, tabs principales y operaciones críticas
+- se completa la carpeta DIAGNOSTICO_TECNICO con los entregables del diagnóstico integral
+- no se cambia el comportamiento visible del programa; solo se amplía la infraestructura técnica de diagnóstico
+
+Entregables generados dentro de DIAGNOSTICO_TECNICO:
+- PRO16_MAPA_INICIAL_SISTEMA.json / .txt
+- PRO16_PUNTOS_PESADOS_INICIALES.txt
+- MAPA_MODULOS_SISTEMA.txt / .json
+- INVENTARIO_FUNCIONAL_COMPLETO.txt / .json
+- METODOS_GIGANTES_Y_CRITICOS.txt / .json
+- MAPA_DE_ARRANQUE_COMPLETO.txt / .json
+- FLUJOS_CRITICOS_DEL_SISTEMA.txt / .json
+- DUPLICACIONES_Y_BLOQUES_REPETIDOS.txt / .json
+- OPERACIONES_BLOQUEANTES_Y_CUELLOS_DE_BOTELLA.txt / .json
+- MATRIZ_DE_RIESGO_TECNICO.txt / .json
+- PLAN_DE_ATAQUE_PRO16_DESDE_16B.txt / .json
+- pro16_diagnostico_eventos.jsonl
+- pro16_diagnostico_resumen.json / .txt
+- pro16_sesion_diagnostico.json
+
+Objetivo logrado en esta base:
+quedó cerrada la radiografía técnica integral del sistema con mapa maestro, inventario funcional/técnico, ranking de métodos gigantes, mapa de arranque, flujos críticos, duplicaciones, operaciones bloqueantes, matriz de riesgo y plan de ataque para los siguientes subpasos.
+
+Validación realizada:
+- compila por sintaxis con py_compile
+- sin refactor masivo
+- sin cambios visibles obligatorios de lógica de negocio

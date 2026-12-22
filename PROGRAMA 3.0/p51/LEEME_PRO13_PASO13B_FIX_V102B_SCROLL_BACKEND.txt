@@ -1,0 +1,9 @@
+PRO_13 Paso 13B FIX V102B
+
+Ajuste realizado:
+- Ventana "Backend de datos" convertida a panel con scroll vertical general.
+- Se mantiene el texto técnico con su propio scroll interno.
+- Build visible en pantalla: PRO_13 Paso 13B FIX V102B.
+
+Objetivo:
+- Permitir ver todos los controles en pantallas donde la ventana completa no entra aun estando maximizada.

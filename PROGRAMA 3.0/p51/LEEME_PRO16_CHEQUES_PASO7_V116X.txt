@@ -1,0 +1,38 @@
+PRO_16 CHEQUES PASO 7 - Optimización y alivio de la sección
+
+Base de entrada:
+- PRO_16_CHEQUES_PASO6_ORIGEN_RUTA_V116W.zip
+
+Ajustes implementados en esta versión:
+1) Cache de lectura reutilizable por firma de archivo
+- gv_core_cheques_blindaje.py ahora reutiliza la última lectura válida si la firma del archivo (existencia/mtime/tamaño) no cambió.
+- Esto evita releer CHEQUES.xlsx / CHEQUES_PROPIOS.xlsx innecesariamente en refrescos repetidos.
+
+2) Debounce de filtros en Cheques terceros
+- La búsqueda por texto/fecha ya no dispara un refresco completo en cada tecla sin esperar.
+- Se programa un refresco corto diferido (~180 ms).
+- También aplica al cambiar el combo "Buscar por" y al botón "Mostrar todos".
+
+3) Render incremental de grillas
+- Cheques terceros y Cheques propios ahora calculan un digest de lo visible.
+- Si la vista visible no cambió, no se repinta la grilla.
+- Si cambió el contenido pero no cambió el orden/identidad visible, actualiza las filas en sitio en vez de borrar y reconstruir todo.
+
+4) Cache liviano para filtros
+- Se precalculan y reutilizan textos normalizados de búsqueda por fila de Cheques terceros.
+- Reduce conversiones repetidas de strings en cada filtro/refresco.
+
+Resultado esperado:
+- Menos sensación de pesadez en la pestaña Cheques.
+- Menos repintados completos al refrescar o al detectar sync remoto.
+- Búsqueda más suave al escribir.
+- Menos lecturas repetidas del archivo cuando no hubo cambios reales.
+
+Verificación realizada:
+- Compilación OK de:
+  - gestorfacturaa_pro03_paso3d.py
+  - gv_core_cheques_blindaje.py
+  - gv_core_cheques_sync.py
+  - gv_core_services.py
+  - gv_core_operaciones.py
+  - gv_core_ctacte.py

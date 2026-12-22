@@ -1,0 +1,4 @@
+PRO_05 Paso 5I V26
+- Optimizado el aislamiento por doble clic en listas para evitar re-render completo de la grilla.
+- Se usa set_children(...) sobre las cuatro grillas sincronizadas para mostrar solo el item elegido y restaurar todo mas rapido.
+- Ajustados los colores de PRECIO AL PUBLICO y c/IVA para que se distingan mejor.

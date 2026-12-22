@@ -1,0 +1,21 @@
+PRO_16 PASO 16D
+
+Base: PRO_16_PASO16C_FIX_RECURSION_ARRANQUE_V113C.zip
+
+Objetivo de este subpaso:
+- medir el primer ingreso real a tabs principales
+- escalonar warmups para evitar ráfagas tempranas
+- separar mejor cargas obligatorias de cargas diferidas
+
+Cambios implementados:
+- gv_core_arranque_liviano.py ahora programa warmups en cola escalonada
+- nuevo módulo gv_core_tabs_primer_ingreso.py
+- reportes técnicos PRO16D en DIAGNOSTICO_TECNICO
+
+No cambia:
+- reglas de negocio
+- validaciones
+- cálculos
+- guardados
+- AFIP
+

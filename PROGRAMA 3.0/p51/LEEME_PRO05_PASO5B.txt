@@ -1,0 +1,89 @@
+PRO_05 PASO 5B
+================
+
+Objetivo
+--------
+Seguir endureciendo la arquitectura de persistencia y administración del backend,
+con foco en herramientas operativas reales dentro de la app y en una mejor
+separación entre UI y acceso a datos.
+
+Qué quedó hecho
+---------------
+1. Se reescribió la capa de repositorios:
+   - JsonRepository con sanitización de NaN / Infinity.
+   - PostgresRepository real sobre tabla única app_collections (JSONB).
+   - RepositoryRegistry con selector por modo:
+     * local_json
+     * postgres
+   - save_many(...) agrupado:
+     * transacción real en PostgreSQL
+     * guardado agrupado con temporales y rollback básico en local_json
+
+2. Se fortaleció gv_data_backend.py:
+   - status() ahora informa:
+     * mode
+     * configured_mode
+     * runtime_error
+     * inventory por colección
+   - save_config(...)
+   - test_connection()
+   - migrate_json_to_postgres(...)
+   - validate_integrity(...)
+   - create_backup_zip(...)
+   - run_postgres_maintenance()
+   - reload_app_data(app)
+
+3. Se agregaron nuevos bindings a GestorApp:
+   - _data_backend_migrate_json_to_postgres(...)
+   - _data_backend_validate_integrity(...)
+   - _data_backend_create_backup(...)
+   - _data_backend_run_maintenance()
+   - _data_backend_reload_app_data()
+   - _repo_save_many(...)
+   - _repo_load_listas() / _repo_save_listas()
+
+4. Listas quedó conectada al backend:
+   - carga inicial desde repositorio
+   - guardado desde repositorio
+   Ya no depende directamente de listas_guardadas.json cuando se usa la capa nueva.
+
+5. Se agregó menú Datos en la interfaz principal:
+   - Backend de datos…
+   - Estado del backend…
+   - Validar integridad…
+   - Crear copia de seguridad…
+   - Recargar datos desde backend activo
+   - Mantenimiento PostgreSQL…
+
+6. Se agregó panel visual Backend de datos…
+   Permite:
+   - editar configuración
+   - guardar
+   - probar conexión
+   - guardar y probar
+   - migrar JSON -> PostgreSQL
+   - recargar datos desde backend activo
+   - ver el estado actual detallado
+
+Importante
+----------
+- En esta base, cheques sigue siendo legado Excel y no fue tocado en este paso.
+- validate_integrity(...) hoy hace validaciones estructurales y algunas advertencias
+  cruzadas entre colecciones; no reemplaza validaciones de negocio profundas.
+- El backup nuevo genera ZIP con metadata y snapshot JSON de cada colección.
+
+Prueba recomendada
+------------------
+1. Abrir el programa.
+2. Ir a Datos > Estado del backend…
+3. Ir a Datos > Backend de datos… y probar conexión.
+4. Ir a Datos > Validar integridad…
+5. Ir a Datos > Crear copia de seguridad…
+6. Si el backend activo es postgres, correr Datos > Mantenimiento PostgreSQL…
+7. Cambiar una lista y comprobar que siga persistiendo correctamente.
+
+Archivos modificados
+--------------------
+- gestorfacturaa_pro03_paso3d.py
+- gv_data_backend.py
+- gv_data_repositories.py

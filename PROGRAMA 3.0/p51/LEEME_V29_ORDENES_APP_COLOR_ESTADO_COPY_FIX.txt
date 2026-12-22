@@ -1,0 +1,15 @@
+V29 - Ordenes recibidas desde app: correccion doble click y colores de estado
+
+Cambios:
+- Corrige error al hacer doble click en una orden recibida desde app: name 'copy' is not defined.
+- La subpestaña Ordenes de servicio > Recibidas desde app ahora pinta las ordenes segun estado de oficina:
+  * Naranja fuerte: falta cargar/valorizar/guardar en oficina o impactar cuenta corriente.
+  * Verde: ya fue cargada desde la app al formulario normal, valorizada/guardada y aplicada a cuenta corriente.
+- Se mantiene el filtro/buscador de cliente, numeracion reservada, adjuntos, PDF firmado y flujo actual.
+
+Prueba recomendada:
+1) Abrir Ordenes de servicio > Recibidas desde app.
+2) Verificar que una orden nueva quede naranja.
+3) Doble click: debe cargar en Nueva orden sin error.
+4) Cargar precios y guardar como orden normal, con impacto en cuenta corriente.
+5) Volver a Recibidas desde app / Refrescar: esa orden debe pasar a verde.

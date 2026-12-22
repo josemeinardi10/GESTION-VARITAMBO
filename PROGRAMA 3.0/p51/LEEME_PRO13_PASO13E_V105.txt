@@ -1,0 +1,9 @@
+PRO_13 Paso 13E V105
+
+Incluye endurecimiento de red y recuperación operativa sobre PostgreSQL central:
+- monitoreo automático de alcance TCP al servidor PostgreSQL
+- reintento de recuperación sin cerrar la app
+- recarga automática de datos al recuperar la conexión
+- bloqueo preventivo de guardados si PostgreSQL quedó degradado y el runtime cayó a local_json
+- panel técnico: Datos > Backend y pruebas > Red y recuperación multi-PC…
+- actualización de títulos visibles a PRO_13E V105

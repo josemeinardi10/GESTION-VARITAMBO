@@ -1,0 +1,11 @@
+PRO_16 CHEQUES PASO 3 - Sincronización multi-PC real
+
+Se agregó un monitor específico de Cheques que lee sincronizacion_operativa desde el backend
+y detecta cambios en cheques, cheques_propios, proveedores, caja, ctacte y recibos.
+
+Comportamiento:
+- refresca automáticamente terceros y propios cuando otra PC impacta Cheques
+- si hay un formulario activo, no pisa la UI y deja el cambio pendiente
+- al cerrar el formulario o volver a la pestaña Cheques, aplica el cambio pendiente
+- muestra aviso visible en la pestaña cuando detecta y aplica cambios remotos
+- actualiza la línea base local cuando la misma PC toca sincronizacion_operativa para evitar falsos positivos

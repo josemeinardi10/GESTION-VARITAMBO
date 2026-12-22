@@ -1,0 +1,15 @@
+PRO_16 FIX V119R - Optimización profunda de Resúmenes de cuenta
+
+Base: PRO_16_FIX_V119Q_OPTIMIZACION_FACTURACION.zip
+
+Cambio único:
+- Optimización profunda de Resúmenes de cuenta sin reactivar tareas automáticas de fondo.
+- La grilla de ítems del cliente usa vista liviana inicial si el historial es grande.
+- El historial de PDFs/resúmenes también usa vista liviana inicial.
+- Se agregan controles "Mostrar todos" y "Vista liviana".
+- El render se mantiene por lotes para listas largas.
+- El refresco pesado de historial de recibos desde Resúmenes se difiere para evitar trabas.
+- Se registra LOGS/CRASH/resumenes_opt_v119r.txt.
+
+No modifica datos, backend, PDFs existentes, Remitos, Facturación, Órdenes de servicio, stock, cuenta corriente, productos ni caja.
+No reactiva sincronización automática, auto-sync de Remitos, BNA automático ni tareas automáticas de fondo.

@@ -1,0 +1,18 @@
+PRO_16 CHEQUES PASO 2 – ajuste V116O
+
+Cambios realizados:
+- Si se elimina un pago de proveedor generado con cheque de terceros (CHT), el sistema busca el cheque asociado y lo vuelve automáticamente a estado PENDIENTE.
+- Si no logra ubicar el cheque asociado, no elimina el pago para evitar desacompasar Proveedores y Cheques.
+- Si se elimina un recibo y eso borra cheques de CHEQUES.xlsx, ahora antes de borrar revisa si alguno estaba en estado CEDIDO A a un proveedor.
+- Si ese cheque estaba aplicado como pago a proveedor, elimina también ese pago del proveedor y el saldo se recalcula automáticamente.
+
+Archivos tocados:
+- gv_core_operaciones.py
+- gestorfacturaa_pro03_paso3d.py
+
+Chequeo realizado:
+- Compilación OK de:
+  - gv_core_operaciones.py
+  - gestorfacturaa_pro03_paso3d.py
+  - gv_core_services.py
+  - gv_core_ctacte.py

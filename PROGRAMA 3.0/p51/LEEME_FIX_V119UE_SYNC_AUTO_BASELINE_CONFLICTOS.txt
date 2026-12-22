@@ -1,0 +1,8 @@
+PRO_16_FIX_V119UE_SYNC_AUTO_BASELINE_CONFLICTOS
+
+Cambio único:
+- Corrige falsos avisos de conflicto multi-PC después de una sincronización automática/manual exitosa.
+- Al recargar desde PostgreSQL por V119UD o por Sincronizar ahora, se actualiza la línea base de auditoría/conflictos V119H/V119I.
+- Evita que la PC avise que "otro equipo cambió el registro" cuando ese cambio ya fue detectado y aplicado automáticamente.
+
+No modifica datos por sí solo. Mantiene sincronización automática V119UD, backup pre-arranque y estabilidad previa.

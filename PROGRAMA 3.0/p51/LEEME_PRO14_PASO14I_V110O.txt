@@ -1,0 +1,25 @@
+PRO_14 PASO 14I V110O
+
+CAMBIO PRINCIPAL
+- Búsqueda universal en Listas de precios.
+
+QUE HACE
+- Ahora el buscador de Listas de precios busca en todas las listas al mismo tiempo.
+- Ya no hace falta estar parado en una lista específica para encontrar un producto.
+- Se agrega una pestaña "Búsqueda global" que muestra los resultados combinados.
+- La búsqueda encuentra por código, descripción y también por nombre de la lista.
+- Si se limpia la búsqueda, el sistema vuelve a la lista normal donde estabas trabajando.
+- El doble clic para aislar producto sigue funcionando también desde la búsqueda global.
+- El envío a Compras desde el menú contextual sigue funcionando también desde la búsqueda global.
+
+PRUEBAS SUGERIDAS
+1) Abrir Listas de precios con varias listas cargadas.
+2) Pararse en cualquier lista.
+3) Escribir un código o parte de una descripción que exista en otra lista distinta.
+4) Verificar que aparezca automáticamente en la pestaña "Búsqueda global".
+5) Probar limpiar / mostrar todos y verificar que vuelve a la vista normal.
+6) Probar doble clic sobre un resultado para aislar el producto.
+7) Probar clic derecho sobre un resultado y enviarlo a Compras.
+
+ARCHIVO TOCADO
+- gestorfacturaa_pro03_paso3d.py

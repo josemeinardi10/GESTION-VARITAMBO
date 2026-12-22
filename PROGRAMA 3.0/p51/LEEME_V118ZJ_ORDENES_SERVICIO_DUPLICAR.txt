@@ -1,0 +1,14 @@
+PRO_16 FIX V118ZJ - ORDENES DE SERVICIO - DUPLICAR COMO NUEVA
+
+Base: PRO_16_FIX_V118ZI_ORDENES_SERVICIO_HISTORIAL_FILTROS.zip
+
+Cambio:
+- En Ordenes de servicio > Historial se agrego el boton "Duplicar como nueva".
+- Permite tomar una orden existente como plantilla para cargar otra orden nueva.
+- No modifica la orden original.
+- Limpia UID, numero, ruta de PDF y datos de stock de la copia.
+- La fecha de la copia queda en la fecha actual.
+- El stock no se descuenta al duplicar: se descuenta solo cuando se guarda la nueva orden.
+
+Verificacion:
+- Compilacion sintactica del modulo gv_core_ordenes_servicio.py sin errores.

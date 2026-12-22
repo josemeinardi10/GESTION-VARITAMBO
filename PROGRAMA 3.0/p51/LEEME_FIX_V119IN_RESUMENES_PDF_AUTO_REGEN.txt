@@ -1,0 +1,38 @@
+PRO_16_FIX_V119IN_RESUMENES_PDF_AUTO_REGEN
+
+Base usada:
+PRO_16_FIX_V119IM_RESUMENES_ITEM_IVA_RECALCULA_SALDO.zip
+
+Cambio único:
+En Resúmenes de cuenta, cuando se modifica un ítem que ya está ligado a un resumen generado, además de recalcular total/saldo (V119IM), ahora se regenera automáticamente en segundo plano el PDF del resumen afectado y de los resúmenes posteriores del mismo cliente.
+
+Detalle:
+- No bloquea la pantalla mientras genera los PDFs.
+- Mantiene el número de resumen.
+- Actualiza la ruta PDF guardada en el historial.
+- Si el PDF nuevo se genera correctamente, intenta quitar el PDF viejo si la ruta cambió.
+- Registra en LOGS/CRASH/resumen_pdf_auto_v119in.txt.
+- No regenera PDFs si el ítem no pertenece a un resumen generado.
+
+No modifica:
+- Otros clientes.
+- Remitos.
+- Facturación.
+- Órdenes de servicio.
+- Stock.
+- Productos.
+- Backend salvo el guardado normal del resumen afectado.
+
+Mantiene:
+- V119IL supervisor pasivo.
+- Backup automático pre-arranque.
+- Tareas automáticas de fondo apagadas por estabilidad.
+- Sincronización manual disponible.
+
+Verificación:
+- py_compile en 48 archivos .py sin errores.
+- compile() en 48 archivos .py sin errores.
+- ZIP íntegro con testzip.
+- 48 .py en raíz.
+- Sin carpeta work_* interna.
+- Sin __pycache__.

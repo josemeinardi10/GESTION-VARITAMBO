@@ -1,0 +1,28 @@
+PRO_16_FIX_V119S_OPTIMIZACION_ORDENES_SERVICIO
+
+Base usada:
+PRO_16_FIX_V119R_OPTIMIZACION_RESUMENES.zip
+
+Cambio único:
+Optimización profunda de Órdenes de servicio sin reactivar tareas automáticas de fondo.
+
+Detalle:
+- El historial general de Órdenes de servicio usa vista liviana inicial cuando no hay filtro específico.
+- Se agregan controles "Mostrar todos" y "Vista liviana" en el historial.
+- Si se usa cliente, estado, garantía, facturación o búsqueda general, se muestran todos los resultados coincidentes.
+- El render de la grilla queda por lotes para historiales largos.
+- La búsqueda del historial se refresca con debounce para evitar renders pesados por cada tecla.
+- El refresco de Reportes desde Historial queda diferido y consolidado para evitar trabas.
+- Se agrega log LOGS/CRASH/ordenes_opt_v119s.txt.
+
+No modifica:
+Datos, backend, PDFs existentes, Remitos, Facturación, stock, cuenta corriente, resúmenes, productos ni caja.
+
+No reactiva:
+Sincronización automática multi-PC, auto-sync de Remitos, dólar BNA automático ni tareas automáticas de fondo.
+
+Mantiene:
+V119R, V119Q, V119P, V119O, V119N, V119M, V119L, V119K, V119JA, V119IN, V119IL, backup automático pre-arranque y sincronización manual disponible.
+
+Siguiente paso recomendado:
+Probar Órdenes de servicio con historial grande: abrir la pestaña, usar filtros por cliente/estado/garantía/facturación, búsqueda general, Mostrar todos, Vista liviana, abrir una orden del historial, regenerar PDF y preparar factura/remito/recibo desde menú contextual. Si queda OK y estable, seguir con V119T optimización profunda de Cheques o V119U reactivación controlada de sincronización automática.

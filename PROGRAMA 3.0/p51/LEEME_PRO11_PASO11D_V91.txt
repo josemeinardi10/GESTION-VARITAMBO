@@ -1,0 +1,32 @@
+PRO_11 Paso 11D - concurrencia y bloqueos
+
+Base:
+- PRO_11_PASO11C_auditoria_usuario_v90.zip
+
+Incluye:
+- Control de sesiones activas entre instancias del programa.
+- Bloqueo global de escritura sobre backend JSON para evitar guardados simultáneos.
+- Bloqueos operativos sobre panel de Usuarios y panel de Roles.
+- Ventana nueva en Datos: Concurrencia y bloqueos…
+- Exportación de reporte TXT / JSON / ZIP.
+
+Archivos nuevos:
+- gv_core_concurrency.py
+- LEEME_PRO11_PASO11D_V91.txt
+
+Comportamiento:
+- Si dos instancias intentan usar al mismo tiempo Usuarios o Roles, la segunda ve aviso de bloqueo.
+- Los guardados JSON quedan serializados con lock global para reducir choques entre instancias.
+- El programa registra sesiones activas y las limpia por vencimiento.
+- Al cerrar la app se libera la sesión y los bloqueos tomados por esa instancia.
+
+Cómo probar:
+1) Abrir una instancia del programa y entrar a Datos > Usuarios…
+2) Abrir una segunda instancia y volver a intentar Datos > Usuarios…
+3) Debe avisar que esa sección está en uso.
+4) Ir a Datos > Concurrencia y bloqueos… para ver sesiones y bloqueos.
+5) Probar Exportar concurrencia y bloqueos…
+
+Notas:
+- En PostgreSQL se mantiene la transaccionalidad propia del motor; el bloqueo global se aplica al modo local JSON.
+- No se modifica la lógica comercial ya aprobada.

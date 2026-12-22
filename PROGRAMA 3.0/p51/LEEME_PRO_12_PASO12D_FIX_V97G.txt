@@ -1,0 +1,18 @@
+PRO_12 Paso 12D FIX V97G
+
+Corrección aplicada:
+- Se movió la ejecución de _main() al final real del archivo principal.
+- Antes, el bloque if __name__ == "__main__": _main() estaba en medio del archivo.
+- Todo el código agregado después de ese punto no llegaba a cargarse antes de abrir el programa.
+- Por eso las últimas correcciones de sesión exclusiva no quedaban activas en tiempo de ejecución.
+
+Efecto esperado:
+- Las sobreescrituras y fixes de PRO_12 Paso 12D quedan cargados antes de iniciar la aplicación.
+- El control de sesión exclusiva por usuario pasa a ejecutarse realmente.
+
+Prueba recomendada:
+1. Cerrar todas las instancias del programa.
+2. Abrir una instancia e iniciar sesión con un usuario.
+3. Abrir una segunda instancia.
+4. Intentar ingresar con el mismo usuario.
+5. Debe denegar el ingreso.
